@@ -2,8 +2,17 @@
   {
     "listing": "/projects.html",
     "items": [
+      "/projects/agricultural-survey-estimation/index.html",
+      "/projects/flight-data-polars/index.html",
       "/projects/football-financial-analytics/index.html",
-      "/projects/tabular-diffusion/index.html"
+      "/projects/tabular-diffusion/index.html",
+      "/projects/pca-country-profiles/index.html",
+      "/projects/cultural-participation-clustering/index.html",
+      "/projects/spatial-red-legged-partridge/index.html",
+      "/projects/wine-statistical-modelling/index.html",
+      "/projects/respondent-driven-sampling/index.html",
+      "/projects/survival-analysis/index.html",
+      "/projects/wildlife-count-models/index.html"
     ]
   }
 ]

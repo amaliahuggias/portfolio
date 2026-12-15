@@ -4,7 +4,140 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "A selection of my academic and personal projects in statistical modelling, data analysis, machine learning and artificial intelligence.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nFootball Financial Analytics\n\n\n\nSports Analytics\n\nBusiness Intelligence\n\nPower BI\n\nDAX\n\nETL\n\n\n\nScalable Power BI dashboard and financial performance comparison of two fictional football clubs across five seasons.\n\n\n\n\n\n\n\n\n\n\n\n\nGenerative Models for Tabular Data\n\n\n\nDeep Learning\n\nStatistics\n\nGenerative AI\n\nPython\n\n\n\nMathematical foundations of diffusion models and empirical replication of TabDDPM for synthetic tabular data.\n\n\n\n\n\nNo matching items"
+    "text": "A selection of my academic and personal projects in statistical modelling, data analysis, machine learning and artificial intelligence.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nEstimating Agricultural Production from a Sample\n\n\n\nStatistics\n\nR\n\nSurvey Sampling\n\nRegression\n\n\n\nModel-based survey estimation using weighted least squares, an auxiliary area variable and the Brewer–Royall predictor.\n\n\n\n\n\n\n\n\n\n\n\n\nFlight Delay Analytics with Pandas and Polars\n\n\n\nPython\n\nData Analytics\n\nETL\n\nPolars\n\nPandas\n\n\n\nData cleaning, carrier-level performance indicators and a controlled eager/lazy processing benchmark on 2013 NYC flights.\n\n\n\n\n\n\n\n\n\n\n\n\nFootball Financial Analytics\n\n\n\nSports Analytics\n\nBusiness Intelligence\n\nPower BI\n\nDAX\n\nETL\n\n\n\nScalable Power BI dashboard and financial performance comparison of two fictional football clubs across five seasons.\n\n\n\n\n\n\n\n\n\n\n\n\nGenerative Models for Tabular Data\n\n\n\nDeep Learning\n\nStatistics\n\nGenerative AI\n\nPython\n\n\n\nMathematical foundations of diffusion models and empirical replication of TabDDPM for synthetic tabular data.\n\n\n\n\n\n\n\n\n\n\n\n\nPrincipal Component Analysis in Python\n\n\n\nPython\n\nStatistics\n\nPCA\n\nMultivariate Analysis\n\n\n\nDimensionality reduction of country-level numeric profiles using NumPy and scikit-learn, with a manual implementation check.\n\n\n\n\n\n\n\n\n\n\n\n\nRegional Cultural Participation: Clustering and Proximity Analysis\n\n\n\nStatistics\n\nClustering\n\nMultivariate Analysis\n\nR\n\nPublic Policy\n\n\n\nAn extended analysis of 18 Spanish territorial units using 12 cultural indicators, k-means, Ward clustering and metric/non-metric MDS.\n\n\n\n\n\n\n\n\n\n\n\n\nSpatial Analysis of Red-Legged Partridge Records\n\n\n\nR\n\nSpatial Statistics\n\nGIS\n\nEcology\n\n\n\nGBIF occurrence data, geospatial quality control, 25 km grids and Moran’s I in mainland Spain.\n\n\n\n\n\n\n\n\n\n\n\n\nStatistical Modelling of Wine Composition\n\n\n\nStatistics\n\nR\n\nRegression\n\nModel Selection\n\n\n\nMultiple linear regression, multicollinearity, transformations and model diagnostics on North Macedonian wines.\n\n\n\n\n\n\n\n\n\n\n\n\nSurvey Sampling for Hard-to-Reach Populations\n\n\n\nStatistics\n\nSurvey Sampling\n\nPublic Policy\n\n\n\nCritical assessment of respondent-driven sampling and verification of published weighted estimates in Nairobi.\n\n\n\n\n\n\n\n\n\n\n\n\nSurvival Analysis: Comparing Treatment Outcomes\n\n\n\nStatistics\n\nR\n\nSurvival Analysis\n\nHealthcare\n\n\n\nKaplan–Meier estimation, administrative censoring, life tables and log-rank inference in a historical clinical case study.\n\n\n\n\n\n\n\n\n\n\n\n\nWildlife Count Modelling with GLM and GLMM\n\n\n\nStatistics\n\nR\n\nGLM\n\nGLMM\n\nEcology\n\n\n\nPoisson and negative binomial models for repeated salamander counts at mining-affected and unaffected streams.\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/wildlife-count-models/index.html",
+    "href": "projects/wildlife-count-models/index.html",
+    "title": "Wildlife Count Modelling with GLM and GLMM",
+    "section": "",
+    "text": "Are observed salamander counts lower at mining-affected streams, and does accounting for repeated visits and overdispersion change the statistical model? This ecological case study uses the Salamanders data distributed with glmmTMB (Price et al., 2015)."
+  },
+  {
+    "objectID": "projects/wildlife-count-models/index.html#research-question",
+    "href": "projects/wildlife-count-models/index.html#research-question",
+    "title": "Wildlife Count Modelling with GLM and GLMM",
+    "section": "",
+    "text": "Are observed salamander counts lower at mining-affected streams, and does accounting for repeated visits and overdispersion change the statistical model? This ecological case study uses the Salamanders data distributed with glmmTMB (Price et al., 2015)."
+  },
+  {
+    "objectID": "projects/wildlife-count-models/index.html#dataset-and-design",
+    "href": "projects/wildlife-count-models/index.html#dataset-and-design",
+    "title": "Wildlife Count Modelling with GLM and GLMM",
+    "section": "Dataset and design",
+    "text": "Dataset and design\nAll 644 records were retained: 23 sites (12 unaffected, 11 affected), four visits and seven species/life-stage categories. The exposure is defined at site level, so 644 records are not 644 independent exposures. Counts of zero are retained; they are valid observations, not missing data. The analysis models observed counts rather than true abundance because detection probability and observation effort are not separately estimated.\n\n\n\nObserved counts by species and mining condition, original analysis."
+  },
+  {
+    "objectID": "projects/wildlife-count-models/index.html#model-development",
+    "href": "projects/wildlife-count-models/index.html#model-development",
+    "title": "Wildlife Count Modelling with GLM and GLMM",
+    "section": "Model development",
+    "text": "Model development\nThe baseline Poisson GLM uses a log link with mining status, species and visit as predictors. A site-specific random intercept accounts for repeated measurements in the mixed models. The negative binomial NB2 model additionally allows variance to exceed the mean, \\(\\operatorname{Var}(Y\\mid b)=\\mu+\\mu^2/\\theta\\).\nlibrary(glmmTMB)\ndata(Salamanders, package = \"glmmTMB\")\nd &lt;- transform(Salamanders, visita = factor(sample),\n               mined = relevel(factor(mined), ref = \"no\"))\nm0 &lt;- glm(count ~ mined + spp + visita, poisson, data = d)\nm1 &lt;- glmmTMB(count ~ mined + spp + visita + (1|site),\n              family = poisson, data = d)\nm2 &lt;- glmmTMB(count ~ mined + spp + visita + (1|site),\n              family = nbinom2, data = d)\nAIC(m0, m1, m2)\n\n\n\nModel\nAIC\nConverged\n\n\n\n\nPoisson GLM\n2045.46\nYes\n\n\nPoisson GLMM\n1958.66\nYes\n\n\nNegative binomial GLMM (NB2)\n1676.96\nYes\n\n\n\n\n\n\nComparison of model fit using reported AIC.\n\n\nDHARMa residual simulation identifies substantial overdispersion in the baseline Poisson GLM (dispersion 3.8345, p &lt; 2.2e−16). For NB2, dispersion is 0.96044 (p = 0.936), residual uniformity p = 0.5656 and zero-inflation test p = 0.348. These checks do not prove the assumptions, but support the NB2 specification over Poisson for these observations. No extra zero-inflation component is added solely because zeros are frequent."
+  },
+  {
+    "objectID": "projects/wildlife-count-models/index.html#estimated-association",
+    "href": "projects/wildlife-count-models/index.html#estimated-association",
+    "title": "Wildlife Count Modelling with GLM and GLMM",
+    "section": "Estimated association",
+    "text": "Estimated association\nThe NB2 mining coefficient is −2.264. Exponentiating gives an adjusted count ratio of 0.104 (95% Wald CI 0.060–0.181), equivalent to an estimated 89.6% lower conditional mean count in affected sites, holding species, visit and random-intercept value fixed. A separate mixed logistic model of count &gt; 0 gives an odds ratio of 0.067 for mining; this concerns odds of observed detection, not a probability ratio or occupancy estimate.\n\n\n\nOriginal conditional mean predictions; intervals describe the mean, not future individual counts."
+  },
+  {
+    "objectID": "projects/wildlife-count-models/index.html#conclusions-and-application",
+    "href": "projects/wildlife-count-models/index.html#conclusions-and-application",
+    "title": "Wildlife Count Modelling with GLM and GLMM",
+    "section": "Conclusions and application",
+    "text": "Conclusions and application\nThe observed counts at mining-affected sites are substantially lower after adjusting for visit and species. The negative binomial mixed model better accommodates the variability in the dataset, and the difference is not merely an artifact of selecting a Poisson model. However, the study is observational: habitat or site-level confounders may account for some association. This is not a causal estimate of mining damage. A monitoring program could balance visits, record effort and habitat, and use site-level validation; occupancy models would be required to explicitly separate detection from presence. A follow-up should also check species-specific mining interactions."
+  },
+  {
+    "objectID": "projects/wildlife-count-models/index.html#reproducibility",
+    "href": "projects/wildlife-count-models/index.html#reproducibility",
+    "title": "Wildlife Count Modelling with GLM and GLMM",
+    "section": "Reproducibility",
+    "text": "Reproducibility\nDownload original analysis code (R). Data are available through the R package. Dataset documentation. The published page reports the saved analysis; source code is provided separately and is not executed during website rendering."
+  },
+  {
+    "objectID": "projects/survival-analysis/index.html",
+    "href": "projects/survival-analysis/index.html",
+    "title": "Survival Analysis: Comparing Treatment Outcomes",
+    "section": "",
+    "text": "How does time to death differ between two treatment groups when some participants have incomplete follow-up? This historical academic case study examines a small randomized AZT versus placebo trial, not current clinical practice. The objective is to compare survival over a common time horizon rather than simply count deaths."
+  },
+  {
+    "objectID": "projects/survival-analysis/index.html#research-question",
+    "href": "projects/survival-analysis/index.html#research-question",
+    "title": "Survival Analysis: Comparing Treatment Outcomes",
+    "section": "",
+    "text": "How does time to death differ between two treatment groups when some participants have incomplete follow-up? This historical academic case study examines a small randomized AZT versus placebo trial, not current clinical practice. The objective is to compare survival over a common time horizon rather than simply count deaths."
+  },
+  {
+    "objectID": "projects/survival-analysis/index.html#data-and-preparation",
+    "href": "projects/survival-analysis/index.html#data-and-preparation",
+    "title": "Survival Analysis: Comparing Treatment Outcomes",
+    "section": "Data and preparation",
+    "text": "Data and preparation\nThe supplied exercise contains 32 patients, 16 per group, recruited between February 1987 and September 1988. The analysis fixes February 1989 as the administrative end date. Nine recorded last observations extend beyond that date; all nine are censored at the cutoff, including three originally recorded as events after it. Follow-up is measured in whole months from entry. Fifteen deaths and 17 right-censored observations remain (AZT: 4 deaths, 12 censored; placebo: 11 deaths, 5 censored). A censoring indicator is not an indicator of cure."
+  },
+  {
+    "objectID": "projects/survival-analysis/index.html#methods",
+    "href": "projects/survival-analysis/index.html#methods",
+    "title": "Survival Analysis: Comparing Treatment Outcomes",
+    "section": "Methods",
+    "text": "Methods\n\nAn actuarial life table groups follow-up into six-month intervals, estimating effective risk as \\(N_j-W_j/2\\) and multiplying interval-specific survival probabilities.\nKaplan–Meier uses exact recorded event months: \\(\\hat S(t)=\\prod_{t_j\\leq t}(1-d_j/n_j)\\). Censoring reduces subsequent risk sets but does not create drops in the curve. Events are processed before censoring at ties.\nGreenwood’s formula estimates standard errors; pointwise log-scale 95% confidence intervals communicate uncertainty. The log-rank test compares observed and expected deaths across event times.\n\n# Data frame: tiempo (months), evento (1 = death), tratamiento\nlibrary(survival)\nfit &lt;- survfit(Surv(tiempo, evento) ~ tratamiento, data = datos,\n               conf.type = \"log\")\nsummary(fit, times = c(6, 12, 18, 24))\nsurvdiff(Surv(tiempo, evento) ~ tratamiento, data = datos, rho = 0)"
+  },
+  {
+    "objectID": "projects/survival-analysis/index.html#results",
+    "href": "projects/survival-analysis/index.html#results",
+    "title": "Survival Analysis: Comparing Treatment Outcomes",
+    "section": "Results",
+    "text": "Results\nThe actuarial life table makes the effect of censoring on grouped risk sets explicit. Intervals are left-closed, right-open. The last interval only accommodates the two censorings at month 24; it is not evidence of follow-up through month 30.\n\n\n\n\n\n\n\n\n\n\nInterval (months)\nAt risk at start\nDeaths\nCensored\nEstimated cumulative survival\n\n\n\n\n0–6\n32\n7\n1\n77.78%\n\n\n6–12\n24\n6\n6\n55.56%\n\n\n12–18\n12\n1\n3\n50.26%\n\n\n18–24\n8\n1\n5\n41.13%\n\n\n24–30\n2\n0\n2\n41.13%\n\n\n\nKaplan–Meier avoids the uniform-censoring approximation within intervals. The arm-specific estimates at exact months are:\n\n\n\nTime\nAZT survival\nPlacebo survival\n\n\n\n\n6 months\n87.50%\n56.25%\n\n\n12 months\n77.78%\n37.50%\n\n\n18 months\n77.78%\n28.12%\n\n\n24 months\n51.85%\n28.12%\n\n\n\n\n\n\nKaplan–Meier curves reconstructed from the analytical follow-up table; marks denote censoring.\n\n\nThirteen of 15 deaths occurred before month 12. The pooled Kaplan–Meier estimate is 55.67% at month 12 and 40.08% at month 24 (95% CI 22.27–72.14%). The pooled median is 22 months; placebo reaches its median at month 8, whereas AZT does not reach median survival within follow-up. At month 12 the estimated separation is about 40 percentage points. At month 24 only one participant in each arm is still at risk immediately before that time; late comparisons are particularly uncertain.\nThe log-rank statistic is 5.4008 (1 degree of freedom, p = 0.0201). Under equality of survival curves, expected deaths are 8.38 and 6.62 for AZT and placebo, compared with 4 and 11 observed."
+  },
+  {
+    "objectID": "projects/survival-analysis/index.html#conclusions-and-limitations",
+    "href": "projects/survival-analysis/index.html#conclusions-and-limitations",
+    "title": "Survival Analysis: Comparing Treatment Outcomes",
+    "section": "Conclusions and limitations",
+    "text": "Conclusions and limitations\nThe observed separation is not restricted to the tail: in this particular dataset the AZT group has greater estimated survival during the first year. Accounting for censoring is essential because follow-up lengths differ. Random assignment supports a treatment interpretation conditional on the integrity of the trial and non-informative censoring, but the small sample, wide intervals, month-level recording and asymptotic test limit precision. Neither extrapolation beyond 24 months nor modern treatment recommendations follow from this exercise. Similar methods apply to insurance claim durations, customer churn and reliability studies where events may not yet have occurred.\nSource: MSc Applied Statistics coursework, December 2026. Results reported in the supplied report; aggregate visualization reconstructed from its analytical table. Individual records are not redistributed."
+  },
+  {
+    "objectID": "projects/respondent-driven-sampling/index.html",
+    "href": "projects/respondent-driven-sampling/index.html",
+    "title": "Survey Sampling for Hard-to-Reach Populations",
+    "section": "",
+    "text": "How can a survey reach young adults who may be missed by conventional school or household sampling, and how does recruitment through social networks change estimated prevalence? This project is a methodological review and partial replication of Jennings Mayo-Wilson et al. (2020), not original fieldwork.\nThe study recruited Kenyan residents aged 18–22 in Korogocho and Kawangware, Nairobi, in April 2017. Its analytical sample comprised 350 participants, 175 per settlement, after exclusions. Twenty initial seeds were selected purposively, three unsuccessful seeds replaced, and respondents could recruit up to three eligible contacts using numbered coupons. Recruitment reached six waves and the target within eight days; 327 of 365 coupons were returned."
+  },
+  {
+    "objectID": "projects/respondent-driven-sampling/index.html#question-and-context",
+    "href": "projects/respondent-driven-sampling/index.html#question-and-context",
+    "title": "Survey Sampling for Hard-to-Reach Populations",
+    "section": "",
+    "text": "How can a survey reach young adults who may be missed by conventional school or household sampling, and how does recruitment through social networks change estimated prevalence? This project is a methodological review and partial replication of Jennings Mayo-Wilson et al. (2020), not original fieldwork.\nThe study recruited Kenyan residents aged 18–22 in Korogocho and Kawangware, Nairobi, in April 2017. Its analytical sample comprised 350 participants, 175 per settlement, after exclusions. Twenty initial seeds were selected purposively, three unsuccessful seeds replaced, and respondents could recruit up to three eligible contacts using numbered coupons. Recruitment reached six waves and the target within eight days; 327 of 365 coupons were returned."
+  },
+  {
+    "objectID": "projects/respondent-driven-sampling/index.html#estimation-strategy",
+    "href": "projects/respondent-driven-sampling/index.html#estimation-strategy",
+    "title": "Survey Sampling for Hard-to-Reach Populations",
+    "section": "Estimation strategy",
+    "text": "Estimation strategy\nParticipants with more eligible contacts are more likely to be reached. The Volz–Heckathorn (RDS-II) estimator approximates relative inclusion probabilities using reported network sizes \\(d_i\\):\n\\[\\widehat P_{RDS-II}=\\frac{\\sum_i y_i/d_i}{\\sum_i 1/d_i}.\\]\nThis is a Hájek-type ratio estimator rather than an exactly design-unbiased Horvitz–Thompson estimator. The original study obtained weights in RDSAT and analyzed prevalence in STATA. In my coursework, I checked selected published estimates using the public microdata and supplied sampling_weights. Six of 356 records had no survey data, leaving 350, and one education response was excluded from the education denominator.\n# For a binary indicator and supplied sampling weights:\nvalid &lt;- !is.na(y) & !is.na(w)\nmean(y[valid])\nsum(w[valid] * y[valid]) / sum(w[valid])"
+  },
+  {
+    "objectID": "projects/respondent-driven-sampling/index.html#results",
+    "href": "projects/respondent-driven-sampling/index.html#results",
+    "title": "Survey Sampling for Hard-to-Reach Populations",
+    "section": "Results",
+    "text": "Results\n\n\n\nCharacteristic\nUnweighted\nWeighted\nPublished (rounded)\n\n\n\n\nPrimary education\n49.28%\n52.09%\n52%\n\n\nSecondary education or higher\n49.86%\n47.14%\n47%\n\n\nUnemployed in last seven days\n63.71%\n68.17%\n68%\n\n\n\n\n\n\nUnweighted and weighted estimates reported in the coursework.\n\n\nAll three weighted estimates agree with the publication after rounding. In particular, adjustment increases the unemployment estimate by 4.46 percentage points. This changes the substantive picture of employment disadvantage in the sample; it does not prove that the weighted estimate is closer to the unknown population value. The supplied weights sum to approximately 350 but are not exactly reproduced by normalizing the inverse of NetworkSize. This is a verification of reported estimates, not a reconstruction of the entire weighting algorithm."
+  },
+  {
+    "objectID": "projects/respondent-driven-sampling/index.html#conclusions-and-limitations",
+    "href": "projects/respondent-driven-sampling/index.html#conclusions-and-limitations",
+    "title": "Survey Sampling for Hard-to-Reach Populations",
+    "section": "Conclusions and limitations",
+    "text": "Conclusions and limitations\nNetwork recruitment was operationally effective in reaching the target quickly and beyond formal institutions. However, isolated individuals can be excluded, network sizes may be misreported (around 9% could not quantify them), recruitment may be selective, and women entered more slowly in one settlement. The study also prevented duplicate records, departing from theoretical sampling with replacement. These issues matter for public-sector surveys: assess coverage, recruitment patterns, weighting sensitivity and uncertainty before using prevalence estimates to allocate resources. No individual sensitive data are reproduced here."
+  },
+  {
+    "objectID": "projects/respondent-driven-sampling/index.html#sources",
+    "href": "projects/respondent-driven-sampling/index.html#sources",
+    "title": "Survey Sampling for Hard-to-Reach Populations",
+    "section": "Sources",
+    "text": "Sources\n\nJennings Mayo-Wilson et al. (2020), PLOS ONE, 15(4), e0231248: Article.\nJennings Mayo-Wilson (2019), RDS Dataset Kenya, v1.\n\nSource: MSc coursework, December 2026. Only aggregate results are included."
   },
   {
     "objectID": "projects/football-financial-analytics/index.html",
@@ -54,6 +187,90 @@
     "title": "Football Financial Analytics",
     "section": "Project materials",
     "text": "Project materials\nThe charts above are extracts from the original presentation. The following project deliverables are available for download:\n\nEditable Power BI dashboard (.pbix)\nExecutive presentation (.pptx)\nTechnical annex (.docx)\n\nThe dashboard can be opened in Power BI Desktop. Refreshing the source may require updating its local file connection. The original case brief and supplied workbook are not included."
+  },
+  {
+    "objectID": "projects/cultural-participation-clustering/index.html",
+    "href": "projects/cultural-participation-clustering/index.html",
+    "title": "Regional Cultural Participation: Clustering and Proximity Analysis",
+    "section": "",
+    "text": "Can Spanish territorial units with similar cultural and leisure participation profiles be identified, and which activities distinguish the resulting groups? This portfolio extension builds on the supplied R exercises (examen.R, practica_t7.R) and cultural dataset. Unlike the exploratory classroom scripts, the results on this page were recalculated from the complete supplied workbook using Python and a fixed seed; an equivalent R workflow is supplied separately. The original course scripts did not provide a complete interpreted project. The survey year, original data source, sampling uncertainty and denominators are not documented in the supplied workbook, so this is not a current official regional ranking."
+  },
+  {
+    "objectID": "projects/cultural-participation-clustering/index.html#objective-and-provenance",
+    "href": "projects/cultural-participation-clustering/index.html#objective-and-provenance",
+    "title": "Regional Cultural Participation: Clustering and Proximity Analysis",
+    "section": "",
+    "text": "Can Spanish territorial units with similar cultural and leisure participation profiles be identified, and which activities distinguish the resulting groups? This portfolio extension builds on the supplied R exercises (examen.R, practica_t7.R) and cultural dataset. Unlike the exploratory classroom scripts, the results on this page were recalculated from the complete supplied workbook using Python and a fixed seed; an equivalent R workflow is supplied separately. The original course scripts did not provide a complete interpreted project. The survey year, original data source, sampling uncertainty and denominators are not documented in the supplied workbook, so this is not a current official regional ranking."
+  },
+  {
+    "objectID": "projects/cultural-participation-clustering/index.html#dataset-and-preprocessing",
+    "href": "projects/cultural-participation-clustering/index.html#dataset-and-preprocessing",
+    "title": "Regional Cultural Participation: Clustering and Proximity Analysis",
+    "section": "Dataset and preprocessing",
+    "text": "Dataset and preprocessing\nThe workbook has 18 rows (17 autonomous communities plus a combined Ceuta and Melilla row) and 12 numeric percentage indicators covering reading, mobile internet, music, radio, cinema, sports and leisure. No numeric values are missing. A second text file contains only eight overlapping indicators; the full workbook is used instead. All territories receive equal weight, irrespective of population. Standardizing the columns prevents high-variance indicators such as fairs from dominating squared Euclidean distances. This is a modelling choice; unscaled results are compared as a sensitivity check."
+  },
+  {
+    "objectID": "projects/cultural-participation-clustering/index.html#selecting-a-clustering-solution",
+    "href": "projects/cultural-participation-clustering/index.html#selecting-a-clustering-solution",
+    "title": "Regional Cultural Participation: Clustering and Proximity Analysis",
+    "section": "Selecting a clustering solution",
+    "text": "Selecting a clustering solution\nK-means minimizes within-group squared distances; Ward’s hierarchical method merges groups to minimize the increase in within-cluster sum of squares. Silhouette values compare within-group cohesion with separation from the nearest other group (higher is better). Explained variation is reported alongside silhouette, because it necessarily increases with k and cannot determine the number of clusters alone.\n\n\n\nk\nMean silhouette\nBetween-cluster variation\n\n\n\n\n2\n0.162\n22.1%\n\n\n3\n0.164\n37.8%\n\n\n4\n0.148\n46.4%\n\n\n5\n0.128\n52.6%\n\n\n\nAmong k = 2–5, k = 3 has the highest silhouette. The difference from k = 2 is only 0.002, and both mean silhouettes are low: the groups have weak separation. Three groups are retained for descriptive comparison, not because the data establish three natural populations. The adjusted Rand index comparing k-means and Ward at this k is 0.763 (1 indicates identical partitions); the index comparing standardized and unscaled k-means is 0.343. Cophenetic correlations for Ward, average and complete linkage are 0.561, 0.684 and 0.598, respectively; these assess preservation of original distances, not classification accuracy.\n\n\n\nWard dendrogram calculated from the standardized workbook."
+  },
+  {
+    "objectID": "projects/cultural-participation-clustering/index.html#regional-profiles",
+    "href": "projects/cultural-participation-clustering/index.html#regional-profiles",
+    "title": "Regional Cultural Participation: Clustering and Proximity Analysis",
+    "section": "Regional profiles",
+    "text": "Regional profiles\nGroups are ordered by mean fairs attendance (highest first); numerical labels have no intrinsic meaning.\n\n\n\n\n\n\n\nGroup\nTerritorial units\n\n\n\n\n1\nAndalucía, Asturias (Principado de), Baleares (Illes), Cataluña, Comunitat Valenciana, Extremadura, Ceuta y Melilla\n\n\n2\nAragón, Castilla y León, Castilla-La Mancha, Galicia, Madrid (Comunidad de), Murcia (Región de), Navarra (Comunidad Foral de), País Vasco\n\n\n3\nCanarias, Cantabria, Rioja (La)\n\n\n\n\n\n\nIndicator (%)\nGroup 1\nGroup 2\nGroup 3\n\n\n\n\nBooks at home\n90.8\n93.5\n94.6\n\n\nMobile internet\n84.5\n79.9\n84.7\n\n\nClassical concerts\n8.0\n10.9\n7.5\n\n\nContemporary concerts\n30.3\n33.7\n29.4\n\n\nMusic purchases\n5.2\n7.3\n5.4\n\n\nRadio\n71.7\n79.0\n79.4\n\n\nCinema\n37.9\n39.4\n45.2\n\n\nSports events\n33.8\n32.1\n23.6\n\n\nFairs\n56.0\n44.4\n29.3\n\n\nBook fairs/festivals\n20.9\n21.2\n14.8\n\n\nAmusement parks\n20.6\n17.9\n11.3\n\n\nWater parks\n19.8\n14.8\n11.0\n\n\n\n\n\n\nStandardized group profiles; zero means the equally weighted regional average.\n\n\n\nGroup 1 (7 units): relatively high on fairs (56.0%) and water parks (19.8%); relatively low on radio (71.7%) and books at home (90.8%) compared with the equally weighted regional means. These are descriptive contrasts, not individual-level behaviours.\nGroup 2 (8 units): relatively high on classical concerts (10.9%) and music purchases (7.3%); relatively low on mobile internet (79.9%) and water parks (14.8%) compared with the equally weighted regional means. These are descriptive contrasts, not individual-level behaviours.\nGroup 3 (3 units): relatively high on cinema (45.2%) and books at home (94.6%); relatively low on sports events (23.6%) and amusement parks (11.3%) compared with the equally weighted regional means. These are descriptive contrasts, not individual-level behaviours."
+  },
+  {
+    "objectID": "projects/cultural-participation-clustering/index.html#proximity-analysis",
+    "href": "projects/cultural-participation-clustering/index.html#proximity-analysis",
+    "title": "Regional Cultural Participation: Clustering and Proximity Analysis",
+    "section": "Proximity analysis",
+    "text": "Proximity analysis\nClassical metric multidimensional scaling double-centres squared Euclidean distances and retains the two largest positive eigenvalues. The resulting plane retains 50.8% of positive eigenvalue mass. Since distances are Euclidean distances on standardized indicators, the solution is equivalent to PCA scores up to sign/rotation. The two-dimensional picture is a lossy display of the 12-dimensional clustering, not a substitute for the original distances.\n\n\n\nMetric MDS of territories, coloured by k-means group.\n\n\n\nNon-metric MDS (additional sensitivity analysis)\nUnlike classical MDS, non-metric MDS tries to preserve the ordering of dissimilarities rather than their exact numerical values. A new analysis of the same workbook using 20 random initializations, two dimensions and normalized Stress-1 gave stress 0.161. Spearman correlation between original distances and fitted distances is 0.878. The scatterplot below shows the remaining distortions. This is a new extension of the classroom proximity-analysis work, not an original reported result. The two-dimensional solution remains an exploratory summary, not evidence that the clusters are separated.\n\n\n\nOriginal versus fitted distances from non-metric MDS."
+  },
+  {
+    "objectID": "projects/cultural-participation-clustering/index.html#conclusions-and-limitations",
+    "href": "projects/cultural-participation-clustering/index.html#conclusions-and-limitations",
+    "title": "Regional Cultural Participation: Clustering and Proximity Analysis",
+    "section": "Conclusions and limitations",
+    "text": "Conclusions and limitations\nThe workbook shows contrasting participation profiles rather than a single universal high-to-low cultural scale. The table identifies concrete activities that distinguish each group and can help formulate questions about access to cultural and leisure infrastructure. However, the small number of territorial units, sensitivity to scaling and unknown survey design limit generalization. Groups are not causal categories, and regional percentages cannot establish individual relationships. A public-sector follow-up would obtain the original survey year, population weights and sampling errors, assess cluster stability, and include demographic and geographic covariates before making resource-allocation decisions."
+  },
+  {
+    "objectID": "projects/cultural-participation-clustering/index.html#reproducibility",
+    "href": "projects/cultural-participation-clustering/index.html#reproducibility",
+    "title": "Regional Cultural Participation: Clustering and Proximity Analysis",
+    "section": "Reproducibility",
+    "text": "Reproducibility\nPython analysis script reproduces the reported clustering with the original workbook. Equivalent R workflow demonstrates the original R-based approach with standardized variables and metric and non-metric MDS; R and Python initializations may yield different local optima. The workbook is not redistributed because its source and redistribution rights are not specified. Results shown here are a new extension, not outputs claimed to have been present in the submitted exercise."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Amalia Huggias Henche",
+    "section": "",
+    "text": "I am a Mathematics graduate from the University of Seville, currently pursuing a Master’s degree in Applied Statistics at the University of Granada.\nMy background combines mathematical foundations, statistical inference, multivariate analysis and predictive modelling, with a strong interest in applying quantitative methods to real-world problems.\nI have professional experience at NTT DATA in the banking sector, working on artificial intelligence, data processing, automation and data-driven solutions.\nI am particularly interested in statistical modelling, financial and insurance analytics, machine learning and quantitative research.\nMy current Master’s thesis focuses on age-period-cohort models with applications in insurance."
+  },
+  {
+    "objectID": "index.html#areas-of-expertise",
+    "href": "index.html#areas-of-expertise",
+    "title": "Amalia Huggias Henche",
+    "section": "Areas of expertise",
+    "text": "Areas of expertise\n\n\nStatistical Modelling\nLinear and multiple regression, generalized linear models (GLMs), logistic, binomial and Poisson models, mixed-effects models and discrete response models.\n\n\nMultivariate Analysis\nPrincipal component analysis (PCA), clustering, proximity data analysis and metric and non-metric multidimensional scaling (MDS).\n\n\nMachine Learning\nClassification and regression trees, predictive modelling, model selection, ROC curves, validation and performance evaluation.\n\n\nStatistical Inference\nParameter estimation, hypothesis testing, survey sampling, ANOVA and design of experiments.\n\n\nData Analytics & Engineering\nExploratory data analysis, data cleaning, transformation, integration, visualization and ETL processes.\n\n\nBusiness Intelligence\nInteractive dashboards, financial analytics, strategic KPIs, Power BI, Power Query and DAX.\n\n\nArtificial Intelligence\nDeep Learning, generative models, diffusion models, RAG architectures, embeddings, MCP and AI agents.\n\n\nStatistical Computing\nStatistical programming, mathematical modelling, computational methods and reproducible research using R, Python, MATLAB and Quarto."
+  },
+  {
+    "objectID": "index.html#technical-skills",
+    "href": "index.html#technical-skills",
+    "title": "Amalia Huggias Henche",
+    "section": "Technical skills",
+    "text": "Technical skills\n\nProgramming & Statistical Computing\nR, Python, MATLAB, Java, FreeFem++.\nPython Libraries\nNumPy, Pandas, Polars, Matplotlib, Scikit-learn.\nStatistical Analysis\nRegression, generalized linear models (GLMs), mixed-effects models, discrete response models, survival analysis, survey sampling, ANOVA, experimental design, PCA, clustering, metric and non-metric MDS, spatial statistics.\nBusiness Intelligence\nPower BI, Power Query, DAX, Advanced Excel.\nData Science & Artificial Intelligence\nMachine Learning, Deep Learning, Big Data, ETL, RAG, MCP, Elasticsearch.\nGeospatial Analytics\nQGIS, GBIF, spatial data processing, cartography, spatial autocorrelation.\nDevelopment & Automation\nGit, GitHub, Quarto, R Markdown, Postman, Selenium, n8n, Spring Boot, REST APIs."
+  },
+  {
+    "objectID": "index.html#explore-my-work",
+    "href": "index.html#explore-my-work",
+    "title": "Amalia Huggias Henche",
+    "section": "Explore my work",
+    "text": "Explore my work\nDiscover my academic research, statistical analyses, machine learning experiments and business intelligence projects.\nView my projects\nMore about me"
   },
   {
     "objectID": "about.html",
@@ -112,32 +329,172 @@
     "text": "Curriculum Vitae\nDownload my CV (PDF)"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Amalia Huggias Henche",
+    "objectID": "projects/agricultural-survey-estimation/index.html",
+    "href": "projects/agricultural-survey-estimation/index.html",
+    "title": "Estimating Agricultural Production from a Sample",
     "section": "",
-    "text": "I am a Mathematics graduate from the University of Seville, currently pursuing a Master’s degree in Applied Statistics at the University of Granada.\nMy background combines mathematical foundations, statistical inference, multivariate analysis and predictive modelling, with a strong interest in applying quantitative methods to real-world problems.\nI have professional experience at NTT DATA in the banking sector, working on artificial intelligence, data processing, automation and data-driven solutions.\nI am particularly interested in statistical modelling, financial and insurance analytics, machine learning and quantitative research.\nMy current Master’s thesis focuses on age-period-cohort models with applications in insurance."
+    "text": "Estimate mean production across 120 farms when only 27 have measured output but the population mean area is known. Auxiliary information can improve the relevance of a sample estimate when production and farm size are related."
   },
   {
-    "objectID": "index.html#areas-of-expertise",
-    "href": "index.html#areas-of-expertise",
-    "title": "Amalia Huggias Henche",
-    "section": "Areas of expertise",
-    "text": "Areas of expertise\n\n\nStatistical Modelling\nLinear and multiple regression, generalized linear models (GLMs), logistic, binomial and Poisson models, mixed-effects models and discrete response models.\n\n\nMultivariate Analysis\nPrincipal component analysis (PCA), clustering, proximity data analysis and metric and non-metric multidimensional scaling (MDS).\n\n\nMachine Learning\nClassification and regression trees, predictive modelling, model selection, ROC curves, validation and performance evaluation.\n\n\nStatistical Inference\nParameter estimation, hypothesis testing, survey sampling, ANOVA and design of experiments.\n\n\nData Analytics & Engineering\nExploratory data analysis, data cleaning, transformation, integration, visualization and ETL processes.\n\n\nBusiness Intelligence\nInteractive dashboards, financial analytics, strategic KPIs, Power BI, Power Query and DAX.\n\n\nArtificial Intelligence\nDeep Learning, generative models, diffusion models, RAG architectures, embeddings, MCP and AI agents.\n\n\nStatistical Computing\nStatistical programming, mathematical modelling, computational methods and reproducible research using R, Python, MATLAB and Quarto."
+    "objectID": "projects/agricultural-survey-estimation/index.html#objective",
+    "href": "projects/agricultural-survey-estimation/index.html#objective",
+    "title": "Estimating Agricultural Production from a Sample",
+    "section": "",
+    "text": "Estimate mean production across 120 farms when only 27 have measured output but the population mean area is known. Auxiliary information can improve the relevance of a sample estimate when production and farm size are related."
   },
   {
-    "objectID": "index.html#technical-skills",
-    "href": "index.html#technical-skills",
-    "title": "Amalia Huggias Henche",
-    "section": "Technical skills",
-    "text": "Technical skills\n\nProgramming & Statistical Computing\nR Python MATLAB Java FreeFem++\nPython Libraries\nNumPy Pandas Polars Matplotlib Scikit-learn\nBusiness Intelligence\nPower BI Power Query DAX Advanced Excel\nData Science & Artificial Intelligence\nMachine Learning Deep Learning Big Data ETL RAG MCP Elasticsearch\nDevelopment & Automation\nGit GitHub Quarto R Markdown Postman Selenium n8n Spring Boot REST APIs"
+    "objectID": "projects/agricultural-survey-estimation/index.html#data-and-model",
+    "href": "projects/agricultural-survey-estimation/index.html#data-and-model",
+    "title": "Estimating Agricultural Production from a Sample",
+    "section": "Data and model",
+    "text": "Data and model\nThe sample contains farm area \\(x\\) and production \\(y\\). Areas span 21–41 units, with sample mean 30.1481 and sample mean production 37,384.26 units. The population mean area is 31.2. The original source does not specify the physical units or sampling design, so neither is assumed here.\nThe superpopulation model is \\(Y_i=\\beta x_i+\\sqrt{x_i}u_i\\), with independent mean-zero errors and common variance for \\(u_i\\). Consequently, \\(\\mathrm{Var}(Y_i\\mid x_i)=\\sigma^2 x_i\\). Weighted least squares through the origin uses weights \\(1/x_i\\) and estimates \\(\\hat\\beta=\\sum y_i/\\sum x_i\\).\n# granjas.txt is the original course data file (not supplied here).\ngranjas &lt;- read.table(\"granjas.txt\", header = TRUE)\nfit &lt;- lm(y ~ x - 1, data = granjas, weights = 1/x)\nfit_free &lt;- lm(y ~ x, data = granjas, weights = 1/x)\nu &lt;- residuals(fit) / sqrt(granjas$x)\nplot(granjas$x, u); abline(h = 0)"
   },
   {
-    "objectID": "index.html#explore-my-work",
-    "href": "index.html#explore-my-work",
-    "title": "Amalia Huggias Henche",
-    "section": "Explore my work",
-    "text": "Explore my work\nDiscover my academic research, statistical analyses, machine learning experiments and business intelligence projects.\nView my projects\nMore about me"
+    "objectID": "projects/agricultural-survey-estimation/index.html#diagnostics-and-findings",
+    "href": "projects/agricultural-survey-estimation/index.html#diagnostics-and-findings",
+    "title": "Estimating Agricultural Production from a Sample",
+    "section": "Diagnostics and findings",
+    "text": "Diagnostics and findings\nThe correlation between area and production is 0.6902. The fitted slope is 1,240.018; allowing an intercept gives −17,383.47 + 1,816.62 × area. The two fits diverge at the ends of the observed area range, and no farms near zero are available to establish the origin restriction. Two unusually low outputs (3,217 and 3,993 at areas 26 and 29) are retained because there is no evidence of measurement error.\n\n\n\nComparison of fitted regressions from the original report.\n\n\nThe transformed residual standard deviations are 2,587.22 for areas at or below 30 and 1,354.05 above 30; the smaller farms also tend to have more negative residuals. The plots therefore provide only partial support for the assumed mean and variance structure."
+  },
+  {
+    "objectID": "projects/agricultural-survey-estimation/index.html#population-prediction",
+    "href": "projects/agricultural-survey-estimation/index.html#population-prediction",
+    "title": "Estimating Agricultural Production from a Sample",
+    "section": "Population prediction",
+    "text": "Population prediction\nThe Brewer–Royall predictor combines observed output with predicted output of the unobserved farms:\n\\[\\hat{\\bar Y}=\\frac{\\sum_{i\\in s}y_i+\\hat\\beta(N\\bar X-\\sum_{i\\in s}x_i)}{N}=\\bar X\\frac{\\bar y_s}{\\bar x_s}.\\]\n\n\n\nQuantity\nValue\n\n\n\n\nObserved farms\n27 of 120\n\n\nSample mean production\n37,384.26\n\n\nRatio-based population mean\n38,688.57\n\n\nDifference\n+1,304.31 (3.49%)\n\n\n\n\n\n\nComparison of sample and model-based population mean, based on reported estimates."
+  },
+  {
+    "objectID": "projects/agricultural-survey-estimation/index.html#conclusions-and-limitations",
+    "href": "projects/agricultural-survey-estimation/index.html#conclusions-and-limitations",
+    "title": "Estimating Agricultural Production from a Sample",
+    "section": "Conclusions and limitations",
+    "text": "Conclusions and limitations\nThe higher population mean area makes the model-based estimate larger than the unadjusted sample mean. Area is useful but clearly does not explain all differences in farm output: two comparatively unproductive farms would be missed by a size-only prediction. In operational use, crop type, soil, irrigation and management could help explain deviations; collecting this information is a proposed extension, not an observed finding. The estimate is conditional on the superpopulation model and its optimality is not design-based. No confidence interval or design-based precision claim is made without the raw data and sampling design.\nSource: MSc survey sampling coursework, November 2026. Original numerical results and figure; no raw farm data supplied."
+  },
+  {
+    "objectID": "projects/flight-data-polars/index.html",
+    "href": "projects/flight-data-polars/index.html",
+    "title": "Flight Delay Analytics with Pandas and Polars",
+    "section": "",
+    "text": "How do arrival-delay patterns differ by airline, and can a tabular data pipeline compute equivalent results more efficiently using Polars? This case study uses nycflights13::flights, a dataset of 336,776 departures from New York City in 2013 with 19 variables."
+  },
+  {
+    "objectID": "projects/flight-data-polars/index.html#business-question",
+    "href": "projects/flight-data-polars/index.html#business-question",
+    "title": "Flight Delay Analytics with Pandas and Polars",
+    "section": "",
+    "text": "How do arrival-delay patterns differ by airline, and can a tabular data pipeline compute equivalent results more efficiently using Polars? This case study uses nycflights13::flights, a dataset of 336,776 departures from New York City in 2013 with 19 variables."
+  },
+  {
+    "objectID": "projects/flight-data-polars/index.html#data-preparation-and-indicators",
+    "href": "projects/flight-data-polars/index.html#data-preparation-and-indicators",
+    "title": "Flight Delay Analytics with Pandas and Polars",
+    "section": "Data preparation and indicators",
+    "text": "Data preparation and indicators\nOnly the carrier and arrival delay (minutes) are required. Of 336,776 rows, 9,430 have missing arrival delays (2.80%); the analysis retains 327,346. Missing delay does not mean zero delay and may be related to cancelled or diverted flights. A delayed flight is defined here as arriving more than 15 minutes late. There are 77,630 such flights, 23.71% of flights with known arrival delay. Grouped indicators are count, mean, standard deviation and delay share.\nimport polars as pl\n\ndef summarize(frame):\n    return (frame.select(\"carrier\", \"arr_delay\")\n            .drop_nulls(subset=[\"arr_delay\"])\n            .with_columns((pl.col(\"arr_delay\") &gt; 15).alias(\"late\"))\n            .group_by(\"carrier\")\n            .agg(pl.len().alias(\"n\"),\n                 pl.col(\"arr_delay\").mean().alias(\"mean_delay\"),\n                 pl.col(\"arr_delay\").std().alias(\"sd_delay\"),\n                 (100*pl.col(\"late\").mean()).alias(\"late_pct\"))\n            .sort(\"carrier\"))\n\neager = summarize(pl.read_csv(\"flights.csv\"))\nlazy = summarize(pl.scan_csv(\"flights.csv\")).collect()"
+  },
+  {
+    "objectID": "projects/flight-data-polars/index.html#operational-findings",
+    "href": "projects/flight-data-polars/index.html#operational-findings",
+    "title": "Flight Delay Analytics with Pandas and Polars",
+    "section": "Operational findings",
+    "text": "Operational findings\n\n\n\nDelay share by carrier (original reported aggregates).\n\n\n\n\n\nCarrier\nValid flights\nMean delay (min)\nSD (min)\nLate share\n\n\n\n\nF9\n681\n21.92\n61.65\n37.30%\n\n\nFL\n3,175\n20.12\n54.09\n33.54%\n\n\nYV\n544\n15.56\n52.92\n31.43%\n\n\nEV\n51,108\n15.80\n49.86\n31.36%\n\n\nMQ\n25,037\n10.77\n43.17\n27.07%\n\n\nB6\n54,049\n9.46\n42.84\n26.11%\n\n\n9E\n17,294\n7.38\n50.09\n24.92%\n\n\nWN\n12,044\n9.65\n46.88\n24.86%\n\n\nOO\n29\n11.93\n48.58\n24.14%\n\n\nUA\n57,782\n3.56\n40.98\n21.79%\n\n\nAA\n31,947\n0.36\n42.52\n18.79%\n\n\nDL\n47,658\n1.64\n44.40\n18.23%\n\n\nVX\n5,116\n1.76\n49.97\n18.06%\n\n\nUS\n19,831\n2.13\n33.07\n17.95%\n\n\nAS\n709\n-9.93\n36.48\n14.39%\n\n\nHA\n342\n-6.92\n75.13\n12.57%\n\n\n\nF9 has the largest delay share and mean delay, while AS and HA arrive early on average. However HA has the highest delay standard deviation (75.13 minutes), and OO has just 29 valid flights. The sample sizes and variability differ greatly. A manager prioritizing disruption volume should consider EV, which has a far greater flight volume than F9; multiplying delay shares by volumes gives a different picture from ranking by rates alone. These are descriptive comparisons, not evidence that the carrier causes the delay. Route mix, weather, airport and departure time may confound them."
+  },
+  {
+    "objectID": "projects/flight-data-polars/index.html#benchmark",
+    "href": "projects/flight-data-polars/index.html#benchmark",
+    "title": "Flight Delay Analytics with Pandas and Polars",
+    "section": "Benchmark",
+    "text": "Benchmark\nThe coursework compared identical column selection and aggregation in Pandas and Polars, verified output equivalence with assert_frame_equal, and timed five repetitions per method using median elapsed time. Lazy evaluation builds an optimized query before execution, allowing projection and filter pushdown.\n\n\n\nImplementation\nMedian seconds\nSpeed-up vs. Pandas\n\n\n\n\nPandas\n0.2010\n1.00×\n\n\nPolars eager\n0.0345\n5.83×\n\n\nPolars lazy\n0.0218\n9.21×\n\n\n\n\n\n\nReported median benchmark timings."
+  },
+  {
+    "objectID": "projects/flight-data-polars/index.html#conclusions-and-limitations",
+    "href": "projects/flight-data-polars/index.html#conclusions-and-limitations",
+    "title": "Flight Delay Analytics with Pandas and Polars",
+    "section": "Conclusions and limitations",
+    "text": "Conclusions and limitations\nThe two operational indicators distinguish frequent delays from average delay severity. Carrier comparisons should be stratified by route and operating conditions before drawing performance conclusions; missing arrival outcomes should also be investigated. On the original machine and task, Polars lazy achieved the fastest median time while maintaining equivalent results. This is evidence for this workload, not a universal speed guarantee. A production benchmark should record versions, hardware, cache state and memory use, and test larger files and alternative formats."
+  },
+  {
+    "objectID": "projects/flight-data-polars/index.html#reproducibility",
+    "href": "projects/flight-data-polars/index.html#reproducibility",
+    "title": "Flight Delay Analytics with Pandas and Polars",
+    "section": "Reproducibility",
+    "text": "Reproducibility\nDataset: nycflights13. In R, write.csv(nycflights13::flights, \"flights.csv\", row.names=FALSE, na=\"\") creates the source file for the Python workflow. Reproduction script contains the same metrics and benchmark structure. It is not executed during website generation; the timings on this page are from the supplied original report."
+  },
+  {
+    "objectID": "projects/pca-country-profiles/index.html",
+    "href": "projects/pca-country-profiles/index.html",
+    "title": "Principal Component Analysis in Python",
+    "section": "",
+    "text": "Can seven correlated numerical variables describing countries be represented by only two dimensions without losing most of the variation? The supplied academic file women_track_records.csv contains 55 country observations, one identifier (COUNTRY) and seven numerical variables (X1–X7). The coursework does not provide a data dictionary or measurement units; conclusions are about relative profiles, not athletic performance rankings or current national statistics.\nOne row contains a missing entry and is removed, leaving 54 complete profiles. Each variable is centred and divided by its sample standard deviation so that differences in units do not dominate the analysis. All pairwise correlations are positive (0.498–0.884); X1 and X2 are most strongly correlated."
+  },
+  {
+    "objectID": "projects/pca-country-profiles/index.html#objective-and-data",
+    "href": "projects/pca-country-profiles/index.html#objective-and-data",
+    "title": "Principal Component Analysis in Python",
+    "section": "",
+    "text": "Can seven correlated numerical variables describing countries be represented by only two dimensions without losing most of the variation? The supplied academic file women_track_records.csv contains 55 country observations, one identifier (COUNTRY) and seven numerical variables (X1–X7). The coursework does not provide a data dictionary or measurement units; conclusions are about relative profiles, not athletic performance rankings or current national statistics.\nOne row contains a missing entry and is removed, leaving 54 complete profiles. Each variable is centred and divided by its sample standard deviation so that differences in units do not dominate the analysis. All pairwise correlations are positive (0.498–0.884); X1 and X2 are most strongly correlated."
+  },
+  {
+    "objectID": "projects/pca-country-profiles/index.html#two-implementations",
+    "href": "projects/pca-country-profiles/index.html#two-implementations",
+    "title": "Principal Component Analysis in Python",
+    "section": "Two implementations",
+    "text": "Two implementations\nFor the standardized matrix \\(Z\\), calculate \\(R=Z^\\top Z/(n-1)\\) and its eigenvectors. The principal component scores are \\(ZV_k\\), where \\(V_k\\) contains the first \\(k\\) eigenvectors. Compare this with scikit-learn, allowing for arbitrary signs of eigenvectors.\nimport numpy as np\nimport pandas as pd\nfrom sklearn.decomposition import PCA\nraw = pd.read_csv(\"women_track_records.csv\").dropna()\nx = raw.select_dtypes(include=\"number\")\nz = (x - x.mean()) / x.std(ddof=1)\nvalues, vectors = np.linalg.eigh(z.cov())\norder = np.argsort(values)[::-1]\nvalues, vectors = values[order], vectors[:, order]\nmanual = z.to_numpy() @ vectors[:, :2]\npca = PCA(n_components=2).fit(z)\nscores = pca.transform(z)\nsigns = np.sign((manual * scores).sum(axis=0))\nassert np.allclose(manual, scores * signs)"
+  },
+  {
+    "objectID": "projects/pca-country-profiles/index.html#results",
+    "href": "projects/pca-country-profiles/index.html#results",
+    "title": "Principal Component Analysis in Python",
+    "section": "Results",
+    "text": "Results\n\n\n\nComponent\nExplained variance\nCumulative\n\n\n\n\nPC1\n72.46%\n72.46%\n\n\nPC2\n8.53%\n80.99%\n\n\nPC3\n6.33%\n87.32%\n\n\nPC4\n5.23%\n92.55%\n\n\nPC5\n3.82%\n96.36%\n\n\nPC6\n2.00%\n98.36%\n\n\nPC7\n1.64%\n100%\n\n\n\n\n\n\nExplained variance based on the saved numerical results.\n\n\n\n\n\nOriginal two-dimensional country scores.\n\n\nThe first axis has positive and similarly sized coefficients across all seven variables: Western Samoa and Cook Islands lie toward the high end, while Czechoslovakia lies toward the low end. The second axis contrasts X1–X3 with X4–X7, especially X5. Denmark has a notably negative PC2 and near-zero PC1, indicating an unusual relative profile, not simply a high or low overall score. Countries cluster visually near the centre, but there are no clear discrete groups. Czechoslovakia has an X6 value 4.86 standard deviations below the mean, warranting a sensitivity analysis rather than automatic deletion."
+  },
+  {
+    "objectID": "projects/pca-country-profiles/index.html#conclusions-and-limitations",
+    "href": "projects/pca-country-profiles/index.html#conclusions-and-limitations",
+    "title": "Principal Component Analysis in Python",
+    "section": "Conclusions and limitations",
+    "text": "Conclusions and limitations\nTwo components retain roughly 81% of standardized variation and the manual and library implementations agree up to sign. This supports a compact representation for exploratory comparison, visualization or a later clustering model. It does not establish latent causal factors, nor is 81% a measure of predictive accuracy. The missing data, outlier and unknown variable definitions limit substantive interpretation; an improved project would obtain the data dictionary and compare robust or leave-one-out PCA. Original historical country labels are preserved.\nSource: MSc Python coursework. The original CSV is not included in the materials received; results are preserved from the PDF and the code above documents the method, not a fresh execution."
+  },
+  {
+    "objectID": "projects/spatial-red-legged-partridge/index.html",
+    "href": "projects/spatial-red-legged-partridge/index.html",
+    "title": "Spatial Analysis of Red-Legged Partridge Records",
+    "section": "",
+    "text": "Identify how reported occurrences of red-legged partridge (Alectoris rufa) vary across mainland Spain during January–March 2023 and assess whether neighbouring cells tend to have similar recording intensity. The workflow demonstrates reproducible spatial data preparation, mapping and exploratory inference in R, with export for QGIS."
+  },
+  {
+    "objectID": "projects/spatial-red-legged-partridge/index.html#objective",
+    "href": "projects/spatial-red-legged-partridge/index.html#objective",
+    "title": "Spatial Analysis of Red-Legged Partridge Records",
+    "section": "",
+    "text": "Identify how reported occurrences of red-legged partridge (Alectoris rufa) vary across mainland Spain during January–March 2023 and assess whether neighbouring cells tend to have similar recording intensity. The workflow demonstrates reproducible spatial data preparation, mapping and exploratory inference in R, with export for QGIS."
+  },
+  {
+    "objectID": "projects/spatial-red-legged-partridge/index.html#data-quality-and-workflow",
+    "href": "projects/spatial-red-legged-partridge/index.html#data-quality-and-workflow",
+    "title": "Spatial Analysis of Red-Legged Partridge Records",
+    "section": "Data quality and workflow",
+    "text": "Data quality and workflow\nThe saved GBIF query returned 6,353 records. Quality control checked coordinates, years, unique GBIF keys and coordinate uncertainty. Five records with known uncertainty exceeding 5 km were removed, leaving 6,348; 5,574 (87.8%) have no declared positional uncertainty. After spatial clipping using the largest Spanish polygon from Natural Earth, 5,802 records remained. All were assigned to one grid cell. One source contributes 5,441 of the cleaned records (85.7%), a major source of potential coverage bias.\n\n\n\nStage\nRecords\n\n\n\n\nGBIF query\n6,353\n\n\nAfter quality filters\n6,348\n\n\nMainland Spain and assigned to grid\n5,802\n\n\n\nCoordinates are projected from WGS84 to ETRS89 / LAEA Europe (EPSG:3035) for meaningful area calculations. A 25 × 25 km grid is clipped to the mainland boundary. Counts are normalized by actual cell area to obtain records per 100 km²; cells below 500 km² are excluded from the density map and spatial test to avoid unstable border ratios.\n\n\n\nOriginal aggregated occurrence map.\n\n\n\n\n\nOriginal area-normalized recording intensity map. Grey cells are excluded by area, not absence."
+  },
+  {
+    "objectID": "projects/spatial-red-legged-partridge/index.html#spatial-autocorrelation",
+    "href": "projects/spatial-red-legged-partridge/index.html#spatial-autocorrelation",
+    "title": "Spatial Analysis of Red-Legged Partridge Records",
+    "section": "Spatial autocorrelation",
+    "text": "Spatial autocorrelation\nA queen neighbourhood includes cells sharing a side or vertex, with row-standardized weights. Moran’s \\(I\\) compares centred values in neighbouring cells; the analysis uses \\(z=\\log(1+\\text{records per 100 km}^2)\\) to limit extreme values while preserving zeros.\nlibrary(spdep)\nnb &lt;- poly2nb(analisis, queen = TRUE)\nw &lt;- nb2listw(nb, style = \"W\", zero.policy = TRUE)\nset.seed(2026)\nmoran.mc(analisis$z, w, nsim = 999,\n         alternative = \"two.sided\", zero.policy = TRUE)\nThe observed Moran’s I is 0.35713 with rank 1,000 among 999 permutations plus the observed value. The printed extremely small p-value is not supported by the simulation resolution. Using the usual plus-one convention, the upper-tail estimate is 0.001 (0.002 if doubled for equal tails). This supports positive spatial association under exchangeability, not the exact printed p-value. No isolated cells were reported.\n\n\n\nOriginal Moran scatterplot."
+  },
+  {
+    "objectID": "projects/spatial-red-legged-partridge/index.html#conclusions-and-limitations",
+    "href": "projects/spatial-red-legged-partridge/index.html#conclusions-and-limitations",
+    "title": "Spatial Analysis of Red-Legged Partridge Records",
+    "section": "Conclusions and limitations",
+    "text": "Conclusions and limitations\nThe maps show concentrations in parts of central Spain, the western interior and Andalusia, with some southwestern cells approaching 250 records. Northern and other areas have many low-count cells. The pattern persists after area normalization, and nearby cells tend to have similar recording intensity. However, opportunistic sampling, unequal source coverage, unknown positional precision and unrecorded effort can generate this pattern. Zero records do not imply absence, and high recording intensity is not population density. A systematic survey should record effort, habitat and detection histories, and repeat the spatial analysis at alternative grid sizes and neighbourhood definitions."
+  },
+  {
+    "objectID": "projects/spatial-red-legged-partridge/index.html#reproducibility-and-attribution",
+    "href": "projects/spatial-red-legged-partridge/index.html#reproducibility-and-attribution",
+    "title": "Spatial Analysis of Red-Legged Partridge Records",
+    "section": "Reproducibility and attribution",
+    "text": "Reproducibility and attribution\nOriginal R workflow covers acquisition, filtering, mapping, spatial testing and aggregate GeoPackage/CSV export for QGIS. Export files and the original GBIF snapshot were not supplied; rerunning the query can change results. The aggregate figures come from the supplied rendered analysis, not a new download. GBIF species search · rgbif documentation · Natural Earth. Raw coordinates are not distributed. Before public release, obtain a GBIF download DOI and confirm dataset-level attribution and license conditions, particularly for CC BY-NC records."
   },
   {
     "objectID": "projects/tabular-diffusion/index.html",
@@ -187,5 +544,54 @@
     "title": "Generative Models for Tabular Data",
     "section": "Full thesis",
     "text": "Full thesis\nDownload full thesis (PDF, Spanish)\nThe full 89-page document includes the mathematical derivations, experimental results and bibliography. The original replication scripts are not included in this portfolio package."
+  },
+  {
+    "objectID": "projects/wine-statistical-modelling/index.html",
+    "href": "projects/wine-statistical-modelling/index.html",
+    "title": "Statistical Modelling of Wine Composition",
+    "section": "",
+    "text": "Can measured chemical properties explain alcohol content in red and white wines? This group project examines the relationship between alcohol by volume and laboratory measurements, with an emphasis on careful specification and diagnostics rather than claiming a validated industrial predictor.\nGroup coursework: Alicia Baena Martínez, Clara Ruo García Segovia and Amalia Huggias Henche (MSc Applied Statistics, October 2026). The results below are joint work; individual contributions were not specified in the supplied report."
+  },
+  {
+    "objectID": "projects/wine-statistical-modelling/index.html#research-question-and-authorship",
+    "href": "projects/wine-statistical-modelling/index.html#research-question-and-authorship",
+    "title": "Statistical Modelling of Wine Composition",
+    "section": "",
+    "text": "Can measured chemical properties explain alcohol content in red and white wines? This group project examines the relationship between alcohol by volume and laboratory measurements, with an emphasis on careful specification and diagnostics rather than claiming a validated industrial predictor.\nGroup coursework: Alicia Baena Martínez, Clara Ruo García Segovia and Amalia Huggias Henche (MSc Applied Statistics, October 2026). The results below are joint work; individual contributions were not specified in the supplied report."
+  },
+  {
+    "objectID": "projects/wine-statistical-modelling/index.html#data-and-exploratory-analysis",
+    "href": "projects/wine-statistical-modelling/index.html#data-and-exploratory-analysis",
+    "title": "Statistical Modelling of Wine Composition",
+    "section": "Data and exploratory analysis",
+    "text": "Data and exploratory analysis\nThe North Macedonian Red and White Wine Dataset (Cveta Martinovska, Kaggle) combines 614 red and 409 white wines (1,023 total). Alcohol averages 12.563% vol., with standard deviation 1.230 and a range from 8.48 to 16.26. Predictors include density, total and sugar-free extracts, sugar, acidity, sulphur, year, grape variety and region. Year is treated as a factor, not a linear trend. The sample contains different grape varieties for red and white wines, so type and variety cannot be interpreted as independent effects in the same specification.\nThe original boxplots indicate higher typical alcohol, sugar-free extracts and volatile acidity for red wines, and higher total/free sulphur for whites. Sugar is strongly right-skewed (skewness 5.739). Correlations of density with total extract (0.93) and sugar (0.89), and of sugar with total extract (0.88), suggest that some measurements encode overlapping chemistry. No class balancing is needed simply because the response is continuous and the two types have different sample sizes.\n\n\n\nSelected correlations from the reported exploratory analysis."
+  },
+  {
+    "objectID": "projects/wine-statistical-modelling/index.html#regression-strategy",
+    "href": "projects/wine-statistical-modelling/index.html#regression-strategy",
+    "title": "Statistical Modelling of Wine Composition",
+    "section": "Regression strategy",
+    "text": "Regression strategy\nThe study starts with a multiple linear regression and removes total extract from an overlapping set of measurements, rather than treating all three extract/sugar quantities as independent explanatory information. It then uses log transformations for skewed predictors and examines multicollinearity via VIF and adjusted GVIF. The untransformed reduced model (mod1) reports R² = 0.9488, adjusted R² = 0.9468 and residual standard error 0.284 percentage points; these are in-sample fit measures for that model, not holdout performance or results of the final model.\n\n\n\nPredictor\nVIF before logs\nVIF after logs\n\n\n\n\nSpecific gravity\n16.21\n3.41\n\n\nSugar\n12.59\n2.78\n\n\nExtract without sugar\n6.75\n6.54\n\n\n\nLog transformations reduce inflation for density and sugar, but the sugar-free extract still warrants caution. The values above are from the actual VIF table, rather than slightly different values quoted in the surrounding narrative."
+  },
+  {
+    "objectID": "projects/wine-statistical-modelling/index.html#model-selection-and-diagnostics",
+    "href": "projects/wine-statistical-modelling/index.html#model-selection-and-diagnostics",
+    "title": "Statistical Modelling of Wine Composition",
+    "section": "Model selection and diagnostics",
+    "text": "Model selection and diagnostics\nStepwise AIC removes free sulphur, total sulphur, total acidity and volatile acidity from the log-transformed candidate. The selected formula keeps log density, log sugar, sugar-free extract, year, grape variety and region. The final AIC is 2,124.793, compared with 2,128.957 for the complete log-transformed model (using the comparison table, not the differently normalized stepwise trace).\n# Illustrative reconstruction of the reported model formula.\n# Requires the original merged dataset with these named variables.\nd$year &lt;- factor(d$year)\nd$grape_variety &lt;- factor(d$grape_variety)\nd$wine_region &lt;- factor(d$wine_region)\nm_final &lt;- lm(alcohol ~ log(specific_gravity) + log(sugar) +\n                extract_without_sugar + year + grape_variety + wine_region,\n              data = d)\nplot(m_final)\nThe report’s final diagnostic plots still show departures in the tails and slight nonlinearity for density. Durbin–Watson is 1.5555 (reported p = 2.15e−14); the ordering and clustering by origin/variety complicate independence assumptions. A reported Kolmogorov–Smirnov p = 0.0508 does not establish normality, especially with parameters estimated from residuals. Visual residual scatter does not prove constant variance. AIC selection is relative, not proof of robustness."
+  },
+  {
+    "objectID": "projects/wine-statistical-modelling/index.html#conclusions-and-limitations",
+    "href": "projects/wine-statistical-modelling/index.html#conclusions-and-limitations",
+    "title": "Statistical Modelling of Wine Composition",
+    "section": "Conclusions and limitations",
+    "text": "Conclusions and limitations\nDensity, sugar and sugar-free extract are central to explaining alcohol variation in this sample. The simplified model retains chemically informative measurements and group characteristics, whereas the added acidity and sulphur terms do not improve AIC enough in the tested specification. This suggests a practical direction for parsimonious laboratory models, not that acidity or sulphur are irrelevant to wine quality. Alcohol content is not a direct measure of quality. Before operational deployment, use grouped cross-validation, investigate possible measurement-derived leakage (especially density/extract relationships), consider mixed models or nonlinear terms, and report held-out errors. No external validation was supplied."
+  },
+  {
+    "objectID": "projects/wine-statistical-modelling/index.html#source",
+    "href": "projects/wine-statistical-modelling/index.html#source",
+    "title": "Statistical Modelling of Wine Composition",
+    "section": "Source",
+    "text": "Source\nNorth Macedonian Red and White Wine Dataset. Original group report, October 2026. Only a portfolio summary of the joint results is presented; the report and raw data are not redistributed. The code illustrates the reported formula, not a newly fitted model."
   }
 ]
