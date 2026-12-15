@@ -116,21 +116,28 @@
     "href": "index.html",
     "title": "Amalia Huggias Henche",
     "section": "",
-    "text": "I am a Mathematics graduate from the University of Seville, currently pursuing a Master’s degree in Applied Statistics at the University of Granada.\nMy professional and academic interests focus on statistical modelling, data science, machine learning and artificial intelligence.\nI have professional experience at NTT DATA, where I worked on artificial intelligence, automation, data processing and visualization.\nI am particularly interested in applying mathematical and statistical methods to solve real-world problems and support data-driven decision-making."
+    "text": "I am a Mathematics graduate from the University of Seville, currently pursuing a Master’s degree in Applied Statistics at the University of Granada.\nMy background combines mathematical foundations, statistical inference, multivariate analysis and predictive modelling, with a strong interest in applying quantitative methods to real-world problems.\nI have professional experience at NTT DATA in the banking sector, working on artificial intelligence, data processing, automation and data-driven solutions.\nI am particularly interested in statistical modelling, financial and insurance analytics, machine learning and quantitative research.\nMy current Master’s thesis focuses on age-period-cohort models with applications in insurance."
   },
   {
-    "objectID": "index.html#research-and-professional-interests",
-    "href": "index.html#research-and-professional-interests",
+    "objectID": "index.html#areas-of-expertise",
+    "href": "index.html#areas-of-expertise",
     "title": "Amalia Huggias Henche",
-    "section": "Research and professional interests",
-    "text": "Research and professional interests\n\nStatistical Modelling and Inference\nMultivariate Data Analysis\nPredictive Analytics\nMachine Learning and Deep Learning\nArtificial Intelligence\nBusiness Intelligence"
+    "section": "Areas of expertise",
+    "text": "Areas of expertise\n\n\nStatistical Modelling\nLinear and multiple regression, generalized linear models (GLMs), logistic, binomial and Poisson models, mixed-effects models and discrete response models.\n\n\nMultivariate Analysis\nPrincipal component analysis (PCA), clustering, proximity data analysis and metric and non-metric multidimensional scaling (MDS).\n\n\nMachine Learning\nClassification and regression trees, predictive modelling, model selection, ROC curves, validation and performance evaluation.\n\n\nStatistical Inference\nParameter estimation, hypothesis testing, survey sampling, ANOVA and design of experiments.\n\n\nData Analytics & Engineering\nExploratory data analysis, data cleaning, transformation, integration, visualization and ETL processes.\n\n\nBusiness Intelligence\nInteractive dashboards, financial analytics, strategic KPIs, Power BI, Power Query and DAX.\n\n\nArtificial Intelligence\nDeep Learning, generative models, diffusion models, RAG architectures, embeddings, MCP and AI agents.\n\n\nStatistical Computing\nStatistical programming, mathematical modelling, computational methods and reproducible research using R, Python, MATLAB and Quarto."
+  },
+  {
+    "objectID": "index.html#technical-skills",
+    "href": "index.html#technical-skills",
+    "title": "Amalia Huggias Henche",
+    "section": "Technical skills",
+    "text": "Technical skills\n\nProgramming & Statistical Computing\nR Python MATLAB Java FreeFem++\nPython Libraries\nNumPy Pandas Polars Matplotlib Scikit-learn\nBusiness Intelligence\nPower BI Power Query DAX Advanced Excel\nData Science & Artificial Intelligence\nMachine Learning Deep Learning Big Data ETL RAG MCP Elasticsearch\nDevelopment & Automation\nGit GitHub Quarto R Markdown Postman Selenium n8n Spring Boot REST APIs"
   },
   {
     "objectID": "index.html#explore-my-work",
     "href": "index.html#explore-my-work",
     "title": "Amalia Huggias Henche",
     "section": "Explore my work",
-    "text": "Explore my work\nView my projects\nMore about me"
+    "text": "Explore my work\nDiscover my academic research, statistical analyses, machine learning experiments and business intelligence projects.\nView my projects\nMore about me"
   },
   {
     "objectID": "projects/tabular-diffusion/index.html",
