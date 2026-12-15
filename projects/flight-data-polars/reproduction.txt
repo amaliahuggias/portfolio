@@ -1,0 +1,5 @@
+Source: https://cran.r-project.org/package=nycflights13
+In R: install.packages("nycflights13"); then run Rscript export-flights.R in this folder.
+Python: python -m pip install pandas polars
+Run: python analysis.py
+The script checks equivalence of Pandas, Polars eager and Polars lazy, then prints median timings across five repetitions. Runtime depends on hardware, versions and cache state. Original report: 336,776 rows; 327,346 with arrival delay recorded; 77,630 delayed >15 minutes. No new benchmark is claimed here.

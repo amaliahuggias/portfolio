@@ -83,6 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-6259de7f4e87a43134b54136518a8800.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -143,6 +146,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../home-additions.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -173,6 +177,10 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../documents/cv.pdf"> 
+<span class="menu-text">CV</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -207,6 +215,7 @@ window.Quarto = {
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
   <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and limitations</a></li>
   <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  <li><a href="#reproduction-materials" id="toc-reproduction-materials" class="nav-link" data-scroll-target="#reproduction-materials">Reproduction materials</a></li>
   </ul>
 </nav>
     </div>
@@ -248,6 +257,9 @@ window.Quarto = {
 </header>
 
 
+<div class="language-switch" role="navigation" aria-label="Language / Idioma">
+<p><span class="language-current" lang="en">EN</span> / <a href="../../projects/respondent-driven-sampling/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
+</div>
 <section id="question-and-context" class="level2">
 <h2 class="anchored" data-anchor-id="question-and-context">Question and context</h2>
 <p>How can a survey reach young adults who may be missed by conventional school or household sampling, and how does recruitment through social networks change estimated prevalence? This project is a methodological review and partial replication of Jennings Mayo-Wilson et al.&nbsp;(2020), not original fieldwork.</p>
@@ -262,6 +274,7 @@ window.Quarto = {
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>valid <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(y) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(w)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(y[valid])</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(w[valid] <span class="sc">*</span> y[valid]) <span class="sc">/</span> <span class="fu">sum</span>(w[valid])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The reason for using inverse network size is easiest to see by comparing two hypothetical participants with 5 and 20 eligible contacts: under the RDS-II approximation, the first receives four times the unnormalized weight of the second. This compensates for unequal opportunities to be recruited, assuming the network and recruitment conditions are sufficiently close to the model. In this study I use the published weights, rather than recalculating them from this illustration.</p>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
@@ -297,11 +310,12 @@ window.Quarto = {
 </table>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="cover.png" class="img-fluid figure-img"></p>
+<p><a href="weighted-estimates.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Unweighted and weighted estimates reported in the coursework."><img src="weighted-estimates.png" class="img-fluid figure-img" width="620" alt="Unweighted and weighted estimates reported in the coursework."></a></p>
 <figcaption>Unweighted and weighted estimates reported in the coursework.</figcaption>
 </figure>
 </div>
-<p>All three weighted estimates agree with the publication after rounding. In particular, adjustment increases the unemployment estimate by 4.46 percentage points. This changes the substantive picture of employment disadvantage in the sample; it does not prove that the weighted estimate is closer to the unknown population value. The supplied weights sum to approximately 350 but are not exactly reproduced by normalizing the inverse of <code>NetworkSize</code>. This is a verification of reported estimates, not a reconstruction of the entire weighting algorithm.</p>
+<p>All three weighted estimates agree with the publication after rounding. In particular, adjustment increases the unemployment estimate by 4.46 percentage points. This changes the substantive picture of employment disadvantage in the sample; it does not prove that the weighted estimate is closer to the unknown population value. The published weights sum to approximately 350 but are not exactly reproduced by normalizing the inverse of <code>NetworkSize</code>. This is a verification of reported estimates, not a reconstruction of the entire weighting algorithm.</p>
+<p>The three estimates reveal that the weighting changes the picture in different directions: primary education increases by 2.81 percentage points, secondary education or higher falls by 2.72 points, and unemployment increases by 4.46 points. For a survey intended to guide employment or educational support, these are differences worth reporting alongside the unweighted figures and the uncertainty of the sampling procedure.</p>
 </section>
 <section id="conclusions-and-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="conclusions-and-limitations">Conclusions and limitations</h2>
@@ -314,6 +328,11 @@ window.Quarto = {
 <li>Jennings Mayo-Wilson (2019), <a href="https://doi.org/10.17632/xdk2frn44k.1">RDS Dataset Kenya, v1</a>.</li>
 </ul>
 <p><em>Source: MSc coursework, December 2026. Only aggregate results are included.</em></p>
+</section>
+<section id="reproduction-materials" class="level2">
+<h2 class="anchored" data-anchor-id="reproduction-materials">Reproduction materials</h2>
+<p><a href="reported-estimates.csv">Reported aggregate CSV</a> · <a href="check-rds-estimates.R">R verification script</a> · <a href="reproduction.txt">Instructions</a>.</p>
+<p>These files verify the reported changes and rounding against the article. Full individual-level estimation requires the source dataset and variable coding; the published weights are not independently reconstructed.</p>
 
 
 </section>
@@ -733,6 +752,68 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  function localize() {
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const header = document.querySelector('#quarto-header');
+    if (!header) return;
+    const brand = header.querySelector('.navbar-brand');
+    const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+    if (es && brand) {
+      const home = new URL(brand.getAttribute('href'), document.baseURI);
+      const base = new URL('./', home);
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      brand.href = new URL('index-es.html', base).href;
+      nav.forEach(function (a) {
+        const span = a.querySelector('.menu-text');
+        const val = span && names[span.textContent.trim()];
+        if (!val) return;
+        span.textContent = val[0]; a.href = new URL(val[1], base).href;
+        const current = new URL(a.href).pathname === location.pathname;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    }
+    const switcher = document.querySelector('main .language-switch');
+    const tools = header.querySelector('.quarto-navbar-tools');
+    if (switcher && tools) tools.appendChild(switcher);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

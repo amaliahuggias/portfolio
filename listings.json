@@ -2,17 +2,33 @@
   {
     "listing": "/projects.html",
     "items": [
-      "/projects/agricultural-survey-estimation/index.html",
       "/projects/flight-data-polars/index.html",
       "/projects/football-financial-analytics/index.html",
       "/projects/tabular-diffusion/index.html",
+      "/projects/wine-statistical-modelling/index.html",
+      "/projects/survival-analysis/index.html",
+      "/projects/wildlife-count-models/index.html",
       "/projects/pca-country-profiles/index.html",
       "/projects/cultural-participation-clustering/index.html",
+      "/projects/agricultural-survey-estimation/index.html",
       "/projects/spatial-red-legged-partridge/index.html",
-      "/projects/wine-statistical-modelling/index.html",
-      "/projects/respondent-driven-sampling/index.html",
-      "/projects/survival-analysis/index.html",
-      "/projects/wildlife-count-models/index.html"
+      "/projects/respondent-driven-sampling/index.html"
+    ]
+  },
+  {
+    "listing": "/projects-es.html",
+    "items": [
+      "/projects/flight-data-polars/index-es.html",
+      "/projects/football-financial-analytics/index-es.html",
+      "/projects/tabular-diffusion/index-es.html",
+      "/projects/survival-analysis/index-es.html",
+      "/projects/wildlife-count-models/index-es.html",
+      "/projects/wine-statistical-modelling/index-es.html",
+      "/projects/pca-country-profiles/index-es.html",
+      "/projects/cultural-participation-clustering/index-es.html",
+      "/projects/spatial-red-legged-partridge/index-es.html",
+      "/projects/agricultural-survey-estimation/index-es.html",
+      "/projects/respondent-driven-sampling/index-es.html"
     ]
   }
 ]

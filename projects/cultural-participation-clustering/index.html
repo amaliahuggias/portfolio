@@ -48,6 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-6259de7f4e87a43134b54136518a8800.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,6 +82,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../home-additions.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -109,6 +113,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../documents/cv.pdf"> 
+<span class="menu-text">CV</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -147,7 +155,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#non-metric-mds-additional-sensitivity-analysis" id="toc-non-metric-mds-additional-sensitivity-analysis" class="nav-link" data-scroll-target="#non-metric-mds-additional-sensitivity-analysis">Non-metric MDS (additional sensitivity analysis)</a></li>
   </ul></li>
   <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and limitations</a></li>
-  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a>
+  <ul class="collapse">
+  <li><a href="#execution-guide" id="toc-execution-guide" class="nav-link" data-scroll-target="#execution-guide">Execution guide</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -191,9 +202,12 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="language-switch" role="navigation" aria-label="Language / Idioma">
+<p><span class="language-current" lang="en">EN</span> / <a href="../../projects/cultural-participation-clustering/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
+</div>
 <section id="objective-and-provenance" class="level2">
 <h2 class="anchored" data-anchor-id="objective-and-provenance">Objective and provenance</h2>
-<p>Can Spanish territorial units with similar cultural and leisure participation profiles be identified, and which activities distinguish the resulting groups? This portfolio extension builds on the supplied R exercises (<code>examen.R</code>, <code>practica_t7.R</code>) and cultural dataset. Unlike the exploratory classroom scripts, the results on this page were recalculated from the complete supplied workbook using Python and a fixed seed; an equivalent R workflow is supplied separately. The original course scripts did not provide a complete interpreted project. The survey year, original data source, sampling uncertainty and denominators are not documented in the supplied workbook, so this is not a current official regional ranking.</p>
+<p>Can Spanish territorial units with similar cultural and leisure participation profiles be identified, and which activities distinguish the resulting groups? This portfolio extension builds on the supplied R exercises (<code>examen.R</code>, <code>practica_t7.R</code>) and cultural dataset. Unlike the exploratory classroom scripts, the results on this page were recalculated from the complete original workbook using Python and a fixed seed; an equivalent R workflow is supplied separately. The original course scripts did not provide a complete interpreted project. The survey year, original data source, sampling uncertainty and denominators are not documented in the original workbook, so this is not a current official regional ranking.</p>
 </section>
 <section id="dataset-and-preprocessing" class="level2">
 <h2 class="anchored" data-anchor-id="dataset-and-preprocessing">Dataset and preprocessing</h2>
@@ -236,7 +250,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Among k = 2–5, k = 3 has the highest silhouette. The difference from k = 2 is only 0.002, and both mean silhouettes are low: the groups have weak separation. Three groups are retained for descriptive comparison, not because the data establish three natural populations. The adjusted Rand index comparing k-means and Ward at this k is 0.763 (1 indicates identical partitions); the index comparing standardized and unscaled k-means is 0.343. Cophenetic correlations for Ward, average and complete linkage are 0.561, 0.684 and 0.598, respectively; these assess preservation of original distances, not classification accuracy.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="dendrogram.png" class="img-fluid figure-img"></p>
+<p><a href="dendrogram.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Ward dendrogram calculated from the standardized workbook."><img src="dendrogram.png" class="img-fluid figure-img" width="760" alt="Ward dendrogram calculated from the standardized workbook."></a></p>
 <figcaption>Ward dendrogram calculated from the standardized workbook.</figcaption>
 </figure>
 </div>
@@ -356,7 +370,7 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="cover.png" class="img-fluid figure-img"></p>
+<p><a href="cluster-profiles.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Standardized group profiles; zero means the equally weighted regional average."><img src="cluster-profiles.png" class="img-fluid figure-img" width="760" alt="Standardized group profiles; zero means the equally weighted regional average."></a></p>
 <figcaption>Standardized group profiles; zero means the equally weighted regional average.</figcaption>
 </figure>
 </div>
@@ -365,13 +379,14 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Group 2 (8 units):</strong> relatively high on classical concerts (10.9%) and music purchases (7.3%); relatively low on mobile internet (79.9%) and water parks (14.8%) compared with the equally weighted regional means. These are descriptive contrasts, not individual-level behaviours.</li>
 <li><strong>Group 3 (3 units):</strong> relatively high on cinema (45.2%) and books at home (94.6%); relatively low on sports events (23.6%) and amusement parks (11.3%) compared with the equally weighted regional means. These are descriptive contrasts, not individual-level behaviours.</li>
 </ul>
+<p>The greatest contrast between groups 1 and 3 is fairs attendance (26.7 percentage points), whereas group 3 has higher cinema attendance by 7.3 points. Group 2 has the highest mean classical-concert attendance. These contrasts are useful for comparing activity profiles, but the differences are descriptive and have no survey-based confidence intervals.</p>
 </section>
 <section id="proximity-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="proximity-analysis">Proximity analysis</h2>
 <p>Classical metric multidimensional scaling double-centres squared Euclidean distances and retains the two largest positive eigenvalues. The resulting plane retains 50.8% of positive eigenvalue mass. Since distances are Euclidean distances on standardized indicators, the solution is equivalent to PCA scores up to sign/rotation. The two-dimensional picture is a lossy display of the 12-dimensional clustering, not a substitute for the original distances.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="mds.png" class="img-fluid figure-img"></p>
+<p><a href="mds.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Metric MDS of territories, coloured by k-means group."><img src="mds.png" class="img-fluid figure-img" width="760" alt="Metric MDS of territories, coloured by k-means group."></a></p>
 <figcaption>Metric MDS of territories, coloured by k-means group.</figcaption>
 </figure>
 </div>
@@ -380,7 +395,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Unlike classical MDS, non-metric MDS tries to preserve the ordering of dissimilarities rather than their exact numerical values. A new analysis of the same workbook using 20 random initializations, two dimensions and normalized Stress-1 gave stress 0.161. Spearman correlation between original distances and fitted distances is 0.878. The scatterplot below shows the remaining distortions. This is a new extension of the classroom proximity-analysis work, not an original reported result. The two-dimensional solution remains an exploratory summary, not evidence that the clusters are separated.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="nmds-shepard.png" class="img-fluid figure-img"></p>
+<p><a href="nmds-shepard.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Original versus fitted distances from non-metric MDS."><img src="nmds-shepard.png" class="img-fluid figure-img" width="760" alt="Original versus fitted distances from non-metric MDS."></a></p>
 <figcaption>Original versus fitted distances from non-metric MDS.</figcaption>
 </figure>
 </div>
@@ -393,8 +408,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="reproducibility" class="level2">
 <h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
 <p><a href="analysis.py">Python analysis script</a> reproduces the reported clustering with the original workbook. <a href="analysis.R">Equivalent R workflow</a> demonstrates the original R-based approach with standardized variables and metric and non-metric MDS; R and Python initializations may yield different local optima. The workbook is not redistributed because its source and redistribution rights are not specified. Results shown here are a new extension, not outputs claimed to have been present in the submitted exercise.</p>
+<section id="execution-guide" class="level3">
+<h3 class="anchored" data-anchor-id="execution-guide">Execution guide</h3>
+<p><a href="reproduction.txt">Reproduction instructions</a> · Original coursework references: <a href="coursework-practica_t7.R">practice</a> and <a href="coursework-examen.R">exam script</a>. The original scripts may refer to other inputs or unfinished objects; use the documented Python/R extension for the published analysis.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -812,6 +831,68 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  function localize() {
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const header = document.querySelector('#quarto-header');
+    if (!header) return;
+    const brand = header.querySelector('.navbar-brand');
+    const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+    if (es && brand) {
+      const home = new URL(brand.getAttribute('href'), document.baseURI);
+      const base = new URL('./', home);
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      brand.href = new URL('index-es.html', base).href;
+      nav.forEach(function (a) {
+        const span = a.querySelector('.menu-text');
+        const val = span && names[span.textContent.trim()];
+        if (!val) return;
+        span.textContent = val[0]; a.href = new URL(val[1], base).href;
+        const current = new URL(a.href).pathname === location.pathname;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    }
+    const switcher = document.querySelector('main .language-switch');
+    const tools = header.querySelector('.quarto-navbar-tools');
+    if (switcher && tools) tools.appendChild(switcher);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

@@ -83,6 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-6259de7f4e87a43134b54136518a8800.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -114,6 +117,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../home-additions.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -144,6 +148,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li class="nav-item">
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../documents/cv.pdf"> 
+<span class="menu-text">CV</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -178,7 +186,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#operational-findings" id="toc-operational-findings" class="nav-link" data-scroll-target="#operational-findings">Operational findings</a></li>
   <li><a href="#benchmark" id="toc-benchmark" class="nav-link" data-scroll-target="#benchmark">Benchmark</a></li>
   <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and limitations</a></li>
-  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a>
+  <ul class="collapse">
+  <li><a href="#execution-guide" id="toc-execution-guide" class="nav-link" data-scroll-target="#execution-guide">Execution guide</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -222,6 +233,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<div class="language-switch" role="navigation" aria-label="Language / Idioma">
+<p><span class="language-current" lang="en">EN</span> / <a href="../../projects/flight-data-polars/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
+</div>
 <section id="business-question" class="level2">
 <h2 class="anchored" data-anchor-id="business-question">Business question</h2>
 <p>How do arrival-delay patterns differ by airline, and can a tabular data pipeline compute equivalent results more efficiently using Polars? This case study uses <code>nycflights13::flights</code>, a dataset of 336,776 departures from New York City in 2013 with 19 variables.</p>
@@ -249,7 +263,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="operational-findings">Operational findings</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="cover.png" class="img-fluid figure-img"></p>
+<p><a href="carrier-delay-share.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Delay share by carrier (original reported aggregates)."><img src="carrier-delay-share.png" class="img-fluid figure-img" width="760" alt="Delay share by carrier (original reported aggregates)."></a></p>
 <figcaption>Delay share by carrier (original reported aggregates).</figcaption>
 </figure>
 </div>
@@ -379,6 +393,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>F9 has the largest delay share and mean delay, while AS and HA arrive early on average. However HA has the highest delay standard deviation (75.13 minutes), and OO has just 29 valid flights. The sample sizes and variability differ greatly. A manager prioritizing disruption volume should consider EV, which has a far greater flight volume than F9; multiplying delay shares by volumes gives a different picture from ranking by rates alone. These are descriptive comparisons, not evidence that the carrier causes the delay. Route mix, weather, airport and departure time may confound them.</p>
+<p>For a practical prioritization, the rounded figures imply about 16,030 late arrivals for EV (51,108 × 31.36%) versus about 254 for F9 (681 × 37.30%). The latter has a worse rate, while the former represents a much larger number of disruptions. An operations team would therefore choose a different priority depending on whether its goal is reducing the rate or the total number of delays. These counts are approximations from rounded percentages.</p>
 </section>
 <section id="benchmark" class="level2">
 <h2 class="anchored" data-anchor-id="benchmark">Benchmark</h2>
@@ -411,7 +426,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="benchmark.png" class="img-fluid figure-img"></p>
+<p><a href="benchmark.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Reported median benchmark timings."><img src="benchmark.png" class="img-fluid figure-img" width="620" alt="Reported median benchmark timings."></a></p>
 <figcaption>Reported median benchmark timings.</figcaption>
 </figure>
 </div>
@@ -422,9 +437,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="reproducibility" class="level2">
 <h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
-<p>Dataset: <a href="https://cran.r-project.org/package=nycflights13">nycflights13</a>. In R, <code>write.csv(nycflights13::flights, "flights.csv", row.names=FALSE, na="")</code> creates the source file for the Python workflow. <a href="analysis.py">Reproduction script</a> contains the same metrics and benchmark structure. It is not executed during website generation; the timings on this page are from the supplied original report.</p>
+<p>Dataset: <a href="https://cran.r-project.org/package=nycflights13">nycflights13</a>. In R, <code>write.csv(nycflights13::flights, "flights.csv", row.names=FALSE, na="")</code> creates the source file for the Python workflow. <a href="analysis.py">Reproduction script</a> contains the same metrics and benchmark structure. It is not executed during website generation; the timings on this page are from the original report.</p>
+<section id="execution-guide" class="level3">
+<h3 class="anchored" data-anchor-id="execution-guide">Execution guide</h3>
+<p><a href="export-flights.R">Data export script (R)</a> · <a href="reproduction.txt">Environment and execution instructions</a>. The benchmark should be rerun on the reader’s machine rather than treating historical timings as guaranteed performance.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -842,6 +861,68 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  function localize() {
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const header = document.querySelector('#quarto-header');
+    if (!header) return;
+    const brand = header.querySelector('.navbar-brand');
+    const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+    if (es && brand) {
+      const home = new URL(brand.getAttribute('href'), document.baseURI);
+      const base = new URL('./', home);
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      brand.href = new URL('index-es.html', base).href;
+      nav.forEach(function (a) {
+        const span = a.querySelector('.menu-text');
+        const val = span && names[span.textContent.trim()];
+        if (!val) return;
+        span.textContent = val[0]; a.href = new URL(val[1], base).href;
+        const current = new URL(a.href).pathname === location.pathname;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    }
+    const switcher = document.querySelector('main .language-switch');
+    const tools = header.querySelector('.quarto-navbar-tools');
+    if (switcher && tools) tools.appendChild(switcher);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

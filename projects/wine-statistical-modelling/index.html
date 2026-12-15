@@ -6,6 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Alicia Baena Martínez">
+<meta name="author" content="Clara Ruo García Segovia">
 <meta name="author" content="Amalia Huggias Henche">
 <meta name="description" content="Multiple linear regression, multicollinearity, transformations and model diagnostics on North Macedonian wines.">
 
@@ -83,6 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-6259de7f4e87a43134b54136518a8800.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -114,6 +119,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../home-additions.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -144,6 +150,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li class="nav-item">
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../documents/cv.pdf"> 
+<span class="menu-text">CV</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -179,6 +189,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#model-selection-and-diagnostics" id="toc-model-selection-and-diagnostics" class="nav-link" data-scroll-target="#model-selection-and-diagnostics">Model selection and diagnostics</a></li>
   <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and limitations</a></li>
   <li><a href="#source" id="toc-source" class="nav-link" data-scroll-target="#source">Source</a></li>
+  <li><a href="#reproduction-materials" id="toc-reproduction-materials" class="nav-link" data-scroll-target="#reproduction-materials">Reproduction materials</a></li>
   </ul>
 </nav>
     </div>
@@ -206,8 +217,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quarto-title-meta">
 
     <div>
-    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-heading">Authors</div>
     <div class="quarto-title-meta-contents">
+             <p>Alicia Baena Martínez </p>
+             <p>Clara Ruo García Segovia </p>
              <p>Amalia Huggias Henche </p>
           </div>
   </div>
@@ -221,10 +234,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<div class="language-switch" role="navigation" aria-label="Language / Idioma">
+<p><span class="language-current" lang="en">EN</span> / <a href="../../projects/wine-statistical-modelling/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
+</div>
 <section id="research-question-and-authorship" class="level2">
 <h2 class="anchored" data-anchor-id="research-question-and-authorship">Research question and authorship</h2>
 <p>Can measured chemical properties explain alcohol content in red and white wines? This group project examines the relationship between alcohol by volume and laboratory measurements, with an emphasis on careful specification and diagnostics rather than claiming a validated industrial predictor.</p>
-<p><strong>Group coursework:</strong> Alicia Baena Martínez, Clara Ruo García Segovia and Amalia Huggias Henche (MSc Applied Statistics, October 2026). The results below are joint work; individual contributions were not specified in the supplied report.</p>
+<p><strong>Group coursework:</strong> Alicia Baena Martínez, Clara Ruo García Segovia and Amalia Huggias Henche (MSc Applied Statistics, October 2026). The results below are joint work; individual contributions were not specified in the original report.</p>
 </section>
 <section id="data-and-exploratory-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-exploratory-analysis">Data and exploratory analysis</h2>
@@ -232,7 +248,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The original boxplots indicate higher typical alcohol, sugar-free extracts and volatile acidity for red wines, and higher total/free sulphur for whites. Sugar is strongly right-skewed (skewness 5.739). Correlations of density with total extract (0.93) and sugar (0.89), and of sugar with total extract (0.88), suggest that some measurements encode overlapping chemistry. No class balancing is needed simply because the response is continuous and the two types have different sample sizes.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="cover.png" class="img-fluid figure-img"></p>
+<p><a href="selected-correlations.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Selected correlations from the reported exploratory analysis."><img src="selected-correlations.png" class="img-fluid figure-img" width="620" alt="Selected correlations from the reported exploratory analysis."></a></p>
 <figcaption>Selected correlations from the reported exploratory analysis.</figcaption>
 </figure>
 </div>
@@ -267,6 +283,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>Log transformations reduce inflation for density and sugar, but the sugar-free extract still warrants caution. The values above are from the actual VIF table, rather than slightly different values quoted in the surrounding narrative.</p>
+<p>The high correlations are not only a numerical problem: related laboratory measurements may describe overlapping aspects of wine composition. Removing one of these variables helps avoid unstable interpretations of individual coefficients. Logging the positive density and sugar variables changes the functional form as well as the collinearity diagnostics. The goal is a model that can be interpreted and checked, not simply one with the largest in-sample R².</p>
 </section>
 <section id="model-selection-and-diagnostics" class="level2">
 <h2 class="anchored" data-anchor-id="model-selection-and-diagnostics">Model selection and diagnostics</h2>
@@ -289,6 +306,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="source" class="level2">
 <h2 class="anchored" data-anchor-id="source">Source</h2>
 <p><a href="https://www.kaggle.com/datasets/cvetamartinovska/north-macedonian-red-and-white-wine-dataset">North Macedonian Red and White Wine Dataset</a>. Original group report, October 2026. Only a portfolio summary of the joint results is presented; the report and raw data are not redistributed. The code illustrates the reported formula, not a newly fitted model.</p>
+</section>
+<section id="reproduction-materials" class="level2">
+<h2 class="anchored" data-anchor-id="reproduction-materials">Reproduction materials</h2>
+<p><a href="reproduce-wine.R">Reconstructed R model</a> · <a href="reproduction.txt">Data and execution instructions</a>.</p>
+<p>This portfolio extension implements the documented final formula and basic diagnostics. It is not the original group code or an independently verified rerun; published group results remain attributed to all three authors.</p>
 
 
 </section>
@@ -708,6 +730,68 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  function localize() {
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const header = document.querySelector('#quarto-header');
+    if (!header) return;
+    const brand = header.querySelector('.navbar-brand');
+    const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+    if (es && brand) {
+      const home = new URL(brand.getAttribute('href'), document.baseURI);
+      const base = new URL('./', home);
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      brand.href = new URL('index-es.html', base).href;
+      nav.forEach(function (a) {
+        const span = a.querySelector('.menu-text');
+        const val = span && names[span.textContent.trim()];
+        if (!val) return;
+        span.textContent = val[0]; a.href = new URL(val[1], base).href;
+        const current = new URL(a.href).pathname === location.pathname;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    }
+    const switcher = document.querySelector('main .language-switch');
+    const tools = header.querySelector('.quarto-navbar-tools');
+    if (switcher && tools) tools.appendChild(switcher);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

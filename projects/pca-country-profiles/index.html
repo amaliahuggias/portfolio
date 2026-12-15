@@ -83,6 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-6259de7f4e87a43134b54136518a8800.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -143,6 +146,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../home-additions.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -173,6 +177,10 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../documents/cv.pdf"> 
+<span class="menu-text">CV</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -206,6 +214,7 @@ window.Quarto = {
   <li><a href="#two-implementations" id="toc-two-implementations" class="nav-link" data-scroll-target="#two-implementations">Two implementations</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
   <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and limitations</a></li>
+  <li><a href="#reproduction-materials" id="toc-reproduction-materials" class="nav-link" data-scroll-target="#reproduction-materials">Reproduction materials</a></li>
   </ul>
 </nav>
     </div>
@@ -248,6 +257,9 @@ window.Quarto = {
 </header>
 
 
+<div class="language-switch" role="navigation" aria-label="Language / Idioma">
+<p><span class="language-current" lang="en">EN</span> / <a href="../../projects/pca-country-profiles/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
+</div>
 <section id="objective-and-data" class="level2">
 <h2 class="anchored" data-anchor-id="objective-and-data">Objective and data</h2>
 <p>Can seven correlated numerical variables describing countries be represented by only two dimensions without losing most of the variation? The supplied academic file <code>women_track_records.csv</code> contains 55 country observations, one identifier (<code>COUNTRY</code>) and seven numerical variables (X1–X7). The coursework does not provide a data dictionary or measurement units; conclusions are about relative profiles, not athletic performance rankings or current national statistics.</p>
@@ -270,6 +282,7 @@ window.Quarto = {
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> pca.transform(z)</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>signs <span class="op">=</span> np.sign((manual <span class="op">*</span> scores).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>))</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(manual, scores <span class="op">*</span> signs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The eigenvalues quantify how much of the standardized variance is captured along each axis. A large first eigenvalue indicates that several original indicators tend to vary together; it does not identify a causal factor. Comparing scores from both implementations checks the numerical calculation rather than the substantive meaning of the variables.</p>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
@@ -321,22 +334,28 @@ window.Quarto = {
 </table>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="cover.png" class="img-fluid figure-img"></p>
+<p><a href="explained-variance.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Explained variance based on the saved numerical results."><img src="explained-variance.png" class="img-fluid figure-img" width="620" alt="Explained variance based on the saved numerical results."></a></p>
 <figcaption>Explained variance based on the saved numerical results.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="scores.png" class="img-fluid figure-img"></p>
+<p><a href="scores.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Original two-dimensional country scores."><img src="scores.png" class="img-fluid figure-img" width="760" alt="Original two-dimensional country scores."></a></p>
 <figcaption>Original two-dimensional country scores.</figcaption>
 </figure>
 </div>
 <p>The first axis has positive and similarly sized coefficients across all seven variables: Western Samoa and Cook Islands lie toward the high end, while Czechoslovakia lies toward the low end. The second axis contrasts X1–X3 with X4–X7, especially X5. Denmark has a notably negative PC2 and near-zero PC1, indicating an unusual relative profile, not simply a high or low overall score. Countries cluster visually near the centre, but there are no clear discrete groups. Czechoslovakia has an X6 value 4.86 standard deviations below the mean, warranting a sensitivity analysis rather than automatic deletion.</p>
+<p>For interpretation, I would first recover the original definitions of X1–X7 and establish whether larger values indicate better or worse performance. Until then, the scores plot is useful for showing similarities among profiles but should not be read as a ranking of countries.</p>
 </section>
 <section id="conclusions-and-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="conclusions-and-limitations">Conclusions and limitations</h2>
 <p>Two components retain roughly 81% of standardized variation and the manual and library implementations agree up to sign. This supports a compact representation for exploratory comparison, visualization or a later clustering model. It does not establish latent causal factors, nor is 81% a measure of predictive accuracy. The missing data, outlier and unknown variable definitions limit substantive interpretation; an improved project would obtain the data dictionary and compare robust or leave-one-out PCA. Original historical country labels are preserved.</p>
-<p><em>Source: MSc Python coursework. The original CSV is not included in the materials received; results are preserved from the PDF and the code above documents the method, not a fresh execution.</em></p>
+<p><em>Source: MSc Python coursework. The original CSV is not included in this archive; results are preserved from the PDF and the code above documents the method, not a fresh execution.</em></p>
+</section>
+<section id="reproduction-materials" class="level2">
+<h2 class="anchored" data-anchor-id="reproduction-materials">Reproduction materials</h2>
+<p><a href="reproduce-pca.py">Python script</a> · <a href="reproduction.txt">Instructions and data requirements</a>.</p>
+<p>The script implements both eigendecomposition and scikit-learn PCA, checks their agreement up to component signs, and saves a scores plot. The original CSV and variable dictionary are still needed to verify the reported results.</p>
 
 
 </section>
@@ -756,6 +775,68 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  function localize() {
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const header = document.querySelector('#quarto-header');
+    if (!header) return;
+    const brand = header.querySelector('.navbar-brand');
+    const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+    if (es && brand) {
+      const home = new URL(brand.getAttribute('href'), document.baseURI);
+      const base = new URL('./', home);
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      brand.href = new URL('index-es.html', base).href;
+      nav.forEach(function (a) {
+        const span = a.querySelector('.menu-text');
+        const val = span && names[span.textContent.trim()];
+        if (!val) return;
+        span.textContent = val[0]; a.href = new URL(val[1], base).href;
+        const current = new URL(a.href).pathname === location.pathname;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    }
+    const switcher = document.querySelector('main .language-switch');
+    const tools = header.querySelector('.quarto-navbar-tools');
+    if (switcher && tools) tools.appendChild(switcher);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

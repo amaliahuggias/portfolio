@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Amalia Huggias Henche">
+<meta name="description" content="Análisis de 18 unidades territoriales españolas con 12 indicadores culturales, k-means, Ward y escalamiento multidimensional métrico y no métrico.">
+
+<title>Participación cultural regional: conglomerados y análisis de proximidades – Amalia Huggias Henche</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-6259de7f4e87a43134b54136518a8800.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../home-additions.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Amalia Huggias Henche</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About me</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../documents/cv.pdf"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/amaliahuggias"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/amalia-huggias-henche-195321229/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#objetivo-y-procedencia" id="toc-objetivo-y-procedencia" class="nav-link active" data-scroll-target="#objetivo-y-procedencia">Objetivo y procedencia</a></li>
+  <li><a href="#datos-y-preprocesamiento" id="toc-datos-y-preprocesamiento" class="nav-link" data-scroll-target="#datos-y-preprocesamiento">Datos y preprocesamiento</a></li>
+  <li><a href="#selección-del-número-de-conglomerados" id="toc-selección-del-número-de-conglomerados" class="nav-link" data-scroll-target="#selección-del-número-de-conglomerados">Selección del número de conglomerados</a></li>
+  <li><a href="#perfiles-regionales" id="toc-perfiles-regionales" class="nav-link" data-scroll-target="#perfiles-regionales">Perfiles regionales</a></li>
+  <li><a href="#análisis-de-proximidades" id="toc-análisis-de-proximidades" class="nav-link" data-scroll-target="#análisis-de-proximidades">Análisis de proximidades</a>
+  <ul class="collapse">
+  <li><a href="#escalamiento-no-métrico-análisis-de-sensibilidad-adicional" id="toc-escalamiento-no-métrico-análisis-de-sensibilidad-adicional" class="nav-link" data-scroll-target="#escalamiento-no-métrico-análisis-de-sensibilidad-adicional">Escalamiento no métrico (análisis de sensibilidad adicional)</a></li>
+  </ul></li>
+  <li><a href="#conclusiones-y-limitaciones" id="toc-conclusiones-y-limitaciones" class="nav-link" data-scroll-target="#conclusiones-y-limitaciones">Conclusiones y limitaciones</a></li>
+  <li><a href="#reproducibilidad" id="toc-reproducibilidad" class="nav-link" data-scroll-target="#reproducibilidad">Reproducibilidad</a>
+  <ul class="collapse">
+  <li><a href="#guía-de-ejecución" id="toc-guía-de-ejecución" class="nav-link" data-scroll-target="#guía-de-ejecución">Guía de ejecución</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Participación cultural regional: conglomerados y análisis de proximidades</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Estadística</div>
+    <div class="quarto-category">Conglomerados</div>
+    <div class="quarto-category">Análisis multivariante</div>
+    <div class="quarto-category">R</div>
+    <div class="quarto-category">Políticas públicas</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Análisis de 18 unidades territoriales españolas con 12 indicadores culturales, k-means, Ward y escalamiento multidimensional métrico y no métrico.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Amalia Huggias Henche </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="language-switch" role="navigation" aria-label="Language / Idioma">
+<p><a href="../../projects/cultural-participation-clustering/index.html" class="language-other" lang="en" hreflang="en">EN</a> / <span class="language-current" lang="es">ES</span></p>
+</div>
+<section id="objetivo-y-procedencia" class="level2">
+<h2 class="anchored" data-anchor-id="objetivo-y-procedencia">Objetivo y procedencia</h2>
+<p>¿Pueden identificarse unidades territoriales españolas con perfiles similares de participación cultural y ocio? ¿Qué actividades diferencian los grupos resultantes? Esta ampliación del portfolio parte de los ejercicios de R (<code>examen.R</code>, <code>practica_t7.R</code>) y de los datos culturales originales. A diferencia de los ejercicios exploratorios de clase, los resultados de esta página se han recalculado a partir del Excel completo en Python con semilla fija; se facilita un procedimiento equivalente en R. Los scripts originales no constituían un proyecto interpretado completo. El Excel no documenta el año de la encuesta, la fuente, la incertidumbre muestral ni los denominadores, de modo que no se trata de una clasificación territorial oficial actual.</p>
+</section>
+<section id="datos-y-preprocesamiento" class="level2">
+<h2 class="anchored" data-anchor-id="datos-y-preprocesamiento">Datos y preprocesamiento</h2>
+<p>El Excel contiene 18 filas (17 comunidades autónomas y una fila conjunta de Ceuta y Melilla) y 12 indicadores numéricos porcentuales sobre lectura, internet móvil, música, radio, cine, deporte y ocio. No hay valores numéricos ausentes. Un segundo fichero de texto contiene solo ocho de esos indicadores; se utiliza el Excel completo. Todas las unidades reciben el mismo peso independientemente de su población. Estandarizar las columnas evita que indicadores con mayor varianza, como la asistencia a ferias, dominen las distancias euclídeas al cuadrado. Es una decisión de modelización; se comparan los resultados sin estandarizar como análisis de sensibilidad.</p>
+</section>
+<section id="selección-del-número-de-conglomerados" class="level2">
+<h2 class="anchored" data-anchor-id="selección-del-número-de-conglomerados">Selección del número de conglomerados</h2>
+<p>K-means minimiza las distancias cuadráticas intragrupo; Ward fusiona jerárquicamente los grupos para minimizar el aumento de la suma de cuadrados intragrupo. La silueta compara la cohesión de cada grupo con su separación del grupo alternativo más próximo (cuanto mayor, mejor). Se comunica la variabilidad explicada junto a la silueta porque aumenta necesariamente con k y no puede determinar por sí sola cuántos grupos seleccionar.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">k</th>
+<th style="text-align: right;">Silueta media</th>
+<th style="text-align: right;">Variabilidad entre grupos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0,162</td>
+<td style="text-align: right;">22,1 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0,164</td>
+<td style="text-align: right;">37,8 %</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0,148</td>
+<td style="text-align: right;">46,4 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0,128</td>
+<td style="text-align: right;">52,6 %</td>
+</tr>
+</tbody>
+</table>
+<p>Entre k = 2–5, k = 3 presenta la mayor silueta. La diferencia respecto a k = 2 es solo 0,002 y ambas siluetas son bajas: la separación es débil. Se conservan tres grupos para compararlos descriptivamente, no porque los datos establezcan tres poblaciones naturales. El índice de Rand ajustado entre k-means y Ward para este k es 0,763 (1 corresponde a particiones idénticas); al comparar k-means estandarizado y sin estandarizar, es 0,343. Las correlaciones cofenéticas para Ward, enlace medio y completo son 0,561, 0,684 y 0,598, respectivamente; evalúan la conservación de las distancias originales, no la precisión de clasificación.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="dendrogram.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Dendrograma de Ward calculado sobre los datos estandarizados del Excel."><img src="dendrogram.png" class="img-fluid figure-img" width="760" alt="Dendrograma de Ward calculado sobre los datos estandarizados del Excel."></a></p>
+<figcaption>Dendrograma de Ward calculado sobre los datos estandarizados del Excel.</figcaption>
+</figure>
+</div>
+</section>
+<section id="perfiles-regionales" class="level2">
+<h2 class="anchored" data-anchor-id="perfiles-regionales">Perfiles regionales</h2>
+<p>Los grupos se ordenan según la asistencia media a ferias (de mayor a menor); sus etiquetas numéricas no tienen significado intrínseco.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Grupo</th>
+<th>Unidades territoriales</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Andalucía, Asturias (Principado de), Baleares (Illes), Cataluña, Comunitat Valenciana, Extremadura, Ceuta y Melilla</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Aragón, Castilla y León, Castilla-La Mancha, Galicia, Madrid (Comunidad de), Murcia (Región de), Navarra (Comunidad Foral de), País Vasco</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Canarias, Cantabria, Rioja (La)</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Indicador (%)</th>
+<th style="text-align: right;">Grupo 1</th>
+<th style="text-align: right;">Grupo 2</th>
+<th style="text-align: right;">Grupo 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Libros en el hogar</td>
+<td style="text-align: right;">90,8</td>
+<td style="text-align: right;">93,5</td>
+<td style="text-align: right;">94,6</td>
+</tr>
+<tr class="even">
+<td>Internet móvil</td>
+<td style="text-align: right;">84,5</td>
+<td style="text-align: right;">79,9</td>
+<td style="text-align: right;">84,7</td>
+</tr>
+<tr class="odd">
+<td>Conciertos clásicos</td>
+<td style="text-align: right;">8,0</td>
+<td style="text-align: right;">10,9</td>
+<td style="text-align: right;">7,5</td>
+</tr>
+<tr class="even">
+<td>Conciertos de música actual</td>
+<td style="text-align: right;">30,3</td>
+<td style="text-align: right;">33,7</td>
+<td style="text-align: right;">29,4</td>
+</tr>
+<tr class="odd">
+<td>Compra de música</td>
+<td style="text-align: right;">5,2</td>
+<td style="text-align: right;">7,3</td>
+<td style="text-align: right;">5,4</td>
+</tr>
+<tr class="even">
+<td>Radio</td>
+<td style="text-align: right;">71,7</td>
+<td style="text-align: right;">79,0</td>
+<td style="text-align: right;">79,4</td>
+</tr>
+<tr class="odd">
+<td>Cine</td>
+<td style="text-align: right;">37,9</td>
+<td style="text-align: right;">39,4</td>
+<td style="text-align: right;">45,2</td>
+</tr>
+<tr class="even">
+<td>Eventos deportivos</td>
+<td style="text-align: right;">33,8</td>
+<td style="text-align: right;">32,1</td>
+<td style="text-align: right;">23,6</td>
+</tr>
+<tr class="odd">
+<td>Ferias</td>
+<td style="text-align: right;">56,0</td>
+<td style="text-align: right;">44,4</td>
+<td style="text-align: right;">29,3</td>
+</tr>
+<tr class="even">
+<td>Ferias y festivales del libro</td>
+<td style="text-align: right;">20,9</td>
+<td style="text-align: right;">21,2</td>
+<td style="text-align: right;">14,8</td>
+</tr>
+<tr class="odd">
+<td>Parques de atracciones</td>
+<td style="text-align: right;">20,6</td>
+<td style="text-align: right;">17,9</td>
+<td style="text-align: right;">11,3</td>
+</tr>
+<tr class="even">
+<td>Parques acuáticos</td>
+<td style="text-align: right;">19,8</td>
+<td style="text-align: right;">14,8</td>
+<td style="text-align: right;">11,0</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="cluster-profiles.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Perfiles estandarizados de los grupos; cero representa la media de las unidades territoriales con igual peso."><img src="cluster-profiles.png" class="img-fluid figure-img" width="760" alt="Perfiles estandarizados de los grupos; cero representa la media de las unidades territoriales con igual peso."></a></p>
+<figcaption>Perfiles estandarizados de los grupos; cero representa la media de las unidades territoriales con igual peso.</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Grupo 1 (7 unidades):</strong> valores relativamente altos en ferias (56,0 %) y parques acuáticos (19,8 %); bajos en radio (71,7 %) y libros en el hogar (90,8 %) respecto a las medias territoriales con igual peso. Son contrastes descriptivos, no comportamientos individuales.</li>
+<li><strong>Grupo 2 (8 unidades):</strong> valores relativamente altos en conciertos clásicos (10,9 %) y compra de música (7,3 %); bajos en internet móvil (79,9 %) y parques acuáticos (14,8 %). Son contrastes descriptivos.</li>
+<li><strong>Grupo 3 (3 unidades):</strong> valores relativamente altos en cine (45,2 %) y libros en el hogar (94,6 %); bajos en eventos deportivos (23,6 %) y parques de atracciones (11,3 %). No describen relaciones individuales.</li>
+</ul>
+<p>La mayor diferencia entre los grupos 1 y 3 se da en asistencia a ferias (26,7 puntos porcentuales); en cambio, el grupo 3 supera al 1 en asistencia al cine en 7,3 puntos. El grupo 2 tiene la media más alta en conciertos clásicos. Estos contrastes ayudan a comparar perfiles de actividad, pero son descriptivos y no disponen de intervalos de confianza derivados de la encuesta.</p>
+</section>
+<section id="análisis-de-proximidades" class="level2">
+<h2 class="anchored" data-anchor-id="análisis-de-proximidades">Análisis de proximidades</h2>
+<p>El escalamiento multidimensional métrico clásico realiza un doble centrado de las distancias euclídeas al cuadrado y conserva los dos mayores autovalores positivos. El plano retiene el 50,8 % de la suma de autovalores positivos. Al tratarse de distancias euclídeas entre indicadores estandarizados, la solución equivale a las coordenadas del ACP salvo signo o rotación. La representación bidimensional pierde información de los 12 indicadores y no sustituye las distancias originales.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="mds.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Escalamiento multidimensional métrico de las unidades, coloreadas por conglomerado k-means."><img src="mds.png" class="img-fluid figure-img" width="760" alt="Escalamiento multidimensional métrico de las unidades, coloreadas por conglomerado k-means."></a></p>
+<figcaption>Escalamiento multidimensional métrico de las unidades, coloreadas por conglomerado k-means.</figcaption>
+</figure>
+</div>
+<section id="escalamiento-no-métrico-análisis-de-sensibilidad-adicional" class="level3">
+<h3 class="anchored" data-anchor-id="escalamiento-no-métrico-análisis-de-sensibilidad-adicional">Escalamiento no métrico (análisis de sensibilidad adicional)</h3>
+<p>A diferencia del métrico clásico, el escalamiento no métrico intenta preservar el orden de las disimilitudes, no sus valores exactos. Un nuevo análisis del mismo Excel con 20 inicializaciones aleatorias, dos dimensiones y Stress-1 normalizado obtuvo un estrés de 0,161. La correlación de Spearman entre las distancias originales y ajustadas es 0,878. El gráfico muestra las distorsiones restantes. Se trata de una ampliación del ejercicio de proximidades, no de un resultado original del mismo. La solución bidimensional sigue siendo exploratoria y no demuestra que los conglomerados estén separados.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="nmds-shepard.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Distancias originales frente a ajustadas mediante escalamiento no métrico."><img src="nmds-shepard.png" class="img-fluid figure-img" width="760" alt="Distancias originales frente a ajustadas mediante escalamiento no métrico."></a></p>
+<figcaption>Distancias originales frente a ajustadas mediante escalamiento no métrico.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="conclusiones-y-limitaciones" class="level2">
+<h2 class="anchored" data-anchor-id="conclusiones-y-limitaciones">Conclusiones y limitaciones</h2>
+<p>El Excel muestra perfiles de participación diferentes, no una escala cultural universal de menor a mayor. Las tablas identifican actividades concretas que distinguen a los grupos y permiten formular preguntas sobre el acceso a infraestructuras culturales y de ocio. Sin embargo, el reducido número de unidades, la sensibilidad a la estandarización y el diseño de encuesta desconocido limitan la generalización. Los grupos no son categorías causales y los porcentajes regionales no permiten establecer relaciones individuales. Antes de tomar decisiones de asignación de recursos convendría recuperar el año de la encuesta, los pesos poblacionales y los errores muestrales, estudiar la estabilidad de los grupos e incorporar covariables demográficas y geográficas.</p>
+</section>
+<section id="reproducibilidad" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibilidad">Reproducibilidad</h2>
+<p>El <a href="analysis.py">código Python</a> reproduce el clustering comunicado con el Excel original. El <a href="analysis.R">procedimiento equivalente en R</a> desarrolla el enfoque original con variables estandarizadas y escalamiento métrico y no métrico; las inicializaciones en R y Python pueden alcanzar óptimos locales diferentes. No se redistribuye el Excel porque no se especifican su fuente ni sus permisos. Estos resultados son una ampliación posterior, no se atribuyen al ejercicio entregado.</p>
+<section id="guía-de-ejecución" class="level3">
+<h3 class="anchored" data-anchor-id="guía-de-ejecución">Guía de ejecución</h3>
+<p><a href="reproduction.txt">Instrucciones</a> · Referencias de los ejercicios originales: <a href="coursework-practica_t7.R">práctica</a> y <a href="coursework-examen.R">examen</a>. Los scripts originales pueden referirse a otros datos u objetos sin completar; para el análisis publicado, utilícese la ampliación documentada en Python/R.</p>
+<p><em>Las figuras y los archivos descargables se conservan en su idioma original.</em></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Amalia Huggias Henche</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  function localize() {
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const header = document.querySelector('#quarto-header');
+    if (!header) return;
+    const brand = header.querySelector('.navbar-brand');
+    const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+    if (es && brand) {
+      const home = new URL(brand.getAttribute('href'), document.baseURI);
+      const base = new URL('./', home);
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      brand.href = new URL('index-es.html', base).href;
+      nav.forEach(function (a) {
+        const span = a.querySelector('.menu-text');
+        const val = span && names[span.textContent.trim()];
+        if (!val) return;
+        span.textContent = val[0]; a.href = new URL(val[1], base).href;
+        const current = new URL(a.href).pathname === location.pathname;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    }
+    const switcher = document.querySelector('main .language-switch');
+    const tools = header.querySelector('.quarto-navbar-tools');
+    if (switcher && tools) tools.appendChild(switcher);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Amalia Huggias Henche">
+<meta name="description" content="Trabajo de Fin de Grado sobre los fundamentos matemáticos de la difusión y la replicación experimental de TabDDPM con datos sanitarios y financieros.">
+
+<title>Modelos generativos para datos tabulares – Amalia Huggias Henche</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-6259de7f4e87a43134b54136518a8800.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../home-additions.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Amalia Huggias Henche</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About me</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../documents/cv.pdf"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/amaliahuggias"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/amalia-huggias-henche-195321229/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#planteamiento-de-la-investigación" id="toc-planteamiento-de-la-investigación" class="nav-link active" data-scroll-target="#planteamiento-de-la-investigación">Planteamiento de la investigación</a></li>
+  <li><a href="#mi-aportación" id="toc-mi-aportación" class="nav-link" data-scroll-target="#mi-aportación">Mi aportación</a></li>
+  <li><a href="#fundamentos-matemáticos" id="toc-fundamentos-matemáticos" class="nav-link" data-scroll-target="#fundamentos-matemáticos">Fundamentos matemáticos</a>
+  <ul class="collapse">
+  <li><a href="#difusión-directa-de-las-observaciones-al-ruido" id="toc-difusión-directa-de-las-observaciones-al-ruido" class="nav-link" data-scroll-target="#difusión-directa-de-las-observaciones-al-ruido">Difusión directa: de las observaciones al ruido</a></li>
+  <li><a href="#difusión-inversa-aprender-a-generar-observaciones" id="toc-difusión-inversa-aprender-a-generar-observaciones" class="nav-link" data-scroll-target="#difusión-inversa-aprender-a-generar-observaciones">Difusión inversa: aprender a generar observaciones</a></li>
+  </ul></li>
+  <li><a href="#tabddpm-adaptar-la-difusión-a-datos-tabulares" id="toc-tabddpm-adaptar-la-difusión-a-datos-tabulares" class="nav-link" data-scroll-target="#tabddpm-adaptar-la-difusión-a-datos-tabulares">TabDDPM: adaptar la difusión a datos tabulares</a></li>
+  <li><a href="#diseño-experimental" id="toc-diseño-experimental" class="nav-link" data-scroll-target="#diseño-experimental">Diseño experimental</a></li>
+  <li><a href="#comportamiento-del-entrenamiento" id="toc-comportamiento-del-entrenamiento" class="nav-link" data-scroll-target="#comportamiento-del-entrenamiento">Comportamiento del entrenamiento</a>
+  <ul class="collapse">
+  <li><a href="#diabetes-datos-numéricos" id="toc-diabetes-datos-numéricos" class="nav-link" data-scroll-target="#diabetes-datos-numéricos">Diabetes: datos numéricos</a></li>
+  <li><a href="#churn2-datos-mixtos" id="toc-churn2-datos-mixtos" class="nav-link" data-scroll-target="#churn2-datos-mixtos">Churn2: datos mixtos</a></li>
+  </ul></li>
+  <li><a href="#resultados-predictivos-de-referencia" id="toc-resultados-predictivos-de-referencia" class="nav-link" data-scroll-target="#resultados-predictivos-de-referencia">Resultados predictivos de referencia</a>
+  <ul class="collapse">
+  <li><a href="#interpretación" id="toc-interpretación" class="nav-link" data-scroll-target="#interpretación">Interpretación</a></li>
+  <li><a href="#utilidad-agregada-y-comparación-con-el-artículo-de-referencia" id="toc-utilidad-agregada-y-comparación-con-el-artículo-de-referencia" class="nav-link" data-scroll-target="#utilidad-agregada-y-comparación-con-el-artículo-de-referencia">Utilidad agregada y comparación con el artículo de referencia</a></li>
+  </ul></li>
+  <li><a href="#evidencias-de-la-replicación-local" id="toc-evidencias-de-la-replicación-local" class="nav-link" data-scroll-target="#evidencias-de-la-replicación-local">Evidencias de la replicación local</a>
+  <ul class="collapse">
+  <li><a href="#evaluación-local-de-una-ejecución-de-catboost-churn2" id="toc-evaluación-local-de-una-ejecución-de-catboost-churn2" class="nav-link" data-scroll-target="#evaluación-local-de-una-ejecución-de-catboost-churn2">Evaluación local de una ejecución de CatBoost (Churn2)</a></li>
+  </ul></li>
+  <li><a href="#aplicaciones-prácticas" id="toc-aplicaciones-prácticas" class="nav-link" data-scroll-target="#aplicaciones-prácticas">Aplicaciones prácticas</a></li>
+  <li><a href="#limitaciones-y-líneas-futuras" id="toc-limitaciones-y-líneas-futuras" class="nav-link" data-scroll-target="#limitaciones-y-líneas-futuras">Limitaciones y líneas futuras</a></li>
+  <li><a href="#reproducibilidad-y-referencias" id="toc-reproducibilidad-y-referencias" class="nav-link" data-scroll-target="#reproducibilidad-y-referencias">Reproducibilidad y referencias</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Modelos generativos para datos tabulares</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Aprendizaje profundo</div>
+    <div class="quarto-category">Estadística</div>
+    <div class="quarto-category">IA generativa</div>
+    <div class="quarto-category">Python</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Trabajo de Fin de Grado sobre los fundamentos matemáticos de la difusión y la replicación experimental de TabDDPM con datos sanitarios y financieros.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Amalia Huggias Henche </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="language-switch" role="navigation" aria-label="Language / Idioma">
+<p><a href="../../projects/tabular-diffusion/index.html" class="language-other" lang="en" hreflang="en">EN</a> / <span class="language-current" lang="es">ES</span></p>
+</div>
+<p><strong>Trabajo de Fin de Grado en Matemáticas · Universidad de Sevilla · 2026</strong><br>
+Tutor: Prof.&nbsp;Miguel Ángel Gutiérrez Naranjo</p>
+<p><a href="thesis.pdf" class="btn btn-primary">Descargar memoria completa (PDF, español)</a></p>
+<section id="planteamiento-de-la-investigación" class="level2">
+<h2 class="anchored" data-anchor-id="planteamiento-de-la-investigación">Planteamiento de la investigación</h2>
+<p>¿Se pueden utilizar datos tabulares sintéticos para entrenar modelos predictivos cuyo rendimiento sea similar al de los entrenados con datos reales? Este TFG aborda la pregunta desde dos perspectivas complementarias: los fundamentos matemáticos de la difusión probabilística y la replicación experimental de TabDDPM, una arquitectura diseñada para tablas heterogéneas.</p>
+<p>A diferencia de las imágenes, las tablas combinan variables con distintas escalas, distribuciones y tipos de medida. Un modelo debe generar valores válidos para cada variable y preservar relaciones útiles entre ellas. Esto resulta especialmente relevante en el análisis sanitario y financiero, donde el acceso a observaciones sensibles puede estar restringido y las clases minoritarias poco representadas.</p>
+<div class="expertise-grid">
+<section id="de-utilidad-predictiva-de-referencia" class="level3 expertise-card">
+<h3 class="anchored" data-anchor-id="de-utilidad-predictiva-de-referencia">98,04 % de utilidad predictiva de referencia</h3>
+<p>Medida agregada calculada en el TFG a partir de los resultados macro F1 de referencia con múltiples semillas. No es una tasa de acierto ni una evaluación local multisemilla verificada independientemente.</p>
+</section>
+<section id="conjuntos-de-datos-de-referencia" class="level3 expertise-card">
+<h3 class="anchored" data-anchor-id="conjuntos-de-datos-de-referencia">2 conjuntos de datos de referencia</h3>
+<p>Diabetes y Churn2, que representan datos numéricos y mixtos, respectivamente.</p>
+</section>
+<section id="registros-sintéticos" class="level3 expertise-card">
+<h3 class="anchored" data-anchor-id="registros-sintéticos">26.500 registros sintéticos</h3>
+<p>500 registros clínicos y 26.000 de clientes generados en los experimentos de replicación.</p>
+</section>
+<section id="iteraciones-de-entrenamiento" class="level3 expertise-card">
+<h3 class="anchored" data-anchor-id="iteraciones-de-entrenamiento">30.000 iteraciones de entrenamiento</h3>
+<p>Por conjunto de datos, con la implementación de referencia ejecutada en CPU.</p>
+</section>
+</div>
+</section>
+<section id="mi-aportación" class="level2">
+<h2 class="anchored" data-anchor-id="mi-aportación">Mi aportación</h2>
+<p>Estudié la construcción matemática de los modelos probabilísticos de difusión con eliminación de ruido (DDPM), incluidas las distribuciones de transición, el objetivo variacional y el procedimiento de muestreo inverso. A continuación investigué cómo TabDDPM adapta estas ideas a variables numéricas y categóricas y realicé una replicación independiente utilizando la implementación de referencia de sus autores. Mi aportación consiste en el análisis matemático, el entrenamiento y muestreo en CPU y la interpretación de la evaluación, no en la invención de una arquitectura nueva. Los registros de entrenamiento archivados y una evaluación local de CatBoost aportan evidencia directa de la ejecución. Una revisión posterior del archivo identificó las tablas multisemilla como archivos originales de referencia sin modificaciones; se distinguen de los resultados locales más adelante.</p>
+</section>
+<section id="fundamentos-matemáticos" class="level2">
+<h2 class="anchored" data-anchor-id="fundamentos-matemáticos">Fundamentos matemáticos</h2>
+<section id="difusión-directa-de-las-observaciones-al-ruido" class="level3">
+<h3 class="anchored" data-anchor-id="difusión-directa-de-las-observaciones-al-ruido">Difusión directa: de las observaciones al ruido</h3>
+<p>Un modelo de difusión define una secuencia de transformaciones aleatorias que destruye gradualmente la información de una observación. Para datos continuos, sea <span class="math inline">\(x_0\)</span> una observación original y <span class="math inline">\(\beta_t\in(0,1)\)</span> una pauta de ruido preestablecida. La transición directa es:</p>
+<p><span class="math display">\[
+q(x_t\mid x_{t-1})=\mathcal N\bigl(x_t;\sqrt{1-\beta_t}\,x_{t-1},\beta_t I\bigr).
+\]</span></p>
+<p>Si escribimos <span class="math inline">\(\alpha_t=1-\beta_t\)</span> y <span class="math inline">\(\bar\alpha_t=\prod_{s=1}^t\alpha_s\)</span>, la distribución marginal tiene una expresión cerrada. Esto permite muestrear directamente una observación perturbada en un instante determinado:</p>
+<p><span class="math display">\[
+x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon,\qquad \varepsilon\sim\mathcal N(0,I).
+\]</span></p>
+<p>A medida que disminuye el coeficiente acumulado de señal, la observación se aproxima al ruido. Esta construcción permite generar ejemplos de entrenamiento con diferentes niveles de ruido sin simular todas las transiciones anteriores.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="diffusion-process.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Esquema de los procesos de difusión directa e inversa. Las nubes de puntos son ilustrativas, no registros experimentales generados."><img src="diffusion-process.png" class="img-fluid figure-img" alt="Cuatro etapas de una nube de puntos que se convierte en ruido y una flecha inversa que representa la generación aprendida." width="620"></a></p>
+<figcaption>Esquema de los procesos de difusión directa e inversa. Las nubes de puntos son ilustrativas, no registros experimentales generados.</figcaption>
+</figure>
+</div>
+</section>
+<section id="difusión-inversa-aprender-a-generar-observaciones" class="level3">
+<h3 class="anchored" data-anchor-id="difusión-inversa-aprender-a-generar-observaciones">Difusión inversa: aprender a generar observaciones</h3>
+<p>El proceso inverso aprende una transición parametrizada <span class="math inline">\(p_\theta(x_{t-1}\mid x_t)\)</span> que elimina progresivamente el ruido. Entrenar una red neuronal para predecir el ruido añadido permite estimar estas transiciones. Una vez entrenado, el modelo parte de ruido aleatorio y muestrea repetidamente las transiciones inversas para generar una observación nueva.</p>
+<p>En la memoria desarrollo la cota inferior de la evidencia (ELBO) mediante inferencia variacional, la factorización de Markov y la divergencia de Kullback–Leibler. El objetivo resultante conecta el modelo generativo probabilístico con un problema de optimización tratable. Para el bloque continuo, la pérdida simplificada de predicción del ruido es:</p>
+<p><span class="math display">\[
+\mathcal L_{\mathrm{cont}}=\mathbb E_{t,x_0,\varepsilon}\left[\|\varepsilon-\varepsilon_\theta(x_t,t)\|^2\right].
+\]</span></p>
+<p>Esto explica por qué puede entrenarse la red mediante un objetivo de error cuadrático aunque su finalidad sea generar muestras de una distribución compleja.</p>
+</section>
+</section>
+<section id="tabddpm-adaptar-la-difusión-a-datos-tabulares" class="level2">
+<h2 class="anchored" data-anchor-id="tabddpm-adaptar-la-difusión-a-datos-tabulares">TabDDPM: adaptar la difusión a datos tabulares</h2>
+<p>Un proceso de difusión gaussiana estándar no respeta directamente el soporte discreto de las variables categóricas. TabDDPM resuelve esta cuestión utilizando dos procesos de ruido complementarios dentro de una red de eliminación de ruido compartida.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo de variable</th>
+<th>Preprocesamiento</th>
+<th>Perturbación directa</th>
+<th>Objetivo de aprendizaje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Numérica</td>
+<td>Transformación cuantil gaussiana</td>
+<td>Ruido gaussiano</td>
+<td>Predecir el ruido añadido</td>
+</tr>
+<tr class="even">
+<td>Categórica</td>
+<td>Representación one-hot</td>
+<td>Difusión multinomial</td>
+<td>Estimar probabilidades de la categoría original</td>
+</tr>
+</tbody>
+</table>
+<p>Para una variable continua con función de distribución <span class="math inline">\(F\)</span>, la transformación <span class="math inline">\(\Phi^{-1}(F(x))\)</span> lleva su distribución marginal a una normal estándar bajo las condiciones teóricas expuestas en la memoria. En la práctica, la transformación cuantil empírica aproxima esta aplicación. Para una variable categórica de <span class="math inline">\(K\)</span> niveles, la transición es:</p>
+<p><span class="math display">\[
+q(x_t\mid x_{t-1})=\operatorname{Cat}\left(x_t;(1-\beta_t)x_{t-1}+\frac{\beta_t}{K}\mathbf 1\right).
+\]</span></p>
+<p>Esta transición mezcla la categoría actual con una distribución uniforme sobre sus niveles posibles, en lugar de añadir ruido continuo a un código categórico. La transición inversa categórica se construye a partir de la posterior de la cadena directa y una estimación aprendida de las probabilidades originales de las categorías.</p>
+<p>La red recibe ambos bloques de variables perturbadas y el instante. Como se desarrolla en el capítulo 6, la función objetivo combina el error de predicción de ruido continuo y una pérdida variacional categórica basada en la divergencia KL (promediada entre variables categóricas). El condicionamiento conjunto es importante: el modelo aprende del registro completo, no únicamente de distribuciones marginales ajustadas por separado.</p>
+</section>
+<section id="diseño-experimental" class="level2">
+<h2 class="anchored" data-anchor-id="diseño-experimental">Diseño experimental</h2>
+<p>La replicación utiliza la implementación oficial de TabDDPM y el marco de evaluación de eficiencia de aprendizaje automático (MLE, <em>Machine Learning Efficiency</em>). Los dos conjuntos de referencia presentan estructuras diferentes:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Propiedad</th>
+<th style="text-align: right;">Diabetes</th>
+<th style="text-align: right;">Churn2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aplicación</td>
+<td style="text-align: right;">Clasificación clínica</td>
+<td style="text-align: right;">Abandono de clientes</td>
+</tr>
+<tr class="even">
+<td>Predictores numéricos</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td>Predictores categóricos</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>Registros generados</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">26.000</td>
+</tr>
+<tr class="odd">
+<td>Iteraciones de entrenamiento</td>
+<td style="text-align: right;">30.000</td>
+<td style="text-align: right;">30.000</td>
+</tr>
+</tbody>
+</table>
+<p>La evaluación mantiene separados los datos reales de prueba del entrenamiento. Los clasificadores posteriores se entrenan por separado con datos reales y sintéticos y se evalúan en el mismo conjunto real de prueba. Macro F1 da igual peso a cada clase promediando sus puntuaciones F1, lo que resulta útil cuando las frecuencias de las clases difieren.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="evaluation-protocol.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Protocolo de evaluación: los entrenamientos con datos reales y sintéticos se evalúan sobre el mismo conjunto real de prueba."><img src="evaluation-protocol.png" class="img-fluid figure-img" alt="Los datos reales de entrenamiento se usan para entrenar clasificadores de referencia y un modelo de difusión; los datos sintéticos entrenan otros clasificadores. Todos se evalúan con datos reales reservados." width="620"></a></p>
+<figcaption>Protocolo de evaluación: los entrenamientos con datos reales y sintéticos se evalúan sobre el mismo conjunto real de prueba.</figcaption>
+</figure>
+</div>
+<p>La memoria describe una batería más amplia de clasificadores; en las tablas 8.1 y 8.3 aparecen cinco. Por ello, el portfolio presenta esos cinco sin añadir un resultado de XGBoost inexistente. Las puntuaciones son medias multisemilla de referencia recogidas en el TFG. Los seis JSON de evaluación archivados coinciden con el commit original tras normalizar los saltos de línea.</p>
+</section>
+<section id="comportamiento-del-entrenamiento" class="level2">
+<h2 class="anchored" data-anchor-id="comportamiento-del-entrenamiento">Comportamiento del entrenamiento</h2>
+<section id="diabetes-datos-numéricos" class="level3">
+<h3 class="anchored" data-anchor-id="diabetes-datos-numéricos">Diabetes: datos numéricos</h3>
+<p>Los ocho predictores se trataron como continuos. La pérdida multinomial permaneció en cero, como era de esperar con esa configuración. La pérdida total registrada disminuyó de 0,8258 en el paso 500 a 0,4442 en el paso 30.000. En el TFG consta un tiempo de cómputo de 6 minutos y 44 segundos para el cálculo comunicado de este experimento.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="diabetes-loss.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Pérdida de entrenamiento de Diabetes — figura 8.1 del TFG original."><img src="diabetes-loss.png" class="img-fluid figure-img" width="620" alt="Pérdida de entrenamiento de Diabetes — figura 8.1 del TFG original."></a></p>
+<figcaption>Pérdida de entrenamiento de Diabetes — figura 8.1 del TFG original.</figcaption>
+</figure>
+</div>
+</section>
+<section id="churn2-datos-mixtos" class="level3">
+<h3 class="anchored" data-anchor-id="churn2-datos-mixtos">Churn2: datos mixtos</h3>
+<p>Los siete predictores numéricos y cuatro categóricos activan ambos componentes de pérdida. La pérdida total disminuyó de 1,4833 en el paso 500 a 0,9284 en el paso 30.000, con componentes finales gaussiana y multinomial de 0,3438 y 0,5846. El entrenamiento en CPU duró 18 horas, 23 minutos y 55 segundos, según la memoria.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="churn-loss.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Pérdidas de entrenamiento de Churn2 y componentes gaussiana y multinomial — figura 8.6 del TFG."><img src="churn-loss.png" class="img-fluid figure-img" width="760" alt="Pérdidas de entrenamiento de Churn2 y componentes gaussiana y multinomial — figura 8.6 del TFG."></a></p>
+<figcaption>Pérdidas de entrenamiento de Churn2 y componentes gaussiana y multinomial — figura 8.6 del TFG.</figcaption>
+</figure>
+</div>
+<p>Las curvas ilustran los distintos componentes activos de la pérdida. Sus magnitudes absolutas no permiten ordenar los conjuntos de datos, pues las estructuras de variables y los objetivos difieren. La disminución de la pérdida es evidencia de progreso en la optimización, pero no demuestra por sí sola convergencia a la distribución conjunta verdadera.</p>
+</section>
+</section>
+<section id="resultados-predictivos-de-referencia" class="level2">
+<h2 class="anchored" data-anchor-id="resultados-predictivos-de-referencia">Resultados predictivos de referencia</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="classifier-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Macro F1 en el conjunto real reservado de prueba para los cinco clasificadores."><img src="classifier-comparison.png" class="img-fluid figure-img" alt="Comparación de macro F1 de cinco clasificadores entrenados con datos reales y sintéticos en Diabetes y Churn2." width="760"></a></p>
+<figcaption>Macro F1 en el conjunto real reservado de prueba para los cinco clasificadores.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clasificador</th>
+<th style="text-align: right;">Diabetes real</th>
+<th style="text-align: right;">Diabetes sintético</th>
+<th style="text-align: right;">Churn2 real</th>
+<th style="text-align: right;">Churn2 sintético</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Árbol de decisión</td>
+<td style="text-align: right;">0,6623</td>
+<td style="text-align: right;">0,6540</td>
+<td style="text-align: right;">0,6913</td>
+<td style="text-align: right;">0,6845</td>
+</tr>
+<tr class="even">
+<td>Modelo lineal</td>
+<td style="text-align: right;">0,7036</td>
+<td style="text-align: right;">0,6399</td>
+<td style="text-align: right;">0,5719</td>
+<td style="text-align: right;">0,6163</td>
+</tr>
+<tr class="odd">
+<td>MLP</td>
+<td style="text-align: right;">0,7544</td>
+<td style="text-align: right;">0,7538</td>
+<td style="text-align: right;">0,7412</td>
+<td style="text-align: right;">0,7500</td>
+</tr>
+<tr class="even">
+<td>Random Forest</td>
+<td style="text-align: right;">0,7626</td>
+<td style="text-align: right;">0,7603</td>
+<td style="text-align: right;">0,7353</td>
+<td style="text-align: right;">0,7373</td>
+</tr>
+<tr class="odd">
+<td>CatBoost</td>
+<td style="text-align: right;">0,7849</td>
+<td style="text-align: right;">0,7398</td>
+<td style="text-align: right;">0,7403</td>
+<td style="text-align: right;">0,7548</td>
+</tr>
+</tbody>
+</table>
+<p>Fuente: tablas 8.1 y 8.3 de la memoria, páginas impresas 68 y 71, contrastadas con los JSON originales de evaluación sin modificar. Son resultados de referencia, no ejecuciones locales multisemilla verificadas de forma independiente.</p>
+<section id="interpretación" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación">Interpretación</h3>
+<p><strong>Diabetes.</strong> Las puntuaciones MLP y Random Forest cambian solo 0,0006 y 0,0023, respectivamente, al entrenar con datos sintéticos en lugar de reales. El modelo lineal presenta la mayor disminución (0,0637). La utilidad predictiva es elevada en conjunto, pero no se conserva por igual para todos los clasificadores. Random Forest es el mejor clasificador entrenado con datos sintéticos en este experimento (0,7603), mientras que CatBoost es el mejor con datos reales (0,7849).</p>
+<p><strong>Churn2.</strong> Cuatro de los cinco clasificadores entrenados con datos sintéticos obtienen puntuaciones de prueba superiores a sus equivalentes entrenados con datos reales. CatBoost alcanza 0,7548 frente a 0,7403 con datos reales. Es alentador para el caso de variables mixtas, pero las diferencias no demuestran mejoras estadísticamente significativas ni una ventaja general de los datos sintéticos sin estimaciones de variabilidad y más experimentos independientes.</p>
+</section>
+<section id="utilidad-agregada-y-comparación-con-el-artículo-de-referencia" class="level3">
+<h3 class="anchored" data-anchor-id="utilidad-agregada-y-comparación-con-el-artículo-de-referencia">Utilidad agregada y comparación con el artículo de referencia</h3>
+<p>Para cada conjunto, la memoria resume las diferencias absolutas de macro F1 de prueba entre los cinco clasificadores:</p>
+<p><span class="math display">\[
+d=\frac{1}{5}\sum_{j=1}^5|F_{1,j}^{\mathrm{real}}-F_{1,j}^{\mathrm{synthetic}}|,\qquad U=100(1-d).
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Conjunto</th>
+<th style="text-align: right;">Diferencia absoluta media</th>
+<th style="text-align: right;">Utilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diabetes</td>
+<td style="text-align: right;">0,0240</td>
+<td style="text-align: right;">97,60 %</td>
+</tr>
+<tr class="even">
+<td>Churn2</td>
+<td style="text-align: right;">0,0153</td>
+<td style="text-align: right;">98,47 %</td>
+</tr>
+<tr class="odd">
+<td>Global (igual peso por conjunto)</td>
+<td style="text-align: right;">0,01965</td>
+<td style="text-align: right;">98,04 %</td>
+</tr>
+</tbody>
+</table>
+<p>La puntuación agregada mide descriptivamente la concordancia predictiva, no la exactitud, la probabilidad de clasificación correcta ni directamente la fidelidad distribucional. La discrepancia global es de unos 1,97 puntos porcentuales de macro F1 de media.</p>
+<p>La memoria compara el CatBoost entrenado con datos sintéticos con los valores redondeados del artículo (0,740 y 0,755). Como los archivos multisemilla archivados son resultados originales de referencia sin cambios, esa comparación no valida de forma independiente la replicación local. Para Churn2 se dispone de un resultado local separado, descrito a continuación.</p>
+</section>
+</section>
+<section id="evidencias-de-la-replicación-local" class="level2">
+<h2 class="anchored" data-anchor-id="evidencias-de-la-replicación-local">Evidencias de la replicación local</h2>
+<p>El árbol de trabajo Git archivado identifica el repositorio oficial TabDDPM en el commit <code>b476257dd460b778ba09eb97f7a51d6490fa17f8</code>. Al compararlo se identifican tres archivos modificados: las dos configuraciones experimentales y <code>tab_ddpm/utils.py</code>. Este último añade una conversión de índices de corte a tensores enteros en <code>sliced_logsumexp</code>. Ambas configuraciones seleccionan CPU; el directorio de salida de Churn2 se denominaba <code>exp/gbsg/ddpm_cb_best</code>, pero la configuración y los metadatos identifican explícitamente Churn2. Los registros locales de ambos entrenamientos contienen 300 puntos de control, uno cada 100 iteraciones, y coinciden con los scripts de representación originales en los puntos cada 500 pasos.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Configuración</th>
+<th style="text-align: right;">Diabetes</th>
+<th style="text-align: right;">Churn2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entrenamiento / validación / prueba reales</td>
+<td style="text-align: right;">491 / 123 / 154</td>
+<td style="text-align: right;">6.400 / 1.600 / 2.000</td>
+</tr>
+<tr class="even">
+<td>Tamaños de capas ocultas MLP</td>
+<td style="text-align: right;">128, 512</td>
+<td style="text-align: right;">512, 1024, 1024, 1024, 1024, 512</td>
+</tr>
+<tr class="odd">
+<td>Pasos de difusión</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td>Pasos de optimización</td>
+<td style="text-align: right;">30.000</td>
+<td style="text-align: right;">30.000</td>
+</tr>
+<tr class="odd">
+<td>Tamaño de lote</td>
+<td style="text-align: right;">4.096</td>
+<td style="text-align: right;">4.096</td>
+</tr>
+<tr class="even">
+<td>Tasa de aprendizaje</td>
+<td style="text-align: right;">0,00001151</td>
+<td style="text-align: right;">0,00080571</td>
+</tr>
+<tr class="odd">
+<td>Normalización numérica</td>
+<td style="text-align: right;">Cuantil</td>
+<td style="text-align: right;">Cuantil</td>
+</tr>
+<tr class="even">
+<td>Dispositivo</td>
+<td style="text-align: right;">CPU</td>
+<td style="text-align: right;">CPU</td>
+</tr>
+</tbody>
+</table>
+<p>Los pasos de difusión y de optimización son distintos: los primeros controlan el proceso de ruido y los segundos cuentan actualizaciones de parámetros. Las configuraciones, la modificación exacta de código y los registros están disponibles en los materiales de reproducción.</p>
+<section id="evaluación-local-de-una-ejecución-de-catboost-churn2" class="level3">
+<h3 class="anchored" data-anchor-id="evaluación-local-de-una-ejecución-de-catboost-churn2">Evaluación local de una ejecución de CatBoost (Churn2)</h3>
+<p>El archivo local contiene <code>results_catboost.json</code> de un clasificador entrenado con 26.000 registros sintéticos de Churn2 y evaluado con 2.000 registros reales de prueba. Su macro F1 es <strong>0,7449</strong>, su exactitud 85,45 % y ROC AUC 0,8577. Es un resultado de una sola ejecución, distinto de la media multisemilla de referencia de 0,7548.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="local-churn-catboost.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="F1 por clase del CatBoost local sobre los datos reales de prueba de Churn2."><img src="local-churn-catboost.png" class="img-fluid figure-img" width="620" alt="F1 por clase del CatBoost local sobre los datos reales de prueba de Churn2."></a></p>
+<figcaption>F1 por clase del CatBoost local sobre los datos reales de prueba de Churn2.</figcaption>
+</figure>
+</div>
+<p>La clase minoritaria (407 de los 2.000 registros de prueba) presenta sensibilidad de 0,4889 y F1 de 0,5776; la mayoritaria, sensibilidad de 0,9479 y F1 de 0,9121. La exactitud global oculta así una detección más débil de la clase minoritaria. Esta distinción es importante en retención de clientes y análisis de riesgos, donde omitir un evento minoritario puede ser costoso. La ejecución aislada no demuestra equivalencia estadística con la media de referencia y el archivo no contiene una evaluación local multisemilla independiente de Diabetes.</p>
+</section>
+</section>
+<section id="aplicaciones-prácticas" class="level2">
+<h2 class="anchored" data-anchor-id="aplicaciones-prácticas">Aplicaciones prácticas</h2>
+<ul>
+<li><strong>Sanidad:</strong> los datos sintéticos de entrenamiento pueden facilitar experimentos metodológicos cuando el acceso a registros clínicos es limitado. El capítulo 7 revisa una aplicación publicada sobre cáncer de pulmón; es un estudio de literatura, no un experimento clínico propio.</li>
+<li><strong>Análisis financiero:</strong> Churn2 ilustra cómo modelizar conjuntamente atributos heterogéneos de clientes para una clasificación posterior. Motiva futuras pruebas de retención, riesgo de crédito y seguros; estas últimas tareas no se evaluaron en el TFG.</li>
+<li><strong>Investigación y desarrollo:</strong> la formulación matemática ayuda a explicar el comportamiento de la arquitectura en lugar de tratar la IA generativa como una caja negra.</li>
+</ul>
+</section>
+<section id="limitaciones-y-líneas-futuras" class="level2">
+<h2 class="anchored" data-anchor-id="limitaciones-y-líneas-futuras">Limitaciones y líneas futuras</h2>
+<p>La concordancia predictiva por sí sola no demuestra que la distribución generada reproduzca todas las marginales, dependencias o subgrupos poco frecuentes. Tampoco demuestra anonimato, cumplimiento normativo ni privacidad diferencial. Una evaluación más amplia examinaría distribuciones marginales y conjuntas, comportamiento de clases minoritarias, variabilidad entre semillas, ataques a la privacidad y métodos de entrenamiento formalmente privados. La memoria también identifica la difusión latente híbrida y el condicionamiento multimodal como líneas futuras.</p>
+</section>
+<section id="reproducibilidad-y-referencias" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibilidad-y-referencias">Reproducibilidad y referencias</h2>
+<p>La memoria contiene las demostraciones matemáticas, las tablas experimentales y los gráficos de entrenamiento. La arquitectura y el procedimiento de entrenamiento de referencia corresponden a Kotelnikov et al.&nbsp;(<a href="https://github.com/yandex-research/tab-ddpm">repositorio oficial</a>, licencia MIT).</p>
+<p><a href="replication-materials.zip" class="btn btn-primary">Descargar materiales de replicación (ZIP)</a></p>
+<p>El paquete seleccionado contiene las configuraciones locales originales para CPU, los registros de entrenamiento y scripts de representación, la modificación exacta de compatibilidad, la evaluación local de CatBoost, los JSON de referencia identificados por separado, la licencia y lista de dependencias originales y una guía propuesta para repetir las ejecuciones en directorios aislados. Excluye datos, pesos de modelos, cachés e implementaciones de comparación no relacionadas. No se conoce el entorno histórico completo y la guía no se ha probado de principio a fin.</p>
+<p>Los materiales complementarios reproducen <strong>los cálculos agregados de referencia y el gráfico comparativo de las tablas de la memoria</strong>, no el entrenamiento del modelo de difusión:</p>
+<ul>
+<li><a href="macro-f1-results.csv">Resultados macro F1 de referencia (CSV)</a></li>
+<li><a href="summarise-results.py">Código de resumen y gráfico (Python)</a></li>
+<li><a href="thesis.pdf">Memoria completa (PDF, español, 89 páginas)</a></li>
+</ul>
+<p>Referencias seleccionadas de la memoria:</p>
+<ul>
+<li>Ho, J., Jain, A. &amp; Abbeel, P. (2020). <em>Denoising Diffusion Probabilistic Models</em>. NeurIPS.</li>
+<li>Kotelnikov, A., Baranchuk, D., Rubachev, I. &amp; Babenko, A. (2023). <em>TabDDPM: Modelling Tabular Data with Diffusion Models</em>. ICML.</li>
+<li>Tanwar, M. et al.&nbsp;(2025). <em>AI-Driven Synthetic Data for Better Lung Cancer Prediction with TabDDPM and CTGAN</em>. ICAAIC. DOI: 10.1109/ICAAIC64647.2025.11330602.</li>
+</ul>
+<p><em>Las figuras y los archivos descargables se conservan en su idioma original.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Amalia Huggias Henche</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  function localize() {
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const header = document.querySelector('#quarto-header');
+    if (!header) return;
+    const brand = header.querySelector('.navbar-brand');
+    const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+    if (es && brand) {
+      const home = new URL(brand.getAttribute('href'), document.baseURI);
+      const base = new URL('./', home);
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      brand.href = new URL('index-es.html', base).href;
+      nav.forEach(function (a) {
+        const span = a.querySelector('.menu-text');
+        const val = span && names[span.textContent.trim()];
+        if (!val) return;
+        span.textContent = val[0]; a.href = new URL(val[1], base).href;
+        const current = new URL(a.href).pathname === location.pathname;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    }
+    const switcher = document.querySelector('main .language-switch');
+    const tools = header.querySelector('.quarto-navbar-tools');
+    if (switcher && tools) tools.appendChild(switcher);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

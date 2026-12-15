@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Amalia Huggias Henche">
+<meta name="description" content="Caso práctico de LALIGA: riesgo financiero, concentración de ingresos y flexibilidad de costes de dos clubes ficticios, con un dashboard escalable en Power BI.">
+
+<title>Análisis económico-financiero de clubes de fútbol – Amalia Huggias Henche</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-6259de7f4e87a43134b54136518a8800.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../home-additions.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Amalia Huggias Henche</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About me</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../documents/cv.pdf"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/amaliahuggias"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/amalia-huggias-henche-195321229/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#resumen-ejecutivo" id="toc-resumen-ejecutivo" class="nav-link active" data-scroll-target="#resumen-ejecutivo">Resumen ejecutivo</a></li>
+  <li><a href="#preparación-y-calidad-de-los-datos" id="toc-preparación-y-calidad-de-los-datos" class="nav-link" data-scroll-target="#preparación-y-calidad-de-los-datos">Preparación y calidad de los datos</a></li>
+  <li><a href="#indicadores-estratégicos" id="toc-indicadores-estratégicos" class="nav-link" data-scroll-target="#indicadores-estratégicos">Indicadores estratégicos</a></li>
+  <li><a href="#evolución-de-ingresos-y-exposición-al-descenso" id="toc-evolución-de-ingresos-y-exposición-al-descenso" class="nav-link" data-scroll-target="#evolución-de-ingresos-y-exposición-al-descenso">Evolución de ingresos y exposición al descenso</a>
+  <ul class="collapse">
+  <li><a href="#club-5-ingresos-crecientes-y-concentrados" id="toc-club-5-ingresos-crecientes-y-concentrados" class="nav-link" data-scroll-target="#club-5-ingresos-crecientes-y-concentrados">Club 5: ingresos crecientes y concentrados</a></li>
+  <li><a href="#club-7-facturación-sensible-a-la-categoría" id="toc-club-7-facturación-sensible-a-la-categoría" class="nav-link" data-scroll-target="#club-7-facturación-sensible-a-la-categoría">Club 7: facturación sensible a la categoría</a></li>
+  </ul></li>
+  <li><a href="#estructura-de-costes-y-flexibilidad-financiera" id="toc-estructura-de-costes-y-flexibilidad-financiera" class="nav-link" data-scroll-target="#estructura-de-costes-y-flexibilidad-financiera">Estructura de costes y flexibilidad financiera</a></li>
+  <li><a href="#rentabilidad-separar-el-negocio-de-los-traspasos" id="toc-rentabilidad-separar-el-negocio-de-los-traspasos" class="nav-link" data-scroll-target="#rentabilidad-separar-el-negocio-de-los-traspasos">Rentabilidad: separar el negocio de los traspasos</a></li>
+  <li><a href="#resultado-neto-y-comparación-de-la-última-temporada" id="toc-resultado-neto-y-comparación-de-la-última-temporada" class="nav-link" data-scroll-target="#resultado-neto-y-comparación-de-la-última-temporada">Resultado neto y comparación de la última temporada</a></li>
+  <li><a href="#recomendaciones-estratégicas" id="toc-recomendaciones-estratégicas" class="nav-link" data-scroll-target="#recomendaciones-estratégicas">Recomendaciones estratégicas</a></li>
+  <li><a href="#inteligencia-artificial-y-seguimiento-anual" id="toc-inteligencia-artificial-y-seguimiento-anual" class="nav-link" data-scroll-target="#inteligencia-artificial-y-seguimiento-anual">Inteligencia artificial y seguimiento anual</a>
+  <ul class="collapse">
+  <li><a href="#implementado-revisión-técnica-asistida-por-ia" id="toc-implementado-revisión-técnica-asistida-por-ia" class="nav-link" data-scroll-target="#implementado-revisión-técnica-asistida-por-ia">Implementado: revisión técnica asistida por IA</a></li>
+  <li><a href="#propuesta-sistema-anual-de-alertas-financieras" id="toc-propuesta-sistema-anual-de-alertas-financieras" class="nav-link" data-scroll-target="#propuesta-sistema-anual-de-alertas-financieras">Propuesta: sistema anual de alertas financieras</a></li>
+  </ul></li>
+  <li><a href="#alcance-y-limitaciones" id="toc-alcance-y-limitaciones" class="nav-link" data-scroll-target="#alcance-y-limitaciones">Alcance y limitaciones</a></li>
+  <li><a href="#materiales-del-proyecto" id="toc-materiales-del-proyecto" class="nav-link" data-scroll-target="#materiales-del-proyecto">Materiales del proyecto</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Análisis económico-financiero de clubes de fútbol</h1>
+<p class="subtitle lead">Sostenibilidad financiera, riesgo de ingresos y toma de decisiones estratégicas</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Análisis deportivo</div>
+    <div class="quarto-category">Business Intelligence</div>
+    <div class="quarto-category">Análisis financiero</div>
+    <div class="quarto-category">Power BI</div>
+    <div class="quarto-category">DAX</div>
+    <div class="quarto-category">ETL</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Caso práctico de LALIGA: riesgo financiero, concentración de ingresos y flexibilidad de costes de dos clubes ficticios, con un dashboard escalable en Power BI.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Amalia Huggias Henche </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="language-switch" role="navigation" aria-label="Language / Idioma">
+<p><a href="../../projects/football-financial-analytics/index.html" class="language-other" lang="en" hreflang="en">EN</a> / <span class="language-current" lang="es">ES</span></p>
+</div>
+<section id="resumen-ejecutivo" class="level2">
+<h2 class="anchored" data-anchor-id="resumen-ejecutivo">Resumen ejecutivo</h2>
+<p>Este caso práctico, planteado por LALIGA, estudia cómo el rendimiento deportivo, la concentración de ingresos y la estructura de costes se relacionan con los resultados financieros de dos clubes ficticios durante cinco temporadas (2019/20–2023/24). El club 5 se mantiene en Primera División y amplía su negocio, mientras que el club 7 desciende en 2020/21 y 2023/24.</p>
+<p>El objetivo no era únicamente elaborar un dashboard, sino convertir la información financiera en recomendaciones para una oficina de seguimiento de clubes. Desarrollé un proceso reutilizable de preparación de datos, definí indicadores financieros, comparé la evolución de los clubes y propuse un procedimiento de seguimiento anual.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Principales hallazgos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Club 5:</strong> el importe neto de la cifra de negocios (INCN) aumentó de 56,42 a 117,20 M€, más del doble. Sin embargo, el EBIT sin traspasos fue negativo durante las cinco temporadas y el resultado neto acumulado quedó cerca del equilibrio (−0,33 M€).</li>
+<li><strong>Club 7:</strong> el INCN cayó un 69,0 % tras el segundo descenso, mientras que el gasto de plantilla se redujo solo un 33,2 %. Cuatro temporadas consecutivas de pérdidas dieron lugar a un resultado neto acumulado de −42,48 M€.</li>
+<li><strong>Implicación estratégica:</strong> los riesgos son diferentes. El club 5 necesita transformar el crecimiento de ingresos en rentabilidad recurrente; el club 7 necesita una estructura de costes capaz de resistir los cambios de categoría.</li>
+</ul>
+</div>
+</div>
+<p>Los datos son ficticios. Es un caso práctico independiente, no una evaluación de clubes reales ni una afirmación de haber trabajado para LALIGA. Salvo indicación contraria, los importes se expresan en millones de euros (M€). Las capturas originales del dashboard proceden de una fuente expresada en miles de euros.</p>
+</section>
+<section id="preparación-y-calidad-de-los-datos" class="level2">
+<h2 class="anchored" data-anchor-id="preparación-y-calidad-de-los-datos">Preparación y calidad de los datos</h2>
+<p>El Excel original contiene partidas financieras, categorías deportivas y valores históricos por temporada. Dado que las partidas individuales conviven con subtotales, sumar indiscriminadamente todas las filas sobreestimaría las magnitudes financieras.</p>
+<p>Desarrollé el proceso analítico con Excel, Power Query (M) y Power BI (DAX):</p>
+<ol type="1">
+<li><strong>Diccionario de partidas:</strong> clasificación según agrupación económica y tipo (detalle o total). Las medidas seleccionan el subtotal declarado cuando procede o suman los detalles, evitando duplicidades.</li>
+<li><strong>Consultas separadas:</strong> aislar finanzas y categorías deportivas; transformar las columnas de temporadas en filas mediante Unpivot.</li>
+<li><strong>Estandarización:</strong> homogeneizar etiquetas de temporadas (incluidos los sufijos de 2019/20 y 2020/21) y convertir los importes a decimal después de Unpivot, con configuración regional española.</li>
+<li><strong>Integración:</strong> combinar las tablas financieras y deportivas por club y temporada; incorporar el diccionario por partida. Las uniones izquierdas conservan registros financieros incluso si no encuentran correspondencia.</li>
+<li><strong>Cálculo:</strong> crear medidas DAX y un filtro móvil para las cinco temporadas financieras más recientes a partir del año de inicio.</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Incidencia</th>
+<th>Tratamiento y justificación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Valor inesperado en una columna auxiliar no utilizada</td>
+<td>Se excluye la columna del modelo.</td>
+</tr>
+<tr class="even">
+<td>Etiquetas de temporada inconsistentes</td>
+<td>Se estandarizan antes de combinar las consultas.</td>
+</tr>
+<tr class="odd">
+<td>Errores de conversión de importes (club 21)</td>
+<td>En el prototipo se sustituyen los errores detectados por cero. Es una imputación técnica, no una corrección contable confirmada.</td>
+</tr>
+<tr class="even">
+<td>Valores de origen ya importados como cero</td>
+<td>Se conservan; son distintos de las sustituciones explícitas de errores.</td>
+</tr>
+<tr class="odd">
+<td>Ayudas al descenso sin descenso registrado</td>
+<td>Se conservan y señalan para revisión, sin asumir que sean erróneas.</td>
+</tr>
+</tbody>
+</table>
+<p>En cada actualización anual se debe comprobar que cada club-temporada tenga una categoría única, que todas las partidas estén clasificadas, que los totales concuerden con los detalles pertinentes y que se investiguen los datos ausentes o inválidos. Las categorías deportivas pueden extenderse más allá de la última temporada financiera: la ventana del informe debe seguir los datos financieros disponibles. El prototipo facilita la actualización sin reconstruir el dashboard, siempre que la estructura de origen sea compatible y se realicen las comprobaciones.</p>
+</section>
+<section id="indicadores-estratégicos" class="level2">
+<h2 class="anchored" data-anchor-id="indicadores-estratégicos">Indicadores estratégicos</h2>
+<p>Seleccioné diez indicadores para responder a tres preguntas: ¿cómo genera ingresos el club?, ¿puede sostener su gasto deportivo?, ¿hasta qué punto depende su rentabilidad de los traspasos?</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bloque</th>
+<th>KPI</th>
+<th>Definición y finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Negocio</td>
+<td>INCN</td>
+<td>Cifra de negocios ordinaria; mide la dimensión del negocio recurrente, diferenciada de otros ingresos.</td>
+</tr>
+<tr class="even">
+<td>Negocio</td>
+<td>Crecimiento anual del INCN</td>
+<td>INCN actual dividido por el anterior menos uno; detecta expansión y contracción.</td>
+</tr>
+<tr class="odd">
+<td>Negocio</td>
+<td>Dependencia audiovisual</td>
+<td>Ingresos audiovisuales / INCN; mide concentración.</td>
+</tr>
+<tr class="even">
+<td>Eficiencia</td>
+<td>Gasto plantilla / INCN</td>
+<td>Costes absolutos de plantilla deportiva / INCN; mide la presión del gasto deportivo.</td>
+</tr>
+<tr class="odd">
+<td>Eficiencia</td>
+<td>Ratio CPD aproximado</td>
+<td>(Gasto plantilla + amortización de jugadores) / (INCN + resultado neto de traspasos); referencia interna del caso, no límite oficial.</td>
+</tr>
+<tr class="even">
+<td>Rentabilidad</td>
+<td>EBITDA antes de traspasos</td>
+<td>EBITDA declarado antes del resultado de traspasos; evalúa el rendimiento operativo antes de ese resultado y amortizaciones.</td>
+</tr>
+<tr class="odd">
+<td>Rentabilidad</td>
+<td>Resultado neto de traspasos</td>
+<td>Resultado contable neto de operaciones con jugadores recogido en la fuente; mide su contribución a los resultados.</td>
+</tr>
+<tr class="even">
+<td>Rentabilidad</td>
+<td>EBIT normalizado</td>
+<td>EBITDA antes de traspasos + resultado neto de traspasos − gasto total de amortizaciones.</td>
+</tr>
+<tr class="odd">
+<td>Rentabilidad</td>
+<td>EBIT sin traspasos</td>
+<td>EBITDA antes de traspasos − gasto total de amortizaciones; rentabilidad sin resultados de traspasos.</td>
+</tr>
+<tr class="even">
+<td>Rentabilidad</td>
+<td>Resultado neto (RN)</td>
+<td>Beneficio o pérdida contable final tras resultado financiero e impuestos.</td>
+</tr>
+</tbody>
+</table>
+<p>Los indicadores complementarios incluyen el margen EBITDA antes de traspasos (EBITDA / INCN), resultado neto acumulado y tasa de crecimiento anual compuesto (TCAC). Esta última se calcula sobre cuatro intervalos interanuales, no cinco. Los ratios medios son medias aritméticas de los cinco ratios anuales, no cocientes de importes agregados.</p>
+</section>
+<section id="evolución-de-ingresos-y-exposición-al-descenso" class="level2">
+<h2 class="anchored" data-anchor-id="evolución-de-ingresos-y-exposición-al-descenso">Evolución de ingresos y exposición al descenso</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="turnover-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="INCN de ambos clubes. Las temporadas sombreadas indican la participación del club 7 en Segunda. Gráfico recalculado del Excel original."><img src="turnover-comparison.png" class="img-fluid figure-img" width="620" alt="INCN de ambos clubes. Las temporadas sombreadas indican la participación del club 7 en Segunda. Gráfico recalculado del Excel original."></a></p>
+<figcaption>INCN de ambos clubes. Las temporadas sombreadas indican la participación del club 7 en Segunda. Gráfico recalculado del Excel original.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Temporada</th>
+<th style="text-align: right;">INCN club 5 (M€)</th>
+<th style="text-align: right;">INCN club 7 (M€)</th>
+<th>Categoría club 7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2019/20</td>
+<td style="text-align: right;">56,42</td>
+<td style="text-align: right;">71,10</td>
+<td>Primera</td>
+</tr>
+<tr class="even">
+<td>2020/21</td>
+<td style="text-align: right;">63,65</td>
+<td style="text-align: right;">12,11</td>
+<td>Segunda</td>
+</tr>
+<tr class="odd">
+<td>2021/22</td>
+<td style="text-align: right;">77,78</td>
+<td style="text-align: right;">56,86</td>
+<td>Primera</td>
+</tr>
+<tr class="even">
+<td>2022/23</td>
+<td style="text-align: right;">81,09</td>
+<td style="text-align: right;">55,85</td>
+<td>Primera</td>
+</tr>
+<tr class="odd">
+<td>2023/24</td>
+<td style="text-align: right;">117,20</td>
+<td style="text-align: right;">17,32</td>
+<td>Segunda</td>
+</tr>
+</tbody>
+</table>
+<section id="club-5-ingresos-crecientes-y-concentrados" class="level3">
+<h3 class="anchored" data-anchor-id="club-5-ingresos-crecientes-y-concentrados">Club 5: ingresos crecientes y concentrados</h3>
+<p>El INCN creció un 107,7 % durante el periodo (TCAC del 20,1 %). El mayor incremento se produjo en 2023/24, cuando aumentó un 44,5 % y los ingresos audiovisuales alcanzaron 88,37 M€. Aproximadamente el 87,2 % del crecimiento de la cifra de negocios en ese ejercicio procede del aumento audiovisual. La participación en competiciones europeas aporta contexto deportivo relevante, pero las observaciones no permiten establecer la contribución causal de cada competición.</p>
+<p>La comercialización aumentó de 5,62 a 11,12 M€, la publicidad de 2,42 a 4,08 M€ y los ingresos de socios y abonados alcanzaron 10,47 M€ en la última temporada. Estas fuentes crecieron, pero no eliminaron el riesgo de concentración: los ingresos audiovisuales aún representaban el 75,4 % del INCN del último ejercicio (y aproximadamente el 75,4 % de media en los cinco años).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="club5-revenue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Desglose original de ingresos del club 5 en Power BI."><img src="club5-revenue.png" class="img-fluid figure-img" width="760" alt="Desglose original de ingresos del club 5 en Power BI."></a></p>
+<figcaption>Desglose original de ingresos del club 5 en Power BI.</figcaption>
+</figure>
+</div>
+</section>
+<section id="club-7-facturación-sensible-a-la-categoría" class="level3">
+<h3 class="anchored" data-anchor-id="club-7-facturación-sensible-a-la-categoría">Club 7: facturación sensible a la categoría</h3>
+<p>El primer descenso coincidió con una caída del 83,0 % del INCN, de 71,10 a 12,11 M€. Tras regresar a Primera, se recuperó hasta 56,86 M€ antes de caer otro 69,0 % en 2023/24. En los cuatro intervalos, la TCAC fue −29,7 %, aunque las variaciones de cada temporada son más informativas que esa tasa suavizada.</p>
+<p>Entre 2022/23 y 2023/24 los ingresos audiovisuales bajaron de 37,44 a 7,75 M€, lo que explica aritméticamente aproximadamente el 77,1 % de la caída total del INCN. Su peso se redujo al 44,8 %. <strong>Un ratio de dependencia menor no implica necesariamente mayor diversificación:</strong> en este caso se hundió el numerador, sin que otras fuentes compensaran suficientemente la caída.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="club7-revenue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Desglose original de ingresos del club 7 en Power BI."><img src="club7-revenue.png" class="img-fluid figure-img" width="760" alt="Desglose original de ingresos del club 7 en Power BI."></a></p>
+<figcaption>Desglose original de ingresos del club 7 en Power BI.</figcaption>
+</figure>
+</div>
+<p>Las ayudas al descenso ascendieron a 22,57 M€ en 2020/21 y 11,68 M€ en 2023/24. Se clasifican en otros ingresos, no en el INCN. La última ayuda representó alrededor del 83 % de otros ingresos; aun con ella, el EBITDA antes de traspasos fue −15,13 M€. Las ayudas amortiguan el impacto, pero no establecen un modelo operativo sostenible.</p>
+</section>
+</section>
+<section id="estructura-de-costes-y-flexibilidad-financiera" class="level2">
+<h2 class="anchored" data-anchor-id="estructura-de-costes-y-flexibilidad-financiera">Estructura de costes y flexibilidad financiera</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="squad-cost-pressure.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Gasto de plantilla sobre INCN. La referencia del 100 % indica igualdad entre gasto e INCN, no un umbral regulatorio."><img src="squad-cost-pressure.png" class="img-fluid figure-img" width="620" alt="Gasto de plantilla sobre INCN. La referencia del 100 % indica igualdad entre gasto e INCN, no un umbral regulatorio."></a></p>
+<figcaption>Gasto de plantilla sobre INCN. La referencia del 100 % indica igualdad entre gasto e INCN, no un umbral regulatorio.</figcaption>
+</figure>
+</div>
+<p>El gasto de plantilla del club 5 aumentó de 43,80 a 67,42 M€ (53,9 %), pero el INCN creció más deprisa. Su ratio de plantilla sobre INCN mejoró del 77,6 % al 57,5 %, con media del 72,9 %. Sin embargo, los otros gastos de explotación se duplicaron holgadamente (de 15,17 a 31,83 M€), al igual que los gastos de personal no deportivo (de 3,86 a 8,25 M€). Estos compromisos merecen atención, especialmente si caen los ingresos audiovisuales en una temporada futura.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="club5-expenses.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Desglose original de gastos del club 5 en Power BI. Los gastos conservan su signo contable."><img src="club5-expenses.png" class="img-fluid figure-img" width="760" alt="Desglose original de gastos del club 5 en Power BI. Los gastos conservan su signo contable."></a></p>
+<figcaption>Desglose original de gastos del club 5 en Power BI. Los gastos conservan su signo contable.</figcaption>
+</figure>
+</div>
+<p>El club 7 redujo el gasto de plantilla de 38,91 a 26,01 M€ tras el segundo descenso (−33,2 %), mientras su INCN caía un 69,0 %. Solo la plantilla equivalía al 150,1 % del INCN de la última temporada, antes de considerar amortizaciones y otros costes. Los gastos de personal no deportivo se mantuvieron en torno a 6,5 M€ en las dos últimas temporadas pese al impacto en ingresos. El club mostró capacidad para reducir el gasto deportivo, pero una flexibilidad insuficiente para seguir el ritmo de la contracción de ingresos.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="club7-expenses.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Desglose original de gastos del club 7 en Power BI."><img src="club7-expenses.png" class="img-fluid figure-img" width="760" alt="Desglose original de gastos del club 7 en Power BI."></a></p>
+<figcaption>Desglose original de gastos del club 7 en Power BI.</figcaption>
+</figure>
+</div>
+<p>El ratio CPD aproximado es del 74,4 % de media para el club 5 y del 115,3 % para el club 7. Es una medida más amplia de presión de costes deportivos que incluye la amortización de jugadores y el resultado neto de traspasos. Debe interpretarse junto al ratio sencillo de plantilla sobre INCN, especialmente por la volatilidad de los traspasos.</p>
+</section>
+<section id="rentabilidad-separar-el-negocio-de-los-traspasos" class="level2">
+<h2 class="anchored" data-anchor-id="rentabilidad-separar-el-negocio-de-los-traspasos">Rentabilidad: separar el negocio de los traspasos</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="transfer-profitability.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="EBIT analítico con y sin resultado neto de traspasos. Ambos paneles comparten escala vertical."><img src="transfer-profitability.png" class="img-fluid figure-img" width="760" alt="EBIT analítico con y sin resultado neto de traspasos. Ambos paneles comparten escala vertical."></a></p>
+<figcaption>EBIT analítico con y sin resultado neto de traspasos. Ambos paneles comparten escala vertical.</figcaption>
+</figure>
+</div>
+<p>Ningún club consiguió un EBIT positivo sin traspasos en ninguna de las cinco temporadas. Bajo la definición analítica del caso, el EBITDA antes de traspasos fue insuficiente para cubrir las amortizaciones totales, incluso en temporadas de EBITDA positivo.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Media de cinco temporadas (M€)</th>
+<th style="text-align: right;">Club 5</th>
+<th style="text-align: right;">Club 7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EBIT sin traspasos</td>
+<td style="text-align: right;">−17,66</td>
+<td style="text-align: right;">−18,16</td>
+</tr>
+<tr class="even">
+<td>EBIT normalizado con traspasos</td>
+<td style="text-align: right;">−1,50</td>
+<td style="text-align: right;">−9,65</td>
+</tr>
+<tr class="odd">
+<td>Temporadas con EBIT normalizado positivo</td>
+<td style="text-align: right;">3 de 5</td>
+<td style="text-align: right;">1 de 5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Club 5, 2022/23:</strong> un EBITDA antes de traspasos de −12,11 M€ se compensó con un resultado neto de traspasos de +33,62 M€. El EBITDA después de traspasos llegó a +21,51 M€; tras amortizaciones, el EBIT normalizado fue +3,01 M€. En 2023/24 el EBITDA antes de traspasos se recuperó hasta +13,53 M€, pero las amortizaciones de 17,66 M€ dejaron un EBIT sin traspasos de −4,13 M€. El resultado neto de traspasos de aproximadamente 5,00 M€ situó el EBIT normalizado ligeramente por encima de cero (+0,88 M€).</p>
+<p><strong>Club 7, 2023/24:</strong> el EBITDA antes de traspasos era −15,13 M€. El resultado positivo de traspasos de 13,06 M€ redujo el déficit, pero el EBITDA posterior siguió siendo −2,07 M€. Las amortizaciones de 10,18 M€ dejaron el EBIT normalizado en −12,25 M€. Los traspasos fueron relevantes, pero no bastaron para recuperar la rentabilidad.</p>
+<p>El EBIT normalizado se define específicamente para el análisis. No coincide con el EBIT contable completo del Excel, que incluye partidas adicionales. Los resultados por traspasos son ganancias y pérdidas contables, no necesariamente cobros de ventas.</p>
+</section>
+<section id="resultado-neto-y-comparación-de-la-última-temporada" class="level2">
+<h2 class="anchored" data-anchor-id="resultado-neto-y-comparación-de-la-última-temporada">Resultado neto y comparación de la última temporada</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="net-income-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Resultado neto de las cinco temporadas, recalculado a partir del Excel."><img src="net-income-comparison.png" class="img-fluid figure-img" width="620" alt="Resultado neto de las cinco temporadas, recalculado a partir del Excel."></a></p>
+<figcaption>Resultado neto de las cinco temporadas, recalculado a partir del Excel.</figcaption>
+</figure>
+</div>
+<p>El club 5 obtuvo beneficio neto en tres temporadas, con pérdidas acumuladas de solo 0,33 M€. El club 7 encadenó cuatro pérdidas tras 2019/20, acumulando 42,48 M€. Su pérdida neta disminuyó en 2023/24 pese a empeorar el EBITDA antes de traspasos, lo que ilustra por qué el resultado neto por sí solo no basta para valorar el negocio subyacente.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Indicador</th>
+<th style="text-align: right;">Club 5</th>
+<th style="text-align: right;">Club 7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Medias de cinco temporadas</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td>INCN anual</td>
+<td style="text-align: right;">79,23 M€</td>
+<td style="text-align: right;">42,65 M€</td>
+</tr>
+<tr class="odd">
+<td>Peso audiovisual anual</td>
+<td style="text-align: right;">75,4 %</td>
+<td style="text-align: right;">66,0 %</td>
+</tr>
+<tr class="even">
+<td>Gasto plantilla anual / INCN</td>
+<td style="text-align: right;">72,9 %</td>
+<td style="text-align: right;">122,3 %</td>
+</tr>
+<tr class="odd">
+<td>Resultado neto acumulado (total de cinco temporadas)</td>
+<td style="text-align: right;">−0,33 M€</td>
+<td style="text-align: right;">−42,48 M€</td>
+</tr>
+<tr class="even">
+<td><strong>Indicadores 2023/24</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td>Categoría deportiva</td>
+<td style="text-align: right;">Primera</td>
+<td style="text-align: right;">Segunda</td>
+</tr>
+<tr class="even">
+<td>INCN</td>
+<td style="text-align: right;">117,20 M€</td>
+<td style="text-align: right;">17,32 M€</td>
+</tr>
+<tr class="odd">
+<td>Crecimiento anual del INCN</td>
+<td style="text-align: right;">+44,5 %</td>
+<td style="text-align: right;">−69,0 %</td>
+</tr>
+<tr class="even">
+<td>Peso audiovisual</td>
+<td style="text-align: right;">75,4 %</td>
+<td style="text-align: right;">44,8 %</td>
+</tr>
+<tr class="odd">
+<td>Gasto plantilla / INCN</td>
+<td style="text-align: right;">57,5 %</td>
+<td style="text-align: right;">150,1 %</td>
+</tr>
+<tr class="even">
+<td>Ratio CPD aproximado</td>
+<td style="text-align: right;">66,5 %</td>
+<td style="text-align: right;">110,6 %</td>
+</tr>
+<tr class="odd">
+<td>Margen EBITDA antes de traspasos</td>
+<td style="text-align: right;">+11,5 %</td>
+<td style="text-align: right;">−87,4 %</td>
+</tr>
+<tr class="even">
+<td>Resultado neto traspasos / INCN</td>
+<td style="text-align: right;">+4,3 %</td>
+<td style="text-align: right;">+75,4 %</td>
+</tr>
+<tr class="odd">
+<td>Margen EBIT normalizado</td>
+<td style="text-align: right;">+0,7 %</td>
+<td style="text-align: right;">−70,7 %</td>
+</tr>
+<tr class="even">
+<td>Resultado neto</td>
+<td style="text-align: right;">+0,87 M€</td>
+<td style="text-align: right;">−10,05 M€</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="recomendaciones-estratégicas" class="level2">
+<h2 class="anchored" data-anchor-id="recomendaciones-estratégicas">Recomendaciones estratégicas</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Club 5 — crecimiento con riesgo de rentabilidad recurrente</th>
+<th>Club 7 — volatilidad de ingresos y rigidez de costes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diversificar ingresos mediante patrocinio, socios y actividad comercial.</td>
+<td>Elaborar presupuestos diferenciados para Primera y Segunda con hipótesis conservadoras de ingresos.</td>
+</tr>
+<tr class="even">
+<td>Vigilar gastos recurrentes y evitar convertir ingresos excepcionales en compromisos permanentes.</td>
+<td>Revisar costes estructurales y valorar salarios adaptables a la categoría, respetando obligaciones contractuales.</td>
+</tr>
+<tr class="odd">
+<td>Gestionar conjuntamente gasto de plantilla y amortización de jugadores para reducir la dependencia de plusvalías.</td>
+<td>Planificar fichajes, amortizaciones y traspasos en función de recursos operativos sostenibles.</td>
+</tr>
+<tr class="even">
+<td>Simular escenarios de menores ingresos audiovisuales y de competiciones europeas.</td>
+<td>Tratar las ayudas al descenso como no permanentes y reforzar los ingresos comerciales.</td>
+</tr>
+</tbody>
+</table>
+<p>Para un seguimiento anual priorizaría la concentración de ingresos, la relación entre las variaciones de gastos e ingresos, los resultados operativos antes de traspasos y el EBIT normalizado persistentemente negativo. En lugar de evaluar clubes por un único indicador, el dashboard facilita una interpretación conjunta de las dimensiones financieras y deportivas.</p>
+</section>
+<section id="inteligencia-artificial-y-seguimiento-anual" class="level2">
+<h2 class="anchored" data-anchor-id="inteligencia-artificial-y-seguimiento-anual">Inteligencia artificial y seguimiento anual</h2>
+<section id="implementado-revisión-técnica-asistida-por-ia" class="level3">
+<h3 class="anchored" data-anchor-id="implementado-revisión-técnica-asistida-por-ia">Implementado: revisión técnica asistida por IA</h3>
+<p>Utilicé ChatGPT para revisar las transformaciones M de Power Query e identificar un problema de escalabilidad: inicialmente, se tipaban los importes mediante una lista fija de columnas de temporada. La solución propuesta fue aplicar la conversión numérica a la columna única de importes <strong>después</strong> de Unpivot. Incorporé el cambio conservando las dependencias entre consultas. La IA apoyó la revisión técnica; no sustituyó mi análisis económico ni validó las cuentas independientemente.</p>
+</section>
+<section id="propuesta-sistema-anual-de-alertas-financieras" class="level3">
+<h3 class="anchored" data-anchor-id="propuesta-sistema-anual-de-alertas-financieras">Propuesta: sistema anual de alertas financieras</h3>
+<ol type="1">
+<li>El analista actualiza la fuente, comprueba la calidad y refresca Power BI.</li>
+<li>Reglas numéricas identifican movimientos inusuales o desequilibrios recurrentes (por ejemplo, caída del INCN superior al 30 %, plantilla superior al 100 % del INCN o EBIT sin traspasos negativo tres temporadas consecutivas).</li>
+<li>Una herramienta de IA autorizada recibe un resumen estructurado de indicadores y alertas, propone explicaciones y redacta un primer informe.</li>
+<li>El analista contrasta las explicaciones con las cuentas y el contexto deportivo antes de emitir recomendaciones.</li>
+</ol>
+<p>Los umbrales son ejemplos de alertas analíticas, no límites regulatorios. El sistema asistido por IA no se implementó en este prototipo. La confidencialidad, los falsos positivos y las explicaciones causales sin fundamento requieren supervisión humana.</p>
+</section>
+</section>
+<section id="alcance-y-limitaciones" class="level2">
+<h2 class="anchored" data-anchor-id="alcance-y-limitaciones">Alcance y limitaciones</h2>
+<p>Es un caso comparativo descriptivo de dos clubes ficticios durante cinco temporadas, no un estudio causal ni predictivo. Pueden intervenir otros factores deportivos y comerciales, incluido el contexto excepcional de 2019/20 y 2020/21. El ratio CPD aproximado no equivale al límite oficial de LALIGA. No se dispone de balance ni estado de flujos de efectivo, de modo que la rentabilidad no constituye evidencia de liquidez, endeudamiento o solvencia.</p>
+</section>
+<section id="materiales-del-proyecto" class="level2">
+<h2 class="anchored" data-anchor-id="materiales-del-proyecto">Materiales del proyecto</h2>
+<ul>
+<li><a href="dashboard.pbix">Dashboard editable de Power BI (.pbix)</a></li>
+<li><a href="presentation.pptx">Presentación ejecutiva (.pptx)</a></li>
+<li><a href="technical-annex.docx">Anexo técnico (.docx)</a></li>
+</ul>
+<p>El dashboard contiene tres páginas (evolución económica, rentabilidad y traspasos, y comparación estratégica). Puede abrirse con Power BI Desktop; actualizar la fuente puede requerir modificar su conexión a un archivo local. No se incluye el enunciado original, el Excel bruto ni los apuntes privados de presentación en las descargas de la página.</p>
+<p><em>Fuente: Excel financiero ficticio facilitado para el caso práctico de LALIGA, presentación original de Power BI, anexo técnico y apuntes de análisis económico de la autora. Los gráficos comparativos se han recalculado del Excel para esta adaptación al portfolio.</em></p>
+<p><em>Las figuras y los archivos descargables se conservan en su idioma original.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Amalia Huggias Henche</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  function localize() {
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const header = document.querySelector('#quarto-header');
+    if (!header) return;
+    const brand = header.querySelector('.navbar-brand');
+    const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+    if (es && brand) {
+      const home = new URL(brand.getAttribute('href'), document.baseURI);
+      const base = new URL('./', home);
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      brand.href = new URL('index-es.html', base).href;
+      nav.forEach(function (a) {
+        const span = a.querySelector('.menu-text');
+        const val = span && names[span.textContent.trim()];
+        if (!val) return;
+        span.textContent = val[0]; a.href = new URL(val[1], base).href;
+        const current = new URL(a.href).pathname === location.pathname;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    }
+    const switcher = document.querySelector('main .language-switch');
+    const tools = header.querySelector('.quarto-navbar-tools');
+    if (switcher && tools) tools.appendChild(switcher);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

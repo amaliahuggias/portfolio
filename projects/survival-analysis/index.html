@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amalia Huggias Henche">
-<meta name="description" content="Kaplan–Meier estimation, administrative censoring, life tables and log-rank inference in a historical clinical case study.">
+<meta name="description" content="Time-to-event modelling with Kaplan–Meier curves, censoring, Greenwood uncertainty, log-rank inference and restricted mean survival.">
 
 <title>Survival Analysis: Comparing Treatment Outcomes – Amalia Huggias Henche</title>
 <style>
@@ -83,6 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-6259de7f4e87a43134b54136518a8800.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -143,6 +146,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../home-additions.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -174,6 +178,10 @@ window.Quarto = {
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../documents/cv.pdf"> 
+<span class="menu-text">CV</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -202,11 +210,24 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#research-question" id="toc-research-question" class="nav-link active" data-scroll-target="#research-question">Research question</a></li>
-  <li><a href="#data-and-preparation" id="toc-data-and-preparation" class="nav-link" data-scroll-target="#data-and-preparation">Data and preparation</a></li>
-  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary">Executive summary</a></li>
+  <li><a href="#data-preparation-and-administrative-censoring" id="toc-data-preparation-and-administrative-censoring" class="nav-link" data-scroll-target="#data-preparation-and-administrative-censoring">Data preparation and administrative censoring</a></li>
+  <li><a href="#statistical-methodology" id="toc-statistical-methodology" class="nav-link" data-scroll-target="#statistical-methodology">Statistical methodology</a>
+  <ul class="collapse">
+  <li><a href="#actuarial-life-table" id="toc-actuarial-life-table" class="nav-link" data-scroll-target="#actuarial-life-table">Actuarial life table</a></li>
+  <li><a href="#kaplanmeier-estimator" id="toc-kaplanmeier-estimator" class="nav-link" data-scroll-target="#kaplanmeier-estimator">Kaplan–Meier estimator</a></li>
+  <li><a href="#quantifying-uncertainty" id="toc-quantifying-uncertainty" class="nav-link" data-scroll-target="#quantifying-uncertainty">Quantifying uncertainty</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#overall-survival" id="toc-overall-survival" class="nav-link" data-scroll-target="#overall-survival">Overall survival</a></li>
+  <li><a href="#comparison-by-treatment" id="toc-comparison-by-treatment" class="nav-link" data-scroll-target="#comparison-by-treatment">Comparison by treatment</a></li>
+  <li><a href="#log-rank-inference" id="toc-log-rank-inference" class="nav-link" data-scroll-target="#log-rank-inference">Log-rank inference</a></li>
+  </ul></li>
+  <li><a href="#portfolio-extension-restricted-mean-survival-time" id="toc-portfolio-extension-restricted-mean-survival-time" class="nav-link" data-scroll-target="#portfolio-extension-restricted-mean-survival-time">Portfolio extension: restricted mean survival time</a></li>
+  <li><a href="#applications-to-insurance-and-risk-analytics" id="toc-applications-to-insurance-and-risk-analytics" class="nav-link" data-scroll-target="#applications-to-insurance-and-risk-analytics">Applications to insurance and risk analytics</a></li>
   <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and limitations</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
   </ul>
 </nav>
     </div>
@@ -226,7 +247,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Kaplan–Meier estimation, administrative censoring, life tables and log-rank inference in a historical clinical case study.
+    Time-to-event modelling with Kaplan–Meier curves, censoring, Greenwood uncertainty, log-rank inference and restricted mean survival.
   </div>
 </div>
 
@@ -249,31 +270,86 @@ window.Quarto = {
 </header>
 
 
-<section id="research-question" class="level2">
-<h2 class="anchored" data-anchor-id="research-question">Research question</h2>
-<p>How does time to death differ between two treatment groups when some participants have incomplete follow-up? This historical academic case study examines a small randomized AZT versus placebo trial, not current clinical practice. The objective is to compare survival over a common time horizon rather than simply count deaths.</p>
+<div class="language-switch" role="navigation" aria-label="Language / Idioma">
+<p><span class="language-current" lang="en">EN</span> / <a href="../../projects/survival-analysis/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
+</div>
+<section id="executive-summary" class="level2">
+<h2 class="anchored" data-anchor-id="executive-summary">Executive summary</h2>
+<p>How can we compare time to an event when not everyone experiences it during the observation period? This historical academic case study uses an AZT versus placebo trial to illustrate non-parametric survival analysis, a methodology also relevant to insurance, credit risk and customer retention.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Key result</th>
+<th style="text-align: right;">Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Participants</td>
+<td style="text-align: right;">32 (16 per group)</td>
+</tr>
+<tr class="even">
+<td>Observed deaths / right-censored observations</td>
+<td style="text-align: right;">15 / 17</td>
+</tr>
+<tr class="odd">
+<td>AZT survival at 12 months</td>
+<td style="text-align: right;">77.78%</td>
+</tr>
+<tr class="even">
+<td>Placebo survival at 12 months</td>
+<td style="text-align: right;">37.50%</td>
+</tr>
+<tr class="odd">
+<td>Log-rank p-value</td>
+<td style="text-align: right;">0.0201</td>
+</tr>
+</tbody>
+</table>
+<p>At one year, estimated survival differs by 40.28 percentage points. The log-rank test provides evidence of different survival curves in this historical sample. However, the small risk sets towards the end of follow-up make late estimates uncertain. This is a statistical case study, not a recommendation about current HIV treatment.</p>
 </section>
-<section id="data-and-preparation" class="level2">
-<h2 class="anchored" data-anchor-id="data-and-preparation">Data and preparation</h2>
-<p>The supplied exercise contains 32 patients, 16 per group, recruited between February 1987 and September 1988. The analysis fixes February 1989 as the administrative end date. Nine recorded last observations extend beyond that date; all nine are censored at the cutoff, including three originally recorded as events after it. Follow-up is measured in whole months from entry. Fifteen deaths and 17 right-censored observations remain (AZT: 4 deaths, 12 censored; placebo: 11 deaths, 5 censored). A censoring indicator is not an indicator of cure.</p>
+<section id="data-preparation-and-administrative-censoring" class="level2">
+<h2 class="anchored" data-anchor-id="data-preparation-and-administrative-censoring">Data preparation and administrative censoring</h2>
+<p>The supplied coursework describes 32 patients randomly allocated to AZT or placebo, recruited between February 1987 and September 1988. The analysis fixes February 1989 as the administrative end date. Nine recorded last observations extend beyond that date; all nine are censored at the cutoff, including three originally recorded as deaths after it. The patient censored earlier retains that status.</p>
+<p>For each participant, the observed duration is the difference in whole months between entry and the earlier of the last recorded observation and the administrative cutoff. The event indicator is 1 for a death observed within follow-up and 0 for right censoring. Censoring means that the exact event time is unknown beyond the observed duration; it does not mean that the participant never experiences the event.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Treatment</th>
+<th style="text-align: right;">Participants</th>
+<th style="text-align: right;">Deaths</th>
+<th style="text-align: right;">Censored</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AZT</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td>Placebo</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">17</td>
+</tr>
+</tbody>
+</table>
+<p>The raw death proportions (25% and 68.75%) are informative descriptions but do not estimate survival at a common time, because follow-up lengths differ.</p>
 </section>
-<section id="methods" class="level2">
-<h2 class="anchored" data-anchor-id="methods">Methods</h2>
-<ul>
-<li>An actuarial life table groups follow-up into six-month intervals, estimating effective risk as <span class="math inline">\(N_j-W_j/2\)</span> and multiplying interval-specific survival probabilities.</li>
-<li>Kaplan–Meier uses exact recorded event months: <span class="math inline">\(\hat S(t)=\prod_{t_j\leq t}(1-d_j/n_j)\)</span>. Censoring reduces subsequent risk sets but does not create drops in the curve. Events are processed before censoring at ties.</li>
-<li>Greenwood’s formula estimates standard errors; pointwise log-scale 95% confidence intervals communicate uncertainty. The log-rank test compares observed and expected deaths across event times.</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Data frame: tiempo (months), evento (1 = death), tratamiento</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(tiempo, evento) <span class="sc">~</span> tratamiento, <span class="at">data =</span> datos,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>               <span class="at">conf.type =</span> <span class="st">"log"</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">24</span>))</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">survdiff</span>(<span class="fu">Surv</span>(tiempo, evento) <span class="sc">~</span> tratamiento, <span class="at">data =</span> datos, <span class="at">rho =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="results" class="level2">
-<h2 class="anchored" data-anchor-id="results">Results</h2>
-<p>The actuarial life table makes the effect of censoring on grouped risk sets explicit. Intervals are left-closed, right-open. The last interval only accommodates the two censorings at month 24; it is not evidence of follow-up through month 30.</p>
+<section id="statistical-methodology" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-methodology">Statistical methodology</h2>
+<section id="actuarial-life-table" class="level3">
+<h3 class="anchored" data-anchor-id="actuarial-life-table">Actuarial life table</h3>
+<p>The first approach groups follow-up into six-month intervals. If <span class="math inline">\(N_j\)</span> is the number at risk at the start of interval <span class="math inline">\(j\)</span>, <span class="math inline">\(D_j\)</span> the number of deaths and <span class="math inline">\(W_j\)</span> the number censored, the effective risk set is approximated by <span class="math inline">\(N_j-W_j/2\)</span>. This assumes censoring is approximately uniform within each interval.</p>
+<p><span class="math display">\[\widehat{S}_j=\prod_{i=1}^{j}\left(1-\frac{D_i}{N_i-W_i/2}\right).\]</span></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 15%">
@@ -288,7 +364,7 @@ window.Quarto = {
 <th style="text-align: right;">At risk at start</th>
 <th style="text-align: right;">Deaths</th>
 <th style="text-align: right;">Censored</th>
-<th style="text-align: right;">Estimated cumulative survival</th>
+<th style="text-align: right;">Cumulative survival</th>
 </tr>
 </thead>
 <tbody>
@@ -329,51 +405,204 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Kaplan–Meier avoids the uniform-censoring approximation within intervals. The arm-specific estimates at exact months are:</p>
+<p>Intervals are left-closed and right-open. The last row accommodates the censorings at exactly month 24 and does not imply follow-up through month 30. Thirteen of the fifteen observed deaths occurred before month 12, making the first year particularly important in this sample.</p>
+</section>
+<section id="kaplanmeier-estimator" class="level3">
+<h3 class="anchored" data-anchor-id="kaplanmeier-estimator">Kaplan–Meier estimator</h3>
+<p>Kaplan–Meier uses the recorded event months without grouping them into intervals. At each event time <span class="math inline">\(t_j\)</span>, <span class="math inline">\(n_j\)</span> denotes the number still at risk immediately before the event and <span class="math inline">\(d_j\)</span> the deaths at that time.</p>
+<p><span class="math display">\[\widehat{S}(t)=\prod_{t_j\le t}\left(1-\frac{d_j}{n_j}\right).\]</span></p>
+<p>For example, the first observed death in the pooled sample occurs at month 1, so survival falls from 1 to <span class="math inline">\(31/32=0.96875\)</span>. At month 2, two of the remaining 31 patients die, giving <span class="math inline">\(\widehat{S}(2)=31/32\times29/31=0.90625\)</span>.</p>
+<p>Censoring reduces subsequent risk sets but does not itself produce a drop in survival. When events and censorings share a recorded month, events are processed first.</p>
+</section>
+<section id="quantifying-uncertainty" class="level3">
+<h3 class="anchored" data-anchor-id="quantifying-uncertainty">Quantifying uncertainty</h3>
+<p>Greenwood’s variance estimator is</p>
+<p><span class="math display">\[\widehat{\mathrm{Var}}[\widehat{S}(t)]=\widehat{S}(t)^2\sum_{t_j\le t}\frac{d_j}{n_j(n_j-d_j)}.\]</span></p>
+<p>Pointwise 95% confidence intervals are calculated on the log-survival scale and capped at 1. They quantify uncertainty at each time, not simultaneous coverage over the whole curve. The analysis assumes independent observations and non-informative censoring within each group.</p>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<section id="overall-survival" class="level3">
+<h3 class="anchored" data-anchor-id="overall-survival">Overall survival</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="kaplan-meier-overall.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Pooled Kaplan–Meier curve. Shading indicates pointwise 95% confidence intervals; crosses mark censoring."><img src="kaplan-meier-overall.png" class="img-fluid figure-img" width="620" alt="Pooled Kaplan–Meier curve. Shading indicates pointwise 95% confidence intervals; crosses mark censoring."></a></p>
+<figcaption>Pooled Kaplan–Meier curve. Shading indicates pointwise 95% confidence intervals; crosses mark censoring.</figcaption>
+</figure>
+</div>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Time</th>
-<th style="text-align: right;">AZT survival</th>
-<th style="text-align: right;">Placebo survival</th>
+<th>Month</th>
+<th style="text-align: right;">Survival</th>
+<th style="text-align: right;">95% CI</th>
+<th style="text-align: right;">At risk just before month</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>6 months</td>
-<td style="text-align: right;">87.50%</td>
-<td style="text-align: right;">56.25%</td>
+<td>6</td>
+<td style="text-align: right;">71.61%</td>
+<td style="text-align: right;">57.50–89.19%</td>
+<td style="text-align: right;">24</td>
 </tr>
 <tr class="even">
-<td>12 months</td>
-<td style="text-align: right;">77.78%</td>
-<td style="text-align: right;">37.50%</td>
+<td>12</td>
+<td style="text-align: right;">55.67%</td>
+<td style="text-align: right;">39.91–77.64%</td>
+<td style="text-align: right;">12</td>
 </tr>
 <tr class="odd">
-<td>18 months</td>
-<td style="text-align: right;">77.78%</td>
-<td style="text-align: right;">28.12%</td>
+<td>18</td>
+<td style="text-align: right;">50.10%</td>
+<td style="text-align: right;">33.87–74.12%</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr class="even">
-<td>24 months</td>
-<td style="text-align: right;">51.85%</td>
-<td style="text-align: right;">28.12%</td>
+<td>24</td>
+<td style="text-align: right;">40.08%</td>
+<td style="text-align: right;">22.27–72.14%</td>
+<td style="text-align: right;">2</td>
 </tr>
 </tbody>
 </table>
+<p>The estimated pooled median survival is 22 months. The decline at month 22 is relatively large because only five people remain at risk before that event. The standard error rises from approximately 0.0308 at the first event to 0.1202 at the final event, illustrating why late estimates are less precise.</p>
+</section>
+<section id="comparison-by-treatment" class="level3">
+<h3 class="anchored" data-anchor-id="comparison-by-treatment">Comparison by treatment</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="cover.png" class="img-fluid figure-img"></p>
-<figcaption>Kaplan–Meier curves reconstructed from the analytical follow-up table; marks denote censoring.</figcaption>
+<p><a href="kaplan-meier-treatment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Exact treatment-specific Kaplan–Meier curves reconstructed from the coursework table, with pointwise 95% confidence intervals, censoring marks and numbers at risk."><img src="kaplan-meier-treatment.png" class="img-fluid figure-img" width="760" alt="Exact treatment-specific Kaplan–Meier curves reconstructed from the coursework table, with pointwise 95% confidence intervals, censoring marks and numbers at risk."></a></p>
+<figcaption>Exact treatment-specific Kaplan–Meier curves reconstructed from the coursework table, with pointwise 95% confidence intervals, censoring marks and numbers at risk.</figcaption>
 </figure>
 </div>
-<p>Thirteen of 15 deaths occurred before month 12. The pooled Kaplan–Meier estimate is 55.67% at month 12 and 40.08% at month 24 (95% CI 22.27–72.14%). The pooled median is 22 months; placebo reaches its median at month 8, whereas AZT does not reach median survival within follow-up. At month 12 the estimated separation is about 40 percentage points. At month 24 only one participant in each arm is still at risk immediately before that time; late comparisons are particularly uncertain.</p>
-<p>The log-rank statistic is 5.4008 (1 degree of freedom, p = 0.0201). Under equality of survival curves, expected deaths are 8.38 and 6.62 for AZT and placebo, compared with 4 and 11 observed.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Month</th>
+<th style="text-align: right;">AZT survival (95% CI)</th>
+<th style="text-align: right;">Placebo survival (95% CI)</th>
+<th style="text-align: right;">Difference (pp)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6</td>
+<td style="text-align: right;">87.50% (72.71–100%)</td>
+<td style="text-align: right;">56.25% (36.51–86.66%)</td>
+<td style="text-align: right;">31.25</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td style="text-align: right;">77.78% (57.85–100%)</td>
+<td style="text-align: right;">37.50% (19.92–70.59%)</td>
+<td style="text-align: right;">40.28</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td style="text-align: right;">77.78% (57.85–100%)</td>
+<td style="text-align: right;">28.13% (12.04–65.72%)</td>
+<td style="text-align: right;">49.65</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td style="text-align: right;">51.85% (22.09–100%)</td>
+<td style="text-align: right;">28.13% (12.04–65.72%)</td>
+<td style="text-align: right;">23.73</td>
+</tr>
+</tbody>
+</table>
+<p>The AZT curve is above the placebo curve after the first event. The separation is evident early rather than being driven only by the last few observations. Placebo reaches median survival at month 8, whereas AZT does not reach median survival within the observed period. This does not imply that median survival is infinite.</p>
+<p>At month 24, only one participant per group remains at risk immediately before that time. The large confidence intervals prevent a precise statement about the magnitude of the late difference. Overlap between pointwise confidence intervals is not itself a formal test of equality of entire curves.</p>
+</section>
+<section id="log-rank-inference" class="level3">
+<h3 class="anchored" data-anchor-id="log-rank-inference">Log-rank inference</h3>
+<p>The log-rank test compares observed and expected deaths at each event time under the null hypothesis of equal survival functions. Expected deaths in group A are <span class="math inline">\(d_j n_{Aj}/n_j\)</span> at time <span class="math inline">\(t_j\)</span>. The variance accounts for the two group-specific risk sets and tied event times.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Group</th>
+<th style="text-align: right;">Observed deaths</th>
+<th style="text-align: right;">Expected under equal survival</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AZT</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8.38</td>
+</tr>
+<tr class="even">
+<td>Placebo</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">6.62</td>
+</tr>
+</tbody>
+</table>
+<p>The test statistic is <span class="math inline">\(\chi^2=5.4008\)</span> with one degree of freedom, giving <span class="math inline">\(p=0.0201\)</span>. At the conventional 5% significance level, the data provide evidence against equality of survival curves. The test is asymptotic and the sample is small; the p-value does not quantify the probability that the null hypothesis is true or the size of the effect.</p>
+<p>In the original R analysis, the <code>survival</code> package was used as follows (the individual-level <code>datos</code> object is not distributed):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(tiempo, evento) <span class="sc">~</span> tratamiento,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">data =</span> datos, <span class="at">conf.type =</span> <span class="st">"log"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">24</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">survdiff</span>(<span class="fu">Surv</span>(tiempo, evento) <span class="sc">~</span> tratamiento, <span class="at">data =</span> datos, <span class="at">rho =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="portfolio-extension-restricted-mean-survival-time" class="level2">
+<h2 class="anchored" data-anchor-id="portfolio-extension-restricted-mean-survival-time">Portfolio extension: restricted mean survival time</h2>
+<p>The restricted mean survival time (RMST) is the area under the survival curve up to a specified time horizon <span class="math inline">\(\tau\)</span>:</p>
+<p><span class="math display">\[\mathrm{RMST}(\tau)=\int_0^\tau S(t)\,dt.\]</span></p>
+<p>Unlike unrestricted mean survival, it does not require extrapolation beyond the chosen horizon. As a descriptive extension to the original coursework, a 12-month horizon was selected to illustrate the first year, when the risk sets are larger than at the end of follow-up.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Group</th>
+<th style="text-align: right;">Estimated RMST up to 12 months</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AZT</td>
+<td style="text-align: right;">10.81 months</td>
+</tr>
+<tr class="even">
+<td>Placebo</td>
+<td style="text-align: right;">7.56 months</td>
+</tr>
+<tr class="odd">
+<td>Difference</td>
+<td style="text-align: right;">3.24 months</td>
+</tr>
+</tbody>
+</table>
+<p>Within the first year, the estimated average time alive is approximately 3.24 months longer for the AZT group. This is a restricted, descriptive comparison, not a difference in overall life expectancy. No confidence interval or hypothesis test for RMST has been calculated in this extension.</p>
+</section>
+<section id="applications-to-insurance-and-risk-analytics" class="level2">
+<h2 class="anchored" data-anchor-id="applications-to-insurance-and-risk-analytics">Applications to insurance and risk analytics</h2>
+<p>The same statistical framework can be used to study time until a claim, claim settlement, policy cancellation or credit default. For example, when a policy is still active at the reporting date, its observed tenure is right-censored rather than recorded as a cancellation. A Kaplan–Meier curve can estimate the probability of retaining a policy over a defined period; comparing curves across segments can reveal differences in retention patterns.</p>
+<p>In practice, competing risks, repeated claims, delayed entry, covariate adjustment and informative censoring may require more advanced models. This project illustrates the foundational methods; it does not fit an insurance model or claim to estimate insurance risk from the clinical data.</p>
 </section>
 <section id="conclusions-and-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="conclusions-and-limitations">Conclusions and limitations</h2>
-<p>The observed separation is not restricted to the tail: in this particular dataset the AZT group has greater estimated survival during the first year. Accounting for censoring is essential because follow-up lengths differ. Random assignment supports a treatment interpretation conditional on the integrity of the trial and non-informative censoring, but the small sample, wide intervals, month-level recording and asymptotic test limit precision. Neither extrapolation beyond 24 months nor modern treatment recommendations follow from this exercise. Similar methods apply to insurance claim durations, customer churn and reliability studies where events may not yet have occurred.</p>
-<p><em>Source: MSc Applied Statistics coursework, December 2026. Results reported in the supplied report; aggregate visualization reconstructed from its analytical table. Individual records are not redistributed.</em></p>
+<ul>
+<li>Accounting for unequal follow-up changes the interpretation of observed event counts.</li>
+<li>The treatment groups have different estimated survival patterns in this historical case; the log-rank test supports a difference over the observed period.</li>
+<li>Uncertainty increases substantially as the number at risk declines. The curve remaining flat after the last death does not establish that the remaining participants will survive indefinitely.</li>
+<li>Random allocation supports a treatment-effect interpretation conditional on the integrity of the trial and the censoring assumptions; small sample size, monthly time resolution and asymptotic inference limit precision.</li>
+</ul>
+</section>
+<section id="reproducibility" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
+<p><a href="risk-set-counts.csv">Download aggregate analysis data</a> · <a href="reproduce-survival.R">Download R script</a></p>
+<p>The aggregate file records the number at risk, deaths and censorings by treatment and observed follow-up month, reconstructed from the original coursework table after administrative censoring. It contains no patient identifiers or original entry and exit dates. The script calculates Kaplan–Meier estimates, Greenwood intervals, the actuarial life table, log-rank test and 12-month RMST using base R. Run it from the directory containing the CSV. The figures and numeric results on this page were independently recalculated in Python from the same counts; the R script has not been executed in the available environment.</p>
+<p><em>Source: Amalia Huggias Henche, MSc Applied Statistics coursework, University of Granada, 6 December 2026. Historical clinical exercise, with no external trial identifier supplied in the report. The RMST calculation, aggregate reproducibility materials and updated graphics are later portfolio extensions.</em></p>
 
 
 </section>
@@ -793,6 +1022,68 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  function localize() {
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const header = document.querySelector('#quarto-header');
+    if (!header) return;
+    const brand = header.querySelector('.navbar-brand');
+    const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+    if (es && brand) {
+      const home = new URL(brand.getAttribute('href'), document.baseURI);
+      const base = new URL('./', home);
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      brand.href = new URL('index-es.html', base).href;
+      nav.forEach(function (a) {
+        const span = a.querySelector('.menu-text');
+        const val = span && names[span.textContent.trim()];
+        if (!val) return;
+        span.textContent = val[0]; a.href = new URL(val[1], base).href;
+        const current = new URL(a.href).pathname === location.pathname;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    }
+    const switcher = document.querySelector('main .language-switch');
+    const tools = header.querySelector('.quarto-navbar-tools');
+    if (switcher && tools) tools.appendChild(switcher);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

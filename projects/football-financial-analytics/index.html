@@ -48,6 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-6259de7f4e87a43134b54136518a8800.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,6 +82,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../home-additions.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -109,6 +113,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../documents/cv.pdf"> 
+<span class="menu-text">CV</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -202,6 +210,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="language-switch" role="navigation" aria-label="Language / Idioma">
+<p><span class="language-current" lang="en">EN</span> / <a href="../../projects/football-financial-analytics/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
+</div>
 <section id="executive-summary" class="level2">
 <h2 class="anchored" data-anchor-id="executive-summary">Executive summary</h2>
 <p>This practical case, based on a brief provided by LALIGA, investigates how sporting performance, revenue concentration and cost structures relate to the financial results of two fictional football clubs over five seasons (2019/20–2023/24). Club 5 remains in the first division and expands its business, whereas Club 7 is relegated in 2020/21 and 2023/24.</p>
@@ -347,7 +358,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="revenue-growth-and-exposure-to-relegation">Revenue growth and exposure to relegation</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="turnover-comparison.png" class="img-fluid figure-img"></p>
+<p><a href="turnover-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Net turnover of both clubs. Shaded seasons indicate Club 7’s second-division participation. Chart recalculated from the original financial workbook."><img src="turnover-comparison.png" class="img-fluid figure-img" width="620" alt="Net turnover of both clubs. Shaded seasons indicate Club 7’s second-division participation. Chart recalculated from the original financial workbook."></a></p>
 <figcaption>Net turnover of both clubs. Shaded seasons indicate Club 7’s second-division participation. Chart recalculated from the original financial workbook.</figcaption>
 </figure>
 </div>
@@ -399,7 +410,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Commercial income increased from €5.62m to €11.12m, advertising from €2.42m to €4.08m, and membership and season-ticket income reached €10.47m in the final season. These sources grew but did not remove the concentration risk: broadcasting still represented 75.4% of final-season turnover (and approximately 75.4% on average across the five years).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="club5-revenue.png" class="img-fluid figure-img"></p>
+<p><a href="club5-revenue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Original Power BI revenue breakdown for Club 5."><img src="club5-revenue.png" class="img-fluid figure-img" width="760" alt="Original Power BI revenue breakdown for Club 5."></a></p>
 <figcaption>Original Power BI revenue breakdown for Club 5.</figcaption>
 </figure>
 </div>
@@ -410,7 +421,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Between 2022/23 and 2023/24, broadcasting income dropped from €37.44m to €7.75m, accounting for approximately 77.1% of the total decline in turnover. Broadcasting’s share fell to 44.8%. <strong>A lower dependence ratio does not necessarily mean better diversification:</strong> here the numerator collapsed rather than other sources replacing it sufficiently.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="club7-revenue.png" class="img-fluid figure-img"></p>
+<p><a href="club7-revenue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Original Power BI revenue breakdown for Club 7."><img src="club7-revenue.png" class="img-fluid figure-img" width="760" alt="Original Power BI revenue breakdown for Club 7."></a></p>
 <figcaption>Original Power BI revenue breakdown for Club 7.</figcaption>
 </figure>
 </div>
@@ -421,21 +432,21 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="cost-structure-and-financial-flexibility">Cost structure and financial flexibility</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="squad-cost-pressure.png" class="img-fluid figure-img"></p>
+<p><a href="squad-cost-pressure.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Squad expenditure as a percentage of turnover. The 100% reference indicates where squad expenditure equals net turnover, not a regulatory threshold."><img src="squad-cost-pressure.png" class="img-fluid figure-img" width="620" alt="Squad expenditure as a percentage of turnover. The 100% reference indicates where squad expenditure equals net turnover, not a regulatory threshold."></a></p>
 <figcaption>Squad expenditure as a percentage of turnover. The 100% reference indicates where squad expenditure equals net turnover, not a regulatory threshold.</figcaption>
 </figure>
 </div>
 <p>Club 5’s squad expenditure increased from €43.80m to €67.42m (53.9%), but turnover grew faster. Its squad expenditure-to-turnover ratio therefore improved from 77.6% to 57.5%. The average ratio was 72.9%. However, other operating expenses more than doubled (from €15.17m to €31.83m), as did non-sporting personnel expenses (from €3.86m to €8.25m). These commitments deserve attention, especially if broadcasting income falls in a future season.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="club5-expenses.png" class="img-fluid figure-img"></p>
+<p><a href="club5-expenses.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Original Power BI expense breakdown for Club 5. Expenses are shown with their accounting signs."><img src="club5-expenses.png" class="img-fluid figure-img" width="760" alt="Original Power BI expense breakdown for Club 5. Expenses are shown with their accounting signs."></a></p>
 <figcaption>Original Power BI expense breakdown for Club 5. Expenses are shown with their accounting signs.</figcaption>
 </figure>
 </div>
 <p>Club 7 reduced squad expenditure from €38.91m to €26.01m after the second relegation (−33.2%), while turnover fell by 69.0%. The final-season squad expenditure alone equalled 150.1% of turnover, before considering amortization and other costs. Non-sporting personnel expenses remained around €6.5m in the last two seasons despite the revenue shock. The club showed an ability to cut squad costs, but insufficient flexibility to match the pace of revenue contraction.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="club7-expenses.png" class="img-fluid figure-img"></p>
+<p><a href="club7-expenses.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Original Power BI expense breakdown for Club 7."><img src="club7-expenses.png" class="img-fluid figure-img" width="760" alt="Original Power BI expense breakdown for Club 7."></a></p>
 <figcaption>Original Power BI expense breakdown for Club 7.</figcaption>
 </figure>
 </div>
@@ -445,7 +456,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="profitability-separating-the-business-from-player-transfers">Profitability: separating the business from player transfers</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="transfer-profitability.png" class="img-fluid figure-img"></p>
+<p><a href="transfer-profitability.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Analytical EBIT with and without net player-transfer results. Both panels use the same vertical scale."><img src="transfer-profitability.png" class="img-fluid figure-img" width="760" alt="Analytical EBIT with and without net player-transfer results. Both panels use the same vertical scale."></a></p>
 <figcaption>Analytical EBIT with and without net player-transfer results. Both panels use the same vertical scale.</figcaption>
 </figure>
 </div>
@@ -484,7 +495,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="net-income-and-final-season-comparison">Net income and final-season comparison</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="net-income-comparison.png" class="img-fluid figure-img"></p>
+<p><a href="net-income-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Net income across the five seasons, recalculated from the workbook."><img src="net-income-comparison.png" class="img-fluid figure-img" width="620" alt="Net income across the five seasons, recalculated from the workbook."></a></p>
 <figcaption>Net income across the five seasons, recalculated from the workbook.</figcaption>
 </figure>
 </div>
@@ -1064,6 +1075,68 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  function localize() {
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const header = document.querySelector('#quarto-header');
+    if (!header) return;
+    const brand = header.querySelector('.navbar-brand');
+    const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+    if (es && brand) {
+      const home = new URL(brand.getAttribute('href'), document.baseURI);
+      const base = new URL('./', home);
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      brand.href = new URL('index-es.html', base).href;
+      nav.forEach(function (a) {
+        const span = a.querySelector('.menu-text');
+        const val = span && names[span.textContent.trim()];
+        if (!val) return;
+        span.textContent = val[0]; a.href = new URL(val[1], base).href;
+        const current = new URL(a.href).pathname === location.pathname;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    }
+    const switcher = document.querySelector('main .language-switch');
+    const tools = header.querySelector('.quarto-navbar-tools');
+    if (switcher && tools) tools.appendChild(switcher);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

@@ -1,0 +1,4 @@
+Data source: https://doi.org/10.17632/xdk2frn44k.1 (Mendeley Data, v1).
+Article: https://doi.org/10.1371/journal.pone.0231248.
+Run in this directory: Rscript check-rds-estimates.R
+The CSV contains reported aggregate estimates, not microdata. The script checks percentage-point changes and rounding. To reproduce the original microdata calculations, exclude six records without survey data, recode the two indicators using the data documentation, exclude the invalid education response, and use the published sampling_weights. The helper is generic and does not automatically recode the source file. Do not equate this with recalculating RDS-II weights. R was not available for execution here.

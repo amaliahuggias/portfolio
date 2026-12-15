@@ -83,6 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-6259de7f4e87a43134b54136518a8800.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -143,6 +146,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../home-additions.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -173,6 +177,10 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../documents/cv.pdf"> 
+<span class="menu-text">CV</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -207,7 +215,10 @@ window.Quarto = {
   <li><a href="#model-development" id="toc-model-development" class="nav-link" data-scroll-target="#model-development">Model development</a></li>
   <li><a href="#estimated-association" id="toc-estimated-association" class="nav-link" data-scroll-target="#estimated-association">Estimated association</a></li>
   <li><a href="#conclusions-and-application" id="toc-conclusions-and-application" class="nav-link" data-scroll-target="#conclusions-and-application">Conclusions and application</a></li>
-  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a>
+  <ul class="collapse">
+  <li><a href="#execution-guide" id="toc-execution-guide" class="nav-link" data-scroll-target="#execution-guide">Execution guide</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -251,6 +262,9 @@ window.Quarto = {
 </header>
 
 
+<div class="language-switch" role="navigation" aria-label="Language / Idioma">
+<p><span class="language-current" lang="en">EN</span> / <a href="../../projects/wildlife-count-models/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
+</div>
 <section id="research-question" class="level2">
 <h2 class="anchored" data-anchor-id="research-question">Research question</h2>
 <p>Are observed salamander counts lower at mining-affected streams, and does accounting for repeated visits and overdispersion change the statistical model? This ecological case study uses the <code>Salamanders</code> data distributed with <code>glmmTMB</code> (Price et al., 2015).</p>
@@ -260,7 +274,7 @@ window.Quarto = {
 <p>All 644 records were retained: 23 sites (12 unaffected, 11 affected), four visits and seven species/life-stage categories. The exposure is defined at site level, so 644 records are not 644 independent exposures. Counts of zero are retained; they are valid observations, not missing data. The analysis models observed counts rather than true abundance because detection probability and observation effort are not separately estimated.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="counts.png" class="img-fluid figure-img"></p>
+<p><a href="counts.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Observed counts by species and mining condition, original analysis."><img src="counts.png" class="img-fluid figure-img" width="760" alt="Observed counts by species and mining condition, original analysis."></a></p>
 <figcaption>Observed counts by species and mining condition, original analysis.</figcaption>
 </figure>
 </div>
@@ -306,21 +320,23 @@ window.Quarto = {
 </table>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="cover.png" class="img-fluid figure-img"></p>
+<p><a href="model-aic-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Comparison of model fit using reported AIC."><img src="model-aic-comparison.png" class="img-fluid figure-img" width="620" alt="Comparison of model fit using reported AIC."></a></p>
 <figcaption>Comparison of model fit using reported AIC.</figcaption>
 </figure>
 </div>
 <p>DHARMa residual simulation identifies substantial overdispersion in the baseline Poisson GLM (dispersion 3.8345, p &lt; 2.2e−16). For NB2, dispersion is 0.96044 (p = 0.936), residual uniformity p = 0.5656 and zero-inflation test p = 0.348. These checks do not prove the assumptions, but support the NB2 specification over Poisson for these observations. No extra zero-inflation component is added solely because zeros are frequent.</p>
+<p>The first comparison asks whether observations from the same site should share a random effect; the second asks whether the conditional variance is adequately described by Poisson. The AIC falls by 86.80 when adding the site effect and by another 281.70 when moving to NB2. Together with the residual diagnostics, these comparisons show why a simple Poisson model is inadequate here. A lower AIC is relative evidence about model fit, not a measure of prediction accuracy.</p>
 </section>
 <section id="estimated-association" class="level2">
 <h2 class="anchored" data-anchor-id="estimated-association">Estimated association</h2>
 <p>The NB2 mining coefficient is −2.264. Exponentiating gives an adjusted count ratio of 0.104 (95% Wald CI 0.060–0.181), equivalent to an estimated 89.6% lower conditional mean count in affected sites, holding species, visit and random-intercept value fixed. A separate mixed logistic model of <code>count &gt; 0</code> gives an odds ratio of 0.067 for mining; this concerns odds of observed detection, not a probability ratio or occupancy estimate.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="predictions.png" class="img-fluid figure-img"></p>
+<p><a href="predictions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Original conditional mean predictions; intervals describe the mean, not future individual counts."><img src="predictions.png" class="img-fluid figure-img" width="760" alt="Original conditional mean predictions; intervals describe the mean, not future individual counts."></a></p>
 <figcaption>Original conditional mean predictions; intervals describe the mean, not future individual counts.</figcaption>
 </figure>
 </div>
+<p>The estimated count ratio is easier to interpret than the log coefficient: a hypothetical expected count of 10 at an unaffected site corresponds to about 1.04 at an affected site with the same model covariates and random-effect value. This is an illustration of the fitted multiplicative association, not a prediction for a particular site.</p>
 </section>
 <section id="conclusions-and-application" class="level2">
 <h2 class="anchored" data-anchor-id="conclusions-and-application">Conclusions and application</h2>
@@ -329,8 +345,12 @@ window.Quarto = {
 <section id="reproducibility" class="level2">
 <h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
 <p><a href="analysis.R">Download original analysis code (R)</a>. Data are available through the R package. <a href="https://glmmtmb.github.io/glmmTMB/reference/Salamanders.html">Dataset documentation</a>. The published page reports the saved analysis; source code is provided separately and is not executed during website rendering.</p>
+<section id="execution-guide" class="level3">
+<h3 class="anchored" data-anchor-id="execution-guide">Execution guide</h3>
+<p><a href="reproduction.txt">Data, dependencies and run instructions</a>. The dataset is bundled with <code>glmmTMB</code>; no separate private dataset is required. The accompanying R workflow is derived from the original coursework, with reported results retained on this page.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -748,6 +768,68 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  function localize() {
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const header = document.querySelector('#quarto-header');
+    if (!header) return;
+    const brand = header.querySelector('.navbar-brand');
+    const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+    if (es && brand) {
+      const home = new URL(brand.getAttribute('href'), document.baseURI);
+      const base = new URL('./', home);
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      brand.href = new URL('index-es.html', base).href;
+      nav.forEach(function (a) {
+        const span = a.querySelector('.menu-text');
+        const val = span && names[span.textContent.trim()];
+        if (!val) return;
+        span.textContent = val[0]; a.href = new URL(val[1], base).href;
+        const current = new URL(a.href).pathname === location.pathname;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    }
+    const switcher = document.querySelector('main .language-switch');
+    const tools = header.querySelector('.quarto-navbar-tools');
+    if (switcher && tools) tools.appendChild(switcher);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
