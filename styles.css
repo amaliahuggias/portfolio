@@ -124,3 +124,84 @@ code {
 thead {
   background-color: #E7F0F2;
   color: #155B68;
+
+/* AREAS OF EXPERTISE */
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.expertise-card {
+  background-color: #F7FAFB;
+  border: 1px solid #DCE5E8;
+  border-left: 4px solid #155B68;
+  border-radius: 8px;
+  padding: 18px;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.expertise-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(21, 91, 104, 0.12);
+}
+
+.expertise-card h3 {
+  color: #155B68;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.expertise-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+
+/* TECHNICAL SKILLS */
+
+.skills-section {
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.skills-section strong {
+  color: #155B68;
+}
+
+.skill-tag {
+  display: inline-block;
+  background-color: #E7F0F2;
+  color: #155B68;
+  border: 1px solid #D5E5E8;
+  border-radius: 6px;
+  padding: 5px 10px;
+  margin: 3px 2px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.skill-tag:hover {
+  background-color: #155B68;
+  color: #FFFFFF;
+}
+
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .expertise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .expertise-card {
+    padding: 15px;
+  }
+}

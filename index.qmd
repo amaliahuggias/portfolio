@@ -5,17 +5,17 @@ image: images/profile.jpg
 about:
   template: trestles
   image-shape: round
-  image-width: 17em
+  image-width: 15em
   links:
     - icon: github
       text: GitHub
-      href: https://github.com/
+      href: https://github.com/amaliahuggias
     - icon: linkedin
       text: LinkedIn
-      href: https://www.linkedin.com/
+      href: https://www.linkedin.com/in/amalia-huggias-henche-195321229/
     - icon: file-earmark-pdf
       text: Download CV
-      href: documents/CV.pdf
+      href: documents/cv.pdf
 toc: false
 ---
 
@@ -25,28 +25,144 @@ I am a Mathematics graduate from the University of Seville,
 currently pursuing a Master's degree in Applied Statistics
 at the University of Granada.
 
-My professional and academic interests focus on statistical
-modelling, data science, machine learning and artificial
-intelligence.
+My background combines mathematical foundations, statistical
+inference, multivariate analysis and predictive modelling,
+with a strong interest in applying quantitative methods
+to real-world problems.
 
-I have professional experience at NTT DATA, where I worked
-on artificial intelligence, automation, data processing
-and visualization.
+I have professional experience at NTT DATA in the banking
+sector, working on artificial intelligence, data processing,
+automation and data-driven solutions.
 
-I am particularly interested in applying mathematical
-and statistical methods to solve real-world problems
-and support data-driven decision-making.
+I am particularly interested in statistical modelling,
+financial and insurance analytics, machine learning and
+quantitative research.
 
-## Research and professional interests
+My current Master's thesis focuses on age-period-cohort
+models with applications in insurance.
 
-- Statistical Modelling and Inference
-- Multivariate Data Analysis
-- Predictive Analytics
-- Machine Learning and Deep Learning
-- Artificial Intelligence
-- Business Intelligence
+## Areas of expertise
+
+:::: {.expertise-grid}
+
+::: {.expertise-card}
+### Statistical Modelling
+
+Linear and multiple regression, generalized linear models
+(GLMs), logistic, binomial and Poisson models, mixed-effects
+models and discrete response models.
+:::
+
+::: {.expertise-card}
+### Multivariate Analysis
+
+Principal component analysis (PCA), clustering,
+proximity data analysis and metric and non-metric
+multidimensional scaling (MDS).
+:::
+
+::: {.expertise-card}
+### Machine Learning
+
+Classification and regression trees, predictive modelling,
+model selection, ROC curves, validation and performance
+evaluation.
+:::
+
+::: {.expertise-card}
+### Statistical Inference
+
+Parameter estimation, hypothesis testing, survey sampling,
+ANOVA and design of experiments.
+:::
+
+::: {.expertise-card}
+### Data Analytics & Engineering
+
+Exploratory data analysis, data cleaning, transformation,
+integration, visualization and ETL processes.
+:::
+
+::: {.expertise-card}
+### Business Intelligence
+
+Interactive dashboards, financial analytics, strategic
+KPIs, Power BI, Power Query and DAX.
+:::
+
+::: {.expertise-card}
+### Artificial Intelligence
+
+Deep Learning, generative models, diffusion models,
+RAG architectures, embeddings, MCP and AI agents.
+:::
+
+::: {.expertise-card}
+### Statistical Computing
+
+Statistical programming, mathematical modelling,
+computational methods and reproducible research using
+R, Python, MATLAB and Quarto.
+:::
+
+::::
+
+## Technical skills
+
+::: {.skills-section}
+
+**Programming & Statistical Computing**
+
+[R]{.skill-tag}
+[Python]{.skill-tag}
+[MATLAB]{.skill-tag}
+[Java]{.skill-tag}
+[FreeFem++]{.skill-tag}
+
+**Python Libraries**
+
+[NumPy]{.skill-tag}
+[Pandas]{.skill-tag}
+[Polars]{.skill-tag}
+[Matplotlib]{.skill-tag}
+[Scikit-learn]{.skill-tag}
+
+**Business Intelligence**
+
+[Power BI]{.skill-tag}
+[Power Query]{.skill-tag}
+[DAX]{.skill-tag}
+[Advanced Excel]{.skill-tag}
+
+**Data Science & Artificial Intelligence**
+
+[Machine Learning]{.skill-tag}
+[Deep Learning]{.skill-tag}
+[Big Data]{.skill-tag}
+[ETL]{.skill-tag}
+[RAG]{.skill-tag}
+[MCP]{.skill-tag}
+[Elasticsearch]{.skill-tag}
+
+**Development & Automation**
+
+[Git]{.skill-tag}
+[GitHub]{.skill-tag}
+[Quarto]{.skill-tag}
+[R Markdown]{.skill-tag}
+[Postman]{.skill-tag}
+[Selenium]{.skill-tag}
+[n8n]{.skill-tag}
+[Spring Boot]{.skill-tag}
+[REST APIs]{.skill-tag}
+
+:::
 
 ## Explore my work
+
+Discover my academic research, statistical analyses,
+machine learning experiments and business intelligence
+projects.
 
 [View my projects](projects.qmd){.btn .btn-primary}
 
