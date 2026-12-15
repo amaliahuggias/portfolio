@@ -1,0 +1,184 @@
+[
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "A selection of my academic and personal projects in statistical modelling, data analysis, machine learning and artificial intelligence.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nFootball Financial Analytics\n\n\n\nSports Analytics\n\nBusiness Intelligence\n\nPower BI\n\nDAX\n\nETL\n\n\n\nScalable Power BI dashboard and financial performance comparison of two fictional football clubs across five seasons.\n\n\n\n\n\n\n\n\n\n\n\n\nGenerative Models for Tabular Data\n\n\n\nDeep Learning\n\nStatistics\n\nGenerative AI\n\nPython\n\n\n\nMathematical foundations of diffusion models and empirical replication of TabDDPM for synthetic tabular data.\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/football-financial-analytics/index.html",
+    "href": "projects/football-financial-analytics/index.html",
+    "title": "Football Financial Analytics",
+    "section": "",
+    "text": "Independent practical case study based on a practical brief provided by LALIGA, using fictional financial data. The objective was to compare two clubs with contrasting sporting trajectories from 2019/20 to 2023/24 and design a repeatable annual reporting workflow.\nThis is a simulated business case, not an official analysis of real clubs or a claim of employment by LALIGA."
+  },
+  {
+    "objectID": "projects/football-financial-analytics/index.html#project-overview",
+    "href": "projects/football-financial-analytics/index.html#project-overview",
+    "title": "Football Financial Analytics",
+    "section": "",
+    "text": "Independent practical case study based on a practical brief provided by LALIGA, using fictional financial data. The objective was to compare two clubs with contrasting sporting trajectories from 2019/20 to 2023/24 and design a repeatable annual reporting workflow.\nThis is a simulated business case, not an official analysis of real clubs or a claim of employment by LALIGA."
+  },
+  {
+    "objectID": "projects/football-financial-analytics/index.html#data-preparation-and-modelling",
+    "href": "projects/football-financial-analytics/index.html#data-preparation-and-modelling",
+    "title": "Football Financial Analytics",
+    "section": "Data preparation and modelling",
+    "text": "Data preparation and modelling\nThe workflow was developed in Excel, Power Query (M) and Power BI (DAX).\n\nBuild a data dictionary distinguishing detailed line items from totals to avoid double counting.\nSeparate financial records and sporting categories into different queries.\nUnpivot season columns, standardize labels and apply numeric types after reshaping.\nJoin data on club and season, then enrich records with dictionary classifications.\nBuild financial measures and a rolling filter for the five most recent seasons.\n\nData-quality decisions were documented: conversion errors were replaced with zero as a technical imputation, while apparent inconsistencies in relegation support payments were retained for review. New items require classification and each refresh requires validation."
+  },
+  {
+    "objectID": "projects/football-financial-analytics/index.html#dashboard-and-key-indicators",
+    "href": "projects/football-financial-analytics/index.html#dashboard-and-key-indicators",
+    "title": "Football Financial Analytics",
+    "section": "Dashboard and key indicators",
+    "text": "Dashboard and key indicators\nThe dashboard tracks net turnover, revenue growth, broadcasting dependence, squad expenditure, EBITDA before transfers, transfer results, amortisation, EBIT and net income.\n\n\n\nClub 5 revenue structure and evolution — original Power BI visualization from the presentation.\n\n\n\n\n\nClub 7 revenue structure and evolution — original Power BI visualization from the presentation.\n\n\n\n\n\nIndicator\nClub 5\nClub 7\n\n\n\n\nMean annual net turnover\n€79.23m\n€42.65m\n\n\nCompound annual revenue growth\n+20.1%\n−29.7%\n\n\nMean broadcasting share\n75.4%\n66.0%\n\n\nMean annual squad cost / turnover ratio\n72.9%\n122.3%\n\n\nCumulative net income\n−€0.33m\n−€42.48m\n\n\n\n\n\n\nNet income comparison — chart from the original presentation."
+  },
+  {
+    "objectID": "projects/football-financial-analytics/index.html#executive-findings",
+    "href": "projects/football-financial-analytics/index.html#executive-findings",
+    "title": "Football Financial Analytics",
+    "section": "Executive findings",
+    "text": "Executive findings\nClub 5: sustained top-tier participation and growing revenue, but substantial broadcasting dependence and negative EBIT excluding transfers in all five seasons. Recommendations include revenue diversification and controlling recurring costs.\nClub 7: relegation-related revenue volatility and limited cost flexibility. Recommendations include category-adjustable contracts, structural cost review and scenario planning.\nNeither club achieved positive EBIT excluding transfers in any of the five seasons. Liquidity and debt were not assessed because balance-sheet data were unavailable. The approximate squad-cost indicator is not an official LALIGA regulatory limit."
+  },
+  {
+    "objectID": "projects/football-financial-analytics/index.html#artificial-intelligence-and-scalability",
+    "href": "projects/football-financial-analytics/index.html#artificial-intelligence-and-scalability",
+    "title": "Football Financial Analytics",
+    "section": "Artificial intelligence and scalability",
+    "text": "Artificial intelligence and scalability\nChatGPT was used as a technical assistant to review Power Query transformations. A fixed list of season-specific type conversions was replaced by numeric conversion after unpivoting, supporting future annual updates. The change was applied in Power Query.\nAn AI-assisted financial alert workflow was proposed as a future extension, with numerical rules, human verification and safeguards for confidentiality. It was not implemented as part of this prototype."
+  },
+  {
+    "objectID": "projects/football-financial-analytics/index.html#project-materials",
+    "href": "projects/football-financial-analytics/index.html#project-materials",
+    "title": "Football Financial Analytics",
+    "section": "Project materials",
+    "text": "Project materials\nThe charts above are extracts from the original presentation. The following project deliverables are available for download:\n\nEditable Power BI dashboard (.pbix)\nExecutive presentation (.pptx)\nTechnical annex (.docx)\n\nThe dashboard can be opened in Power BI Desktop. Refreshing the source may require updating its local file connection. The original case brief and supplied workbook are not included."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About me",
+    "section": "",
+    "text": "I am a Mathematics graduate and a Master’s student in Applied Statistics, with professional experience in artificial intelligence, automation and data-driven solutions.\nMy background combines mathematical foundations, statistical modelling and software development, with a particular interest in solving real-world problems through data analysis."
+  },
+  {
+    "objectID": "about.html#professional-profile",
+    "href": "about.html#professional-profile",
+    "title": "About me",
+    "section": "",
+    "text": "I am a Mathematics graduate and a Master’s student in Applied Statistics, with professional experience in artificial intelligence, automation and data-driven solutions.\nMy background combines mathematical foundations, statistical modelling and software development, with a particular interest in solving real-world problems through data analysis."
+  },
+  {
+    "objectID": "about.html#education",
+    "href": "about.html#education",
+    "title": "About me",
+    "section": "Education",
+    "text": "Education\n\nMSc in Applied Statistics\nUniversity of Granada | 2026–2027\nMain areas of study:\n\nGeneralized Linear Models\nMultivariate Statistical Analysis\nStatistical Inference\nSampling Methods\nStatistical Computing\nPredictive Modelling\n\nMaster’s thesis: Age-period-cohort models with applications in insurance.\n\n\nBSc in Mathematics\nUniversity of Seville | 2022–2026\nAcademic background in mathematics, statistical modelling, numerical methods and computational techniques.\nBachelor’s thesis: Diffusion models applied to tabular data (TabDDPM)."
+  },
+  {
+    "objectID": "about.html#professional-experience",
+    "href": "about.html#professional-experience",
+    "title": "About me",
+    "section": "Professional experience",
+    "text": "Professional experience\n\nNTT DATA Spain\nInternship | February – August 2026\nIT Architecture, Artificial Intelligence and Automation.\n\nData processing and transformation using Python.\nDevelopment of RAG architectures.\nVector databases and embeddings.\nModel Context Protocol (MCP) integration.\nWorkflow automation.\nDashboard development and data visualization.\nAPI integration and data extraction.\nBackend development with Spring Boot."
+  },
+  {
+    "objectID": "about.html#technical-skills",
+    "href": "about.html#technical-skills",
+    "title": "About me",
+    "section": "Technical skills",
+    "text": "Technical skills\n\nStatistical methods\n\nRegression analysis\nGeneralized linear models\nMultivariate analysis\nStatistical inference\nAnalysis of variance\nPredictive model evaluation\n\n\n\nProgramming languages\n\nR\nPython\nMATLAB\nJava\n\n\n\nData Science and Artificial Intelligence\n\nNumPy\nPandas\nScikit-learn\nMachine Learning\nDeep Learning\nRAG and MCP\nETL\n\n\n\nBusiness Intelligence and tools\n\nPower BI\nPower Query\nExcel\nQuarto\nGit\nElasticsearch\nPostman"
+  },
+  {
+    "objectID": "about.html#languages",
+    "href": "about.html#languages",
+    "title": "About me",
+    "section": "Languages",
+    "text": "Languages\n\n\n\nLanguage\nLevel\n\n\n\n\nSpanish\nNative\n\n\nEnglish\nB2\n\n\nGerman\nB2"
+  },
+  {
+    "objectID": "about.html#certifications-and-additional-training",
+    "href": "about.html#certifications-and-additional-training",
+    "title": "About me",
+    "section": "Certifications and additional training",
+    "text": "Certifications and additional training\n\nAdvanced Excel — Santander Open Academy\nAdvanced Power BI — Santander Open Academy\nSpring Boot 4 and Spring Framework — Udemy"
+  },
+  {
+    "objectID": "about.html#curriculum-vitae",
+    "href": "about.html#curriculum-vitae",
+    "title": "About me",
+    "section": "Curriculum Vitae",
+    "text": "Curriculum Vitae\nDownload my CV (PDF)"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Amalia Huggias Henche",
+    "section": "",
+    "text": "I am a Mathematics graduate from the University of Seville, currently pursuing a Master’s degree in Applied Statistics at the University of Granada.\nMy professional and academic interests focus on statistical modelling, data science, machine learning and artificial intelligence.\nI have professional experience at NTT DATA, where I worked on artificial intelligence, automation, data processing and visualization.\nI am particularly interested in applying mathematical and statistical methods to solve real-world problems and support data-driven decision-making."
+  },
+  {
+    "objectID": "index.html#research-and-professional-interests",
+    "href": "index.html#research-and-professional-interests",
+    "title": "Amalia Huggias Henche",
+    "section": "Research and professional interests",
+    "text": "Research and professional interests\n\nStatistical Modelling and Inference\nMultivariate Data Analysis\nPredictive Analytics\nMachine Learning and Deep Learning\nArtificial Intelligence\nBusiness Intelligence"
+  },
+  {
+    "objectID": "index.html#explore-my-work",
+    "href": "index.html#explore-my-work",
+    "title": "Amalia Huggias Henche",
+    "section": "Explore my work",
+    "text": "Explore my work\nView my projects\nMore about me"
+  },
+  {
+    "objectID": "projects/tabular-diffusion/index.html",
+    "href": "projects/tabular-diffusion/index.html",
+    "title": "Generative Models for Tabular Data",
+    "section": "",
+    "text": "Bachelor’s thesis in Mathematics, University of Seville (2026). Supervised by Miguel Ángel Gutiérrez Naranjo.\nThis research studies how diffusion models can generate synthetic tabular data containing both continuous and categorical variables, with potential applications in healthcare and financial analytics."
+  },
+  {
+    "objectID": "projects/tabular-diffusion/index.html#project-overview",
+    "href": "projects/tabular-diffusion/index.html#project-overview",
+    "title": "Generative Models for Tabular Data",
+    "section": "",
+    "text": "Bachelor’s thesis in Mathematics, University of Seville (2026). Supervised by Miguel Ángel Gutiérrez Naranjo.\nThis research studies how diffusion models can generate synthetic tabular data containing both continuous and categorical variables, with potential applications in healthcare and financial analytics."
+  },
+  {
+    "objectID": "projects/tabular-diffusion/index.html#mathematical-methodology",
+    "href": "projects/tabular-diffusion/index.html#mathematical-methodology",
+    "title": "Generative Models for Tabular Data",
+    "section": "Mathematical methodology",
+    "text": "Mathematical methodology\n\nMarkov chains, multivariate Gaussian distributions and stochastic processes.\nKullback–Leibler divergence, variational inference and the evidence lower bound (ELBO).\nForward and reverse diffusion processes and neural network training.\nTabDDPM: Gaussian diffusion for numerical features and multinomial diffusion for categorical features.\n\n\n\n\nConceptual illustration of forward Gaussian diffusion, generated for this portfolio; not an experimental result from the thesis."
+  },
+  {
+    "objectID": "projects/tabular-diffusion/index.html#empirical-replication",
+    "href": "projects/tabular-diffusion/index.html#empirical-replication",
+    "title": "Generative Models for Tabular Data",
+    "section": "Empirical replication",
+    "text": "Empirical replication\nThe thesis reports an independent replication experiment using the Machine Learning Efficiency (MLE) framework on the Diabetes and Churn2 datasets. It also reviews a published biomedical application involving lung cancer; that application is not an original experiment of this project.\n\n\n\nReported metric\nValue\n\n\n\n\nOverall predictive utility\n98.04%\n\n\nAverage deviation from real-data model performance\n1.97%\n\n\nDiscrepancy relative to the reference study\n0.0002\n\n\n\nThese figures are reported in the thesis abstract. They describe the replication experiment, not universal model accuracy or a formal privacy guarantee."
+  },
+  {
+    "objectID": "projects/tabular-diffusion/index.html#experimental-results",
+    "href": "projects/tabular-diffusion/index.html#experimental-results",
+    "title": "Generative Models for Tabular Data",
+    "section": "Experimental results",
+    "text": "Experimental results\nI used the official TabDDPM implementation to replicate the training, sampling and evaluation pipeline. Each dataset was trained for 30,000 iterations on CPU. Five classifiers were reported in the results tables, evaluated on held-out real data using macro F1-score.\n\n\n\nDataset\nSynthetic records\nReported utility score\n\n\n\n\nDiabetes\n500\n97.60%\n\n\nChurn2\n26,000\n98.47%\n\n\n\n\n\n\nDiabetes training loss — original thesis, Figure 8.1.\n\n\n\n\n\nChurn2 training loss and Gaussian and multinomial components — original thesis, Figure 8.6.\n\n\n\nTest-set macro F1-score\n\n\n\n\n\n\n\n\n\n\nClassifier\nDiabetes real\nDiabetes synthetic\nChurn2 real\nChurn2 synthetic\n\n\n\n\nDecision Tree\n0.6623\n0.6540\n0.6913\n0.6845\n\n\nLinear Model\n0.7036\n0.6399\n0.5719\n0.6163\n\n\nMLP\n0.7544\n0.7538\n0.7412\n0.7500\n\n\nRandom Forest\n0.7626\n0.7603\n0.7353\n0.7373\n\n\nCatBoost\n0.7849\n0.7398\n0.7403\n0.7548\n\n\n\nSource: thesis Tables 8.1–8.4 and Section 8.3. The utility score is defined in the thesis as one minus the mean absolute difference in test macro F1, expressed as a percentage; it is not classification accuracy."
+  },
+  {
+    "objectID": "projects/tabular-diffusion/index.html#research-implications",
+    "href": "projects/tabular-diffusion/index.html#research-implications",
+    "title": "Generative Models for Tabular Data",
+    "section": "Research implications",
+    "text": "Research implications\nThe results suggest that synthetic data can retain predictive utility in the studied settings. Formal differential privacy guarantees and broader validation remain avenues for future research."
+  },
+  {
+    "objectID": "projects/tabular-diffusion/index.html#full-thesis",
+    "href": "projects/tabular-diffusion/index.html#full-thesis",
+    "title": "Generative Models for Tabular Data",
+    "section": "Full thesis",
+    "text": "Full thesis\nDownload full thesis (PDF, Spanish)\nThe full 89-page document includes the mathematical derivations, experimental results and bibliography. The original replication scripts are not included in this portfolio package."
+  }
+]

@@ -1,0 +1,126 @@
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #263238;
+  background-color: #FFFFFF;
+  line-height: 1.7;
+}
+
+h1 {
+  color: #155B68;
+  font-weight: 700;
+}
+
+h2 {
+  color: #155B68;
+  font-weight: 600;
+  margin-top: 35px;
+  border-bottom: 1px solid #DCE5E8;
+  padding-bottom: 8px;
+}
+
+h3 {
+  color: #347D89;
+}
+
+.navbar {
+  background-color: #155B68 !important;
+}
+
+a {
+  color: #155B68;
+}
+
+a:hover {
+  color: #347D89;
+}
+
+.subtitle {
+  color: #607D8B;
+  font-weight: 400;
+}
+
+code {
+  color: #155B68;
+}
+
+.quarto-title {
+  margin-bottom: 30px;
+}
+/* Project cards */
+
+.quarto-grid-item {
+  border: 1px solid #DCE5E8;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.quarto-grid-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(21, 91, 104, 0.15);
+}
+
+.quarto-grid-item .card-title {
+  color: #155B68;
+  font-weight: 600;
+}
+
+.listing-category {
+  background-color: #E7F0F2;
+  color: #155B68 !important;
+  border-radius: 5px;
+  padding: 3px 8px;
+}
+
+.btn-primary {
+  background-color: #155B68;
+  border-color: #155B68;
+}
+
+.btn-primary:hover {
+  background-color: #347D89;
+  border-color: #347D89;
+}
+/* Project thumbnails */
+
+.quarto-grid-item img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  background-color: #FFFFFF;
+  padding: 8px;
+}
+
+.quarto-grid-item {
+  height: 100%;
+}
+
+.quarto-grid-item .card-title {
+  font-size: 1.2rem;
+}
+
+.quarto-grid-item .card-text {
+  font-size: 0.95rem;
+}
+
+/* Project categories */
+
+.quarto-listing-category {
+  font-size: 0.9rem;
+}
+
+.quarto-listing-category .category:hover {
+  color: #155B68;
+  cursor: pointer;
+}
+
+/* Tables */
+
+.table {
+  border-color: #DCE5E8;
+}
+
+thead {
+  background-color: #E7F0F2;
+  color: #155B68;
