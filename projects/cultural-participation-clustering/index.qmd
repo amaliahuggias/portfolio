@@ -1,0 +1,94 @@
+---
+title: 'Regional Cultural Participation: Clustering and Proximity Analysis'
+description: An extended analysis of 18 Spanish territorial units using 12 cultural
+  indicators, k-means, Ward clustering and metric/non-metric MDS.
+author: Amalia Huggias Henche
+categories:
+- Statistics
+- Clustering
+- Multivariate Analysis
+- R
+- Public Policy
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+---
+
+## Objective and provenance
+
+Can Spanish territorial units with similar cultural and leisure participation profiles be identified, and which activities distinguish the resulting groups? This portfolio extension builds on the supplied R exercises (`examen.R`, `practica_t7.R`) and cultural dataset. Unlike the exploratory classroom scripts, the results on this page were recalculated from the complete supplied workbook using Python and a fixed seed; an equivalent R workflow is supplied separately. The original course scripts did not provide a complete interpreted project. The survey year, original data source, sampling uncertainty and denominators are not documented in the supplied workbook, so this is not a current official regional ranking.
+
+## Dataset and preprocessing
+
+The workbook has 18 rows (17 autonomous communities plus a combined Ceuta and Melilla row) and 12 numeric percentage indicators covering reading, mobile internet, music, radio, cinema, sports and leisure. No numeric values are missing. A second text file contains only eight overlapping indicators; the full workbook is used instead. All territories receive equal weight, irrespective of population. Standardizing the columns prevents high-variance indicators such as fairs from dominating squared Euclidean distances. This is a modelling choice; unscaled results are compared as a sensitivity check.
+
+## Selecting a clustering solution
+
+K-means minimizes within-group squared distances; Ward's hierarchical method merges groups to minimize the increase in within-cluster sum of squares. Silhouette values compare within-group cohesion with separation from the nearest other group (higher is better). Explained variation is reported alongside silhouette, because it necessarily increases with k and cannot determine the number of clusters alone.
+
+| k | Mean silhouette | Between-cluster variation |
+|---:|---:|---:|
+| 2 | 0.162 | 22.1% |
+| 3 | 0.164 | 37.8% |
+| 4 | 0.148 | 46.4% |
+| 5 | 0.128 | 52.6% |
+
+Among k = 2–5, k = 3 has the highest silhouette. The difference from k = 2 is only 0.002, and both mean silhouettes are low: the groups have weak separation. Three groups are retained for descriptive comparison, not because the data establish three natural populations. The adjusted Rand index comparing k-means and Ward at this k is 0.763 (1 indicates identical partitions); the index comparing standardized and unscaled k-means is 0.343. Cophenetic correlations for Ward, average and complete linkage are 0.561, 0.684 and 0.598, respectively; these assess preservation of original distances, not classification accuracy.
+
+![Ward dendrogram calculated from the standardized workbook.](dendrogram.png)
+
+## Regional profiles
+
+Groups are ordered by mean fairs attendance (highest first); numerical labels have no intrinsic meaning.
+
+| Group | Territorial units |
+|---|---|
+| 1 | Andalucía, Asturias (Principado de), Baleares (Illes), Cataluña, Comunitat Valenciana, Extremadura, Ceuta y Melilla |
+| 2 | Aragón, Castilla y León, Castilla-La Mancha, Galicia, Madrid (Comunidad de), Murcia (Región de), Navarra (Comunidad Foral de), País Vasco |
+| 3 | Canarias, Cantabria, Rioja (La) |
+
+| Indicator (%) | Group 1 | Group 2 | Group 3 |
+|---|---:|---:|---:|
+| Books at home | 90.8 | 93.5 | 94.6 |
+| Mobile internet | 84.5 | 79.9 | 84.7 |
+| Classical concerts | 8.0 | 10.9 | 7.5 |
+| Contemporary concerts | 30.3 | 33.7 | 29.4 |
+| Music purchases | 5.2 | 7.3 | 5.4 |
+| Radio | 71.7 | 79.0 | 79.4 |
+| Cinema | 37.9 | 39.4 | 45.2 |
+| Sports events | 33.8 | 32.1 | 23.6 |
+| Fairs | 56.0 | 44.4 | 29.3 |
+| Book fairs/festivals | 20.9 | 21.2 | 14.8 |
+| Amusement parks | 20.6 | 17.9 | 11.3 |
+| Water parks | 19.8 | 14.8 | 11.0 |
+
+![Standardized group profiles; zero means the equally weighted regional average.](cover.png)
+
+- **Group 1 (7 units):** relatively high on fairs (56.0%) and water parks (19.8%); relatively low on radio (71.7%) and books at home (90.8%) compared with the equally weighted regional means. These are descriptive contrasts, not individual-level behaviours.
+- **Group 2 (8 units):** relatively high on classical concerts (10.9%) and music purchases (7.3%); relatively low on mobile internet (79.9%) and water parks (14.8%) compared with the equally weighted regional means. These are descriptive contrasts, not individual-level behaviours.
+- **Group 3 (3 units):** relatively high on cinema (45.2%) and books at home (94.6%); relatively low on sports events (23.6%) and amusement parks (11.3%) compared with the equally weighted regional means. These are descriptive contrasts, not individual-level behaviours.
+
+## Proximity analysis
+
+Classical metric multidimensional scaling double-centres squared Euclidean distances and retains the two largest positive eigenvalues. The resulting plane retains 50.8% of positive eigenvalue mass. Since distances are Euclidean distances on standardized indicators, the solution is equivalent to PCA scores up to sign/rotation. The two-dimensional picture is a lossy display of the 12-dimensional clustering, not a substitute for the original distances.
+
+![Metric MDS of territories, coloured by k-means group.](mds.png)
+
+### Non-metric MDS (additional sensitivity analysis)
+
+Unlike classical MDS, non-metric MDS tries to preserve the ordering of dissimilarities rather than their exact numerical values. A new analysis of the same workbook using 20 random initializations, two dimensions and normalized Stress-1 gave stress 0.161. Spearman correlation between original distances and fitted distances is 0.878. The scatterplot below shows the remaining distortions. This is a new extension of the classroom proximity-analysis work, not an original reported result. The two-dimensional solution remains an exploratory summary, not evidence that the clusters are separated.
+
+![Original versus fitted distances from non-metric MDS.](nmds-shepard.png)
+
+## Conclusions and limitations
+
+The workbook shows contrasting participation profiles rather than a single universal high-to-low cultural scale. The table identifies concrete activities that distinguish each group and can help formulate questions about access to cultural and leisure infrastructure. However, the small number of territorial units, sensitivity to scaling and unknown survey design limit generalization. Groups are not causal categories, and regional percentages cannot establish individual relationships. A public-sector follow-up would obtain the original survey year, population weights and sampling errors, assess cluster stability, and include demographic and geographic covariates before making resource-allocation decisions.
+
+## Reproducibility
+
+[Python analysis script](analysis.py) reproduces the reported clustering with the original workbook. [Equivalent R workflow](analysis.R) demonstrates the original R-based approach with standardized variables and metric and non-metric MDS; R and Python initializations may yield different local optima. The workbook is not redistributed because its source and redistribution rights are not specified. Results shown here are a new extension, not outputs claimed to have been present in the submitted exercise.

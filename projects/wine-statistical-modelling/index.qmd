@@ -1,0 +1,71 @@
+---
+title: Statistical Modelling of Wine Composition
+description: Multiple linear regression, multicollinearity, transformations and model
+  diagnostics on North Macedonian wines.
+author: Amalia Huggias Henche
+categories:
+- Statistics
+- R
+- Regression
+- Model Selection
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+---
+
+## Research question and authorship
+
+Can measured chemical properties explain alcohol content in red and white wines? This group project examines the relationship between alcohol by volume and laboratory measurements, with an emphasis on careful specification and diagnostics rather than claiming a validated industrial predictor.
+
+**Group coursework:** Alicia Baena Martínez, Clara Ruo García Segovia and Amalia Huggias Henche (MSc Applied Statistics, October 2026). The results below are joint work; individual contributions were not specified in the supplied report.
+
+## Data and exploratory analysis
+
+The North Macedonian Red and White Wine Dataset (Cveta Martinovska, Kaggle) combines 614 red and 409 white wines (1,023 total). Alcohol averages 12.563% vol., with standard deviation 1.230 and a range from 8.48 to 16.26. Predictors include density, total and sugar-free extracts, sugar, acidity, sulphur, year, grape variety and region. Year is treated as a factor, not a linear trend. The sample contains different grape varieties for red and white wines, so type and variety cannot be interpreted as independent effects in the same specification.
+
+The original boxplots indicate higher typical alcohol, sugar-free extracts and volatile acidity for red wines, and higher total/free sulphur for whites. Sugar is strongly right-skewed (skewness 5.739). Correlations of density with total extract (0.93) and sugar (0.89), and of sugar with total extract (0.88), suggest that some measurements encode overlapping chemistry. No class balancing is needed simply because the response is continuous and the two types have different sample sizes.
+
+![Selected correlations from the reported exploratory analysis.](cover.png)
+
+## Regression strategy
+
+The study starts with a multiple linear regression and removes total extract from an overlapping set of measurements, rather than treating all three extract/sugar quantities as independent explanatory information. It then uses log transformations for skewed predictors and examines multicollinearity via VIF and adjusted GVIF. The untransformed reduced model (`mod1`) reports R² = 0.9488, adjusted R² = 0.9468 and residual standard error 0.284 percentage points; these are in-sample fit measures for that model, not holdout performance or results of the final model.
+
+| Predictor | VIF before logs | VIF after logs |
+|---|---:|---:|
+| Specific gravity | 16.21 | 3.41 |
+| Sugar | 12.59 | 2.78 |
+| Extract without sugar | 6.75 | 6.54 |
+
+Log transformations reduce inflation for density and sugar, but the sugar-free extract still warrants caution. The values above are from the actual VIF table, rather than slightly different values quoted in the surrounding narrative.
+
+## Model selection and diagnostics
+
+Stepwise AIC removes free sulphur, total sulphur, total acidity and volatile acidity from the log-transformed candidate. The selected formula keeps log density, log sugar, sugar-free extract, year, grape variety and region. The final AIC is 2,124.793, compared with 2,128.957 for the complete log-transformed model (using the comparison table, not the differently normalized stepwise trace).
+
+```r
+# Illustrative reconstruction of the reported model formula.
+# Requires the original merged dataset with these named variables.
+d$year <- factor(d$year)
+d$grape_variety <- factor(d$grape_variety)
+d$wine_region <- factor(d$wine_region)
+m_final <- lm(alcohol ~ log(specific_gravity) + log(sugar) +
+                extract_without_sugar + year + grape_variety + wine_region,
+              data = d)
+plot(m_final)
+```
+
+The report's final diagnostic plots still show departures in the tails and slight nonlinearity for density. Durbin–Watson is 1.5555 (reported p = 2.15e−14); the ordering and clustering by origin/variety complicate independence assumptions. A reported Kolmogorov–Smirnov p = 0.0508 does not establish normality, especially with parameters estimated from residuals. Visual residual scatter does not prove constant variance. AIC selection is relative, not proof of robustness.
+
+## Conclusions and limitations
+
+Density, sugar and sugar-free extract are central to explaining alcohol variation in this sample. The simplified model retains chemically informative measurements and group characteristics, whereas the added acidity and sulphur terms do not improve AIC enough in the tested specification. This suggests a practical direction for parsimonious laboratory models, not that acidity or sulphur are irrelevant to wine quality. Alcohol content is not a direct measure of quality. Before operational deployment, use grouped cross-validation, investigate possible measurement-derived leakage (especially density/extract relationships), consider mixed models or nonlinear terms, and report held-out errors. No external validation was supplied.
+
+## Source
+
+[North Macedonian Red and White Wine Dataset](https://www.kaggle.com/datasets/cvetamartinovska/north-macedonian-red-and-white-wine-dataset). Original group report, October 2026. Only a portfolio summary of the joint results is presented; the report and raw data are not redistributed. The code illustrates the reported formula, not a newly fitted model.

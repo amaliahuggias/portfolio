@@ -113,48 +113,39 @@ R, Python, MATLAB and Quarto.
 
 **Programming & Statistical Computing**
 
-[R]{.skill-tag}
-[Python]{.skill-tag}
-[MATLAB]{.skill-tag}
-[Java]{.skill-tag}
-[FreeFem++]{.skill-tag}
+R, Python, MATLAB, Java, FreeFem++.
 
 **Python Libraries**
 
-[NumPy]{.skill-tag}
-[Pandas]{.skill-tag}
-[Polars]{.skill-tag}
-[Matplotlib]{.skill-tag}
-[Scikit-learn]{.skill-tag}
+NumPy, Pandas, Polars, Matplotlib, Scikit-learn.
+
+**Statistical Analysis**
+
+Regression, generalized linear models (GLMs),
+mixed-effects models, discrete response models,
+survival analysis, survey sampling, ANOVA,
+experimental design, PCA, clustering,
+metric and non-metric MDS, spatial statistics.
 
 **Business Intelligence**
 
-[Power BI]{.skill-tag}
-[Power Query]{.skill-tag}
-[DAX]{.skill-tag}
-[Advanced Excel]{.skill-tag}
+Power BI, Power Query, DAX, Advanced Excel.
 
 **Data Science & Artificial Intelligence**
 
-[Machine Learning]{.skill-tag}
-[Deep Learning]{.skill-tag}
-[Big Data]{.skill-tag}
-[ETL]{.skill-tag}
-[RAG]{.skill-tag}
-[MCP]{.skill-tag}
-[Elasticsearch]{.skill-tag}
+Machine Learning, Deep Learning, Big Data,
+ETL, RAG, MCP, Elasticsearch.
+
+**Geospatial Analytics**
+
+QGIS, GBIF, spatial data processing,
+cartography, spatial autocorrelation.
 
 **Development & Automation**
 
-[Git]{.skill-tag}
-[GitHub]{.skill-tag}
-[Quarto]{.skill-tag}
-[R Markdown]{.skill-tag}
-[Postman]{.skill-tag}
-[Selenium]{.skill-tag}
-[n8n]{.skill-tag}
-[Spring Boot]{.skill-tag}
-[REST APIs]{.skill-tag}
+Git, GitHub, Quarto, R Markdown, Postman,
+Selenium, n8n, Spring Boot, REST APIs.
+
 
 :::
 

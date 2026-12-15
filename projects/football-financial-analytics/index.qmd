@@ -1,73 +1,203 @@
 ---
 title: "Football Financial Analytics"
-description: "Scalable Power BI dashboard and financial performance comparison of two fictional football clubs across five seasons."
-image: cover.png
-categories: [Sports Analytics, Business Intelligence, Power BI, DAX, ETL]
+subtitle: "Financial sustainability, revenue risk and strategic decision-making"
+description: "A LALIGA practical case: financial risk, revenue concentration and cost flexibility across two fictional football clubs, supported by a scalable Power BI dashboard."
+image: net-income-comparison.png
+categories: [Sports Analytics, Business Intelligence, Financial Analytics, Power BI, DAX, ETL]
 author: "Amalia Huggias Henche"
 toc: true
+format:
+  html:
+    code-fold: true
+    code-copy: true
+execute:
+  enabled: false
 resources:
   - dashboard.pbix
   - presentation.pptx
   - technical-annex.docx
 ---
 
-## Project overview
+## Executive summary
 
-Independent practical case study based on a practical brief provided by LALIGA, using fictional financial data. The objective was to compare two clubs with contrasting sporting trajectories from 2019/20 to 2023/24 and design a repeatable annual reporting workflow.
+This practical case, based on a brief provided by LALIGA, investigates how sporting performance, revenue concentration and cost structures relate to the financial results of two fictional football clubs over five seasons (2019/20–2023/24). Club 5 remains in the first division and expands its business, whereas Club 7 is relegated in 2020/21 and 2023/24.
 
-This is a simulated business case, not an official analysis of real clubs or a claim of employment by LALIGA.
+The objective is not only to build a dashboard, but also to translate financial information into actionable recommendations for a club monitoring office. I developed a reusable data preparation workflow, defined financial indicators, compared the clubs' performance and proposed an annual monitoring process.
 
-## Data preparation and modelling
+::: {.callout-note}
+## Main findings
 
-The workflow was developed in Excel, Power Query (M) and Power BI (DAX).
+- **Club 5:** net turnover more than doubled, from €56.42m to €117.20m. Nevertheless, EBIT excluding transfers was negative in all five seasons, and cumulative net income was close to break-even (−€0.33m).
+- **Club 7:** turnover fell by 69.0% after its second relegation, while squad expenditure decreased by only 33.2%. Four consecutive seasons of losses led to cumulative net income of −€42.48m.
+- **Strategic implication:** the clubs face different risks. Club 5 needs to turn revenue growth into recurring profitability; Club 7 needs a cost base that can withstand changes in sporting category.
+:::
 
-1. Build a data dictionary distinguishing detailed line items from totals to avoid double counting.
-2. Separate financial records and sporting categories into different queries.
-3. Unpivot season columns, standardize labels and apply numeric types after reshaping.
-4. Join data on club and season, then enrich records with dictionary classifications.
-5. Build financial measures and a rolling filter for the five most recent seasons.
+The dataset is fictional. This is an independent practical case, not an assessment of real clubs or a claim of employment by LALIGA. Unless otherwise stated, amounts are expressed in millions of euros (€m). Original dashboard screenshots show amounts based on a source expressed in thousands of euros.
 
-Data-quality decisions were documented: conversion errors were replaced with zero as a technical imputation, while apparent inconsistencies in relegation support payments were retained for review. New items require classification and each refresh requires validation.
+## Data preparation and quality assurance
 
-## Dashboard and key indicators
+The original Excel workbook contains financial line items, sporting categories and historical seasonal values. Because individual items coexist with subtotals, adding all rows indiscriminately would overstate financial magnitudes.
 
-The dashboard tracks net turnover, revenue growth, broadcasting dependence, squad expenditure, EBITDA before transfers, transfer results, amortisation, EBIT and net income.
+The analytical workflow was developed using Excel, Power Query (M) and Power BI (DAX):
 
-![Club 5 revenue structure and evolution — original Power BI visualization from the presentation.](club5-revenue.png)
+1. **Data dictionary:** classify financial items by economic grouping and whether they are details or totals. Measures select the reported subtotal where applicable or aggregate the relevant details, avoiding double counting.
+2. **Separate queries:** isolate financial data and sporting categories; unpivot seasonal columns into a long format.
+3. **Standardize:** harmonize season labels (including suffixes in 2019/20 and 2020/21), and convert amounts to decimal numbers after unpivoting using Spanish locale settings.
+4. **Integrate:** join the financial and sporting tables by club and season, then join the dictionary by financial item. Left joins retain financial rows even when a match is unavailable.
+5. **Calculate:** create DAX measures and a rolling filter for the five most recent financial seasons, based on the season's starting year.
 
-![Club 7 revenue structure and evolution — original Power BI visualization from the presentation.](club7-revenue.png)
+| Quality issue | Treatment and rationale |
+|---|---|
+| Unexpected value in an unused auxiliary column | Excluded the column from the analytical model. |
+| Inconsistent season labels | Standardized them before joining the tables. |
+| Conversion errors in amounts (Club 21) | Replaced detected errors with zero in the original prototype. This is a technical imputation, not a confirmed accounting correction. |
+| Source values already imported as zero | Preserved; these are distinct from explicit conversion-error replacements. |
+| Relegation support without a recorded relegation | Retained and flagged for review rather than assuming an error. |
+
+An annual refresh should check that each club-season has a unique sporting category, that all financial items are classified, that totals reconcile with the relevant details, and that missing or invalid values are investigated. Sporting-category labels can extend beyond the latest financial season; the reporting window should follow the available financial data. The prototype facilitates updates without rebuilding the dashboard, provided that source structure remains compatible and these checks are performed.
+
+## Strategic KPI framework
+
+I selected ten core indicators to answer three business questions: how does the club generate revenue, can it sustain its sporting expenditure, and how much does profitability rely on player transactions?
+
+| Area | KPI | Definition and analytical purpose |
+|---|---|---|
+| Revenue | Net turnover (INCN) | Ordinary turnover; measures the scale of the recurring business, distinct from other income. |
+| Revenue | Annual turnover growth | Current turnover divided by previous turnover, minus one; detects expansion and contraction. |
+| Revenue | Broadcasting dependence | Broadcasting revenue / INCN; measures revenue concentration. |
+| Efficiency | Squad expenditure / INCN | Absolute squad personnel costs / INCN; measures the pressure of squad spending on turnover. |
+| Efficiency | Approximate squad-cost ratio (CPD) | (Squad expenditure + player amortization) / (INCN + net transfer result); a case-specific reference, not an official regulatory limit. |
+| Profitability | EBITDA before transfers | Reported EBITDA before player-transfer results; assesses operating performance before those results and amortization. |
+| Profitability | Net transfer result | Net accounting result from player transactions as reported in the source; measures their contribution to earnings. |
+| Profitability | Normalized EBIT | EBITDA before transfers + net transfer result − total amortization expense. |
+| Profitability | EBIT excluding transfers | EBITDA before transfers − total amortization expense; isolates profitability without transfer results. |
+| Profitability | Net income (RN) | Final reported accounting profit or loss after financial results and taxes. |
+
+Complementary indicators include the EBITDA margin before transfers (EBITDA / INCN), cumulative net income and compound annual growth (CAGR). CAGR is calculated across four year-to-year intervals, not five. The average ratios reported below are arithmetic means of the five annual ratios, not ratios of aggregate amounts.
+
+## Revenue growth and exposure to relegation
+
+![Net turnover of both clubs. Shaded seasons indicate Club 7's second-division participation. Chart recalculated from the original financial workbook.](turnover-comparison.png)
+
+| Season | Club 5 INCN (€m) | Club 7 INCN (€m) | Club 7 division |
+|---|---:|---:|---|
+| 2019/20 | 56.42 | 71.10 | First |
+| 2020/21 | 63.65 | 12.11 | Second |
+| 2021/22 | 77.78 | 56.86 | First |
+| 2022/23 | 81.09 | 55.85 | First |
+| 2023/24 | 117.20 | 17.32 | Second |
+
+### Club 5: growing revenue, concentrated exposure
+
+Turnover grew by 107.7% across the period (20.1% compound annual growth). The strongest increase occurred in 2023/24, when turnover rose by 44.5% and broadcasting revenue reached €88.37m. Approximately 87.2% of that year's turnover increase is accounted for by the rise in broadcasting revenue. European competition participation provides relevant sporting context, but the available observations do not establish the causal contribution of each competition.
+
+Commercial income increased from €5.62m to €11.12m, advertising from €2.42m to €4.08m, and membership and season-ticket income reached €10.47m in the final season. These sources grew but did not remove the concentration risk: broadcasting still represented 75.4% of final-season turnover (and approximately 75.4% on average across the five years).
+
+![Original Power BI revenue breakdown for Club 5.](club5-revenue.png)
+
+### Club 7: category-sensitive turnover
+
+The first relegation coincided with an 83.0% reduction in turnover, from €71.10m to €12.11m. After returning to the first division, turnover recovered to €56.86m, before falling by another 69.0% in 2023/24. Across the four intervals, CAGR was −29.7%, but the individual seasonal changes are more informative than that smoothed rate.
+
+Between 2022/23 and 2023/24, broadcasting income dropped from €37.44m to €7.75m, accounting for approximately 77.1% of the total decline in turnover. Broadcasting's share fell to 44.8%. **A lower dependence ratio does not necessarily mean better diversification:** here the numerator collapsed rather than other sources replacing it sufficiently.
+
+![Original Power BI revenue breakdown for Club 7.](club7-revenue.png)
+
+Relegation support amounted to €22.57m in 2020/21 and €11.68m in 2023/24. These amounts belong to other income, not INCN. The final-season support represented around 83% of other income; even with it, EBITDA before transfers was −€15.13m. Support payments cushion the shock, but they do not establish a sustainable operating model.
+
+## Cost structure and financial flexibility
+
+![Squad expenditure as a percentage of turnover. The 100% reference indicates where squad expenditure equals net turnover, not a regulatory threshold.](squad-cost-pressure.png)
+
+Club 5's squad expenditure increased from €43.80m to €67.42m (53.9%), but turnover grew faster. Its squad expenditure-to-turnover ratio therefore improved from 77.6% to 57.5%. The average ratio was 72.9%. However, other operating expenses more than doubled (from €15.17m to €31.83m), as did non-sporting personnel expenses (from €3.86m to €8.25m). These commitments deserve attention, especially if broadcasting income falls in a future season.
+
+![Original Power BI expense breakdown for Club 5. Expenses are shown with their accounting signs.](club5-expenses.png)
+
+Club 7 reduced squad expenditure from €38.91m to €26.01m after the second relegation (−33.2%), while turnover fell by 69.0%. The final-season squad expenditure alone equalled 150.1% of turnover, before considering amortization and other costs. Non-sporting personnel expenses remained around €6.5m in the last two seasons despite the revenue shock. The club showed an ability to cut squad costs, but insufficient flexibility to match the pace of revenue contraction.
+
+![Original Power BI expense breakdown for Club 7.](club7-expenses.png)
+
+The approximate CPD ratio averages 74.4% for Club 5 and 115.3% for Club 7. It is a broader measure of sporting cost pressure that includes player amortization and net transfer results in its definition. It should be read alongside the simpler squad expenditure ratio, especially because transfer results can be volatile.
+
+## Profitability: separating the business from player transfers
+
+![Analytical EBIT with and without net player-transfer results. Both panels use the same vertical scale.](transfer-profitability.png)
+
+Neither club achieved positive EBIT excluding transfers in any of the five seasons. This means that EBITDA before transfers was insufficient to cover total amortization under the analytical definition used in this case, even in seasons when EBITDA itself was positive.
+
+| Five-season average (€m) | Club 5 | Club 7 |
+|---|---:|---:|
+| EBIT excluding transfers | −17.66 | −18.16 |
+| Normalized EBIT including transfers | −1.50 | −9.65 |
+| Seasons with positive normalized EBIT | 3 of 5 | 1 of 5 |
+
+**Club 5, 2022/23:** EBITDA before transfers of −€12.11m was offset by a net transfer result of +€33.62m. EBITDA after transfers reached +€21.51m; after total amortization, normalized EBIT was +€3.01m. In 2023/24, EBITDA before transfers recovered to +€13.53m, but amortization of €17.66m still left EBIT excluding transfers at −€4.13m. A net transfer result of approximately €5.00m moved normalized EBIT slightly above zero (+€0.88m).
+
+**Club 7, 2023/24:** EBITDA before transfers was −€15.13m. A positive net transfer result of €13.06m reduced the deficit, but EBITDA after transfers remained −€2.07m. Total amortization of €10.18m brought normalized EBIT to −€12.25m. Transfers were financially important, but not enough to restore profitability.
+
+The normalized EBIT is deliberately defined for the analysis. It is not identical to the full accounting EBIT reported in the workbook, which includes additional items. Transfer results represent accounting gains and losses, not necessarily cash collected from sales.
+
+## Net income and final-season comparison
+
+![Net income across the five seasons, recalculated from the workbook.](net-income-comparison.png)
+
+Club 5 achieved positive net income in three seasons, with cumulative losses of only €0.33m. Club 7 posted four consecutive losses after 2019/20 and accumulated a loss of €42.48m. Its net loss narrowed in 2023/24 even as EBITDA before transfers worsened, illustrating why net income alone is insufficient to evaluate the underlying business.
 
 | Indicator | Club 5 | Club 7 |
 |---|---:|---:|
-| Mean annual net turnover | €79.23m | €42.65m |
-| Compound annual revenue growth | +20.1% | −29.7% |
-| Mean broadcasting share | 75.4% | 66.0% |
-| Mean annual squad cost / turnover ratio | 72.9% | 122.3% |
-| Cumulative net income | −€0.33m | −€42.48m |
+| **Five-season averages** | | |
+| Annual net turnover | €79.23m | €42.65m |
+| Annual broadcasting share | 75.4% | 66.0% |
+| Annual squad expenditure / INCN | 72.9% | 122.3% |
+| Cumulative net income (five-season total) | −€0.33m | −€42.48m |
+| **2023/24 indicators** | | |
+| Sporting category | First | Second |
+| Net turnover | €117.20m | €17.32m |
+| Annual turnover growth | +44.5% | −69.0% |
+| Broadcasting share | 75.4% | 44.8% |
+| Squad expenditure / INCN | 57.5% | 150.1% |
+| Approximate CPD ratio | 66.5% | 110.6% |
+| EBITDA margin before transfers | +11.5% | −87.4% |
+| Net transfer result / INCN | +4.3% | +75.4% |
+| Normalized EBIT margin | +0.7% | −70.7% |
+| Net income | +€0.87m | −€10.05m |
 
-![Net income comparison — chart from the original presentation.](cover.png)
+## Strategic recommendations
 
-## Executive findings
+| Club 5 — growth with recurring profitability risk | Club 7 — revenue shocks and cost rigidity |
+|---|---|
+| Diversify income through sponsorship, memberships and commercial activities. | Develop separate first- and second-division budgets with conservative revenue assumptions. |
+| Monitor recurring expenses and avoid converting exceptional income into permanent commitments. | Review structural costs and evaluate wage structures that can adapt to sporting category, subject to contractual obligations. |
+| Manage squad spending and player amortization jointly to reduce reliance on transfer gains. | Plan recruitment, player amortization and transfer activity around sustainable operating resources. |
+| Stress-test budgets under lower broadcasting and European competition income. | Treat relegation support as non-permanent and strengthen commercial revenue sources. |
 
-**Club 5:** sustained top-tier participation and growing revenue, but substantial broadcasting dependence and negative EBIT excluding transfers in all five seasons. Recommendations include revenue diversification and controlling recurring costs.
+For an annual club monitoring process, I would prioritize revenue concentration, the relationship between expenditure and revenue changes, operating results before transfers, and persistent negative normalized EBIT. Rather than judging clubs by one indicator, the dashboard supports interpretation across financial and sporting dimensions.
 
-**Club 7:** relegation-related revenue volatility and limited cost flexibility. Recommendations include category-adjustable contracts, structural cost review and scenario planning.
+## Artificial intelligence and annual reporting
 
-Neither club achieved positive EBIT excluding transfers in any of the five seasons. Liquidity and debt were not assessed because balance-sheet data were unavailable. The approximate squad-cost indicator is not an official LALIGA regulatory limit.
+### Implemented: AI-assisted technical review
 
-## Artificial intelligence and scalability
+I used ChatGPT to review the Power Query M transformations and identify a scalability issue: financial amounts were initially typed through a fixed list of season columns. The suggested change was to apply numeric conversion to the single amount column **after** unpivoting. I implemented the change while retaining the existing query dependencies. AI supported technical review; it did not replace my economic analysis or independently validate the accounts.
 
-ChatGPT was used as a technical assistant to review Power Query transformations. A fixed list of season-specific type conversions was replaced by numeric conversion after unpivoting, supporting future annual updates. The change was applied in Power Query.
+### Proposed: an annual financial early-warning workflow
 
-An AI-assisted financial alert workflow was proposed as a future extension, with numerical rules, human verification and safeguards for confidentiality. It was not implemented as part of this prototype.
+1. The analyst refreshes the source, runs quality checks and updates Power BI.
+2. Numerical rules identify unusual movements or recurring imbalances (e.g., turnover decline above 30%, squad expenditure above 100% of turnover, or negative EBIT excluding transfers for three consecutive seasons).
+3. An approved AI tool receives a structured summary of the indicators and flags, proposes explanations and drafts an initial report.
+4. An analyst checks the explanations against the source accounts and sporting context before issuing recommendations.
+
+The proposed thresholds are illustrative analytical triggers, not regulatory limits. The AI-assisted alert system was not implemented as part of this prototype. Confidentiality, false positives and unsupported causal explanations require human supervision.
+
+## Scope and limitations
+
+This is a descriptive comparative case using two fictional clubs and five seasons, not a causal or forecasting study. Other sporting and commercial factors, including the unusual context of 2019/20 and 2020/21, may contribute to the observed changes. The approximate CPD ratio is not LALIGA's official squad-cost limit. No balance sheet or cash-flow statement was available; profitability is therefore not evidence of liquidity, indebtedness or solvency.
 
 ## Project materials
-
-The charts above are extracts from the original presentation. The following project deliverables are available for download:
 
 - [Editable Power BI dashboard (.pbix)](dashboard.pbix)
 - [Executive presentation (.pptx)](presentation.pptx)
 - [Technical annex (.docx)](technical-annex.docx)
 
-The dashboard can be opened in Power BI Desktop. Refreshing the source may require updating its local file connection. The original case brief and supplied workbook are not included.
+The dashboard contains three report pages (economic evolution, profitability and transfers, and strategic comparison). It can be opened in Power BI Desktop; refreshing the source may require updating its local file connection. The original case brief, raw workbook and private presentation notes are not included in this page's downloads.
 
+*Source: fictional financial workbook supplied for the LALIGA practical case, original Power BI presentation and technical annex, and the author's economic analysis notes. Comparative charts have been recalculated from the workbook for this portfolio adaptation.*

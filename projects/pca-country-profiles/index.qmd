@@ -1,0 +1,70 @@
+---
+title: Principal Component Analysis in Python
+description: Dimensionality reduction of country-level numeric profiles using NumPy
+  and scikit-learn, with a manual implementation check.
+author: Amalia Huggias Henche
+categories:
+- Python
+- Statistics
+- PCA
+- Multivariate Analysis
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+---
+
+## Objective and data
+
+Can seven correlated numerical variables describing countries be represented by only two dimensions without losing most of the variation? The supplied academic file `women_track_records.csv` contains 55 country observations, one identifier (`COUNTRY`) and seven numerical variables (X1–X7). The coursework does not provide a data dictionary or measurement units; conclusions are about relative profiles, not athletic performance rankings or current national statistics.
+
+One row contains a missing entry and is removed, leaving 54 complete profiles. Each variable is centred and divided by its sample standard deviation so that differences in units do not dominate the analysis. All pairwise correlations are positive (0.498–0.884); X1 and X2 are most strongly correlated.
+
+## Two implementations
+
+For the standardized matrix $Z$, calculate $R=Z^\top Z/(n-1)$ and its eigenvectors. The principal component scores are $ZV_k$, where $V_k$ contains the first $k$ eigenvectors. Compare this with scikit-learn, allowing for arbitrary signs of eigenvectors.
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.decomposition import PCA
+raw = pd.read_csv("women_track_records.csv").dropna()
+x = raw.select_dtypes(include="number")
+z = (x - x.mean()) / x.std(ddof=1)
+values, vectors = np.linalg.eigh(z.cov())
+order = np.argsort(values)[::-1]
+values, vectors = values[order], vectors[:, order]
+manual = z.to_numpy() @ vectors[:, :2]
+pca = PCA(n_components=2).fit(z)
+scores = pca.transform(z)
+signs = np.sign((manual * scores).sum(axis=0))
+assert np.allclose(manual, scores * signs)
+```
+
+## Results
+
+| Component | Explained variance | Cumulative |
+|---|---:|---:|
+| PC1 | 72.46% | 72.46% |
+| PC2 | 8.53% | 80.99% |
+| PC3 | 6.33% | 87.32% |
+| PC4 | 5.23% | 92.55% |
+| PC5 | 3.82% | 96.36% |
+| PC6 | 2.00% | 98.36% |
+| PC7 | 1.64% | 100% |
+
+![Explained variance based on the saved numerical results.](cover.png)
+
+![Original two-dimensional country scores.](scores.png)
+
+The first axis has positive and similarly sized coefficients across all seven variables: Western Samoa and Cook Islands lie toward the high end, while Czechoslovakia lies toward the low end. The second axis contrasts X1–X3 with X4–X7, especially X5. Denmark has a notably negative PC2 and near-zero PC1, indicating an unusual relative profile, not simply a high or low overall score. Countries cluster visually near the centre, but there are no clear discrete groups. Czechoslovakia has an X6 value 4.86 standard deviations below the mean, warranting a sensitivity analysis rather than automatic deletion.
+
+## Conclusions and limitations
+
+Two components retain roughly 81% of standardized variation and the manual and library implementations agree up to sign. This supports a compact representation for exploratory comparison, visualization or a later clustering model. It does not establish latent causal factors, nor is 81% a measure of predictive accuracy. The missing data, outlier and unknown variable definitions limit substantive interpretation; an improved project would obtain the data dictionary and compare robust or leave-one-out PCA. Original historical country labels are preserved.
+
+*Source: MSc Python coursework. The original CSV is not included in the materials received; results are preserved from the PDF and the code above documents the method, not a fresh execution.*

@@ -1,0 +1,64 @@
+---
+title: Spatial Analysis of Red-Legged Partridge Records
+description: GBIF occurrence data, geospatial quality control, 25 km grids and Moran’s
+  I in mainland Spain.
+author: Amalia Huggias Henche
+categories:
+- R
+- Spatial Statistics
+- GIS
+- Ecology
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+---
+
+## Objective
+
+Identify how reported occurrences of red-legged partridge (*Alectoris rufa*) vary across mainland Spain during January–March 2023 and assess whether neighbouring cells tend to have similar recording intensity. The workflow demonstrates reproducible spatial data preparation, mapping and exploratory inference in R, with export for QGIS.
+
+## Data quality and workflow
+
+The saved GBIF query returned 6,353 records. Quality control checked coordinates, years, unique GBIF keys and coordinate uncertainty. Five records with known uncertainty exceeding 5 km were removed, leaving 6,348; 5,574 (87.8%) have no declared positional uncertainty. After spatial clipping using the largest Spanish polygon from Natural Earth, 5,802 records remained. All were assigned to one grid cell. One source contributes 5,441 of the cleaned records (85.7%), a major source of potential coverage bias.
+
+| Stage | Records |
+|---|---:|
+| GBIF query | 6,353 |
+| After quality filters | 6,348 |
+| Mainland Spain and assigned to grid | 5,802 |
+
+Coordinates are projected from WGS84 to ETRS89 / LAEA Europe (EPSG:3035) for meaningful area calculations. A 25 × 25 km grid is clipped to the mainland boundary. Counts are normalized by actual cell area to obtain records per 100 km²; cells below 500 km² are excluded from the density map and spatial test to avoid unstable border ratios.
+
+![Original aggregated occurrence map.](cover.png)
+
+![Original area-normalized recording intensity map. Grey cells are excluded by area, not absence.](density.png)
+
+## Spatial autocorrelation
+
+A queen neighbourhood includes cells sharing a side or vertex, with row-standardized weights. Moran’s $I$ compares centred values in neighbouring cells; the analysis uses $z=\log(1+\text{records per 100 km}^2)$ to limit extreme values while preserving zeros.
+
+```r
+library(spdep)
+nb <- poly2nb(analisis, queen = TRUE)
+w <- nb2listw(nb, style = "W", zero.policy = TRUE)
+set.seed(2026)
+moran.mc(analisis$z, w, nsim = 999,
+         alternative = "two.sided", zero.policy = TRUE)
+```
+
+The observed Moran’s I is 0.35713 with rank 1,000 among 999 permutations plus the observed value. The printed extremely small p-value is not supported by the simulation resolution. Using the usual plus-one convention, the upper-tail estimate is 0.001 (0.002 if doubled for equal tails). This supports positive spatial association under exchangeability, not the exact printed p-value. No isolated cells were reported.
+
+![Original Moran scatterplot.](moran.png)
+
+## Conclusions and limitations
+
+The maps show concentrations in parts of central Spain, the western interior and Andalusia, with some southwestern cells approaching 250 records. Northern and other areas have many low-count cells. The pattern persists after area normalization, and nearby cells tend to have similar recording intensity. However, opportunistic sampling, unequal source coverage, unknown positional precision and unrecorded effort can generate this pattern. Zero records do not imply absence, and high recording intensity is not population density. A systematic survey should record effort, habitat and detection histories, and repeat the spatial analysis at alternative grid sizes and neighbourhood definitions.
+
+## Reproducibility and attribution
+
+[Original R workflow](analysis.R) covers acquisition, filtering, mapping, spatial testing and aggregate GeoPackage/CSV export for QGIS. Export files and the original GBIF snapshot were not supplied; rerunning the query can change results. The aggregate figures come from the supplied rendered analysis, not a new download. [GBIF species search](https://www.gbif.org/species/search?q=Alectoris%20rufa) · [rgbif documentation](https://docs.ropensci.org/rgbif/) · [Natural Earth](https://www.naturalearthdata.com/). Raw coordinates are not distributed. Before public release, obtain a GBIF download DOI and confirm dataset-level attribution and license conditions, particularly for CC BY-NC records.

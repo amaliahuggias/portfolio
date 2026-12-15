@@ -1,0 +1,62 @@
+---
+title: Survey Sampling for Hard-to-Reach Populations
+description: Critical assessment of respondent-driven sampling and verification of
+  published weighted estimates in Nairobi.
+author: Amalia Huggias Henche
+categories:
+- Statistics
+- Survey Sampling
+- Public Policy
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+---
+
+## Question and context
+
+How can a survey reach young adults who may be missed by conventional school or household sampling, and how does recruitment through social networks change estimated prevalence? This project is a methodological review and partial replication of Jennings Mayo-Wilson et al. (2020), not original fieldwork.
+
+The study recruited Kenyan residents aged 18–22 in Korogocho and Kawangware, Nairobi, in April 2017. Its analytical sample comprised 350 participants, 175 per settlement, after exclusions. Twenty initial seeds were selected purposively, three unsuccessful seeds replaced, and respondents could recruit up to three eligible contacts using numbered coupons. Recruitment reached six waves and the target within eight days; 327 of 365 coupons were returned.
+
+## Estimation strategy
+
+Participants with more eligible contacts are more likely to be reached. The Volz–Heckathorn (RDS-II) estimator approximates relative inclusion probabilities using reported network sizes $d_i$:
+
+$$\widehat P_{RDS-II}=\frac{\sum_i y_i/d_i}{\sum_i 1/d_i}.$$
+
+This is a Hájek-type ratio estimator rather than an exactly design-unbiased Horvitz–Thompson estimator. The original study obtained weights in RDSAT and analyzed prevalence in STATA. In my coursework, I checked selected published estimates using the public microdata and supplied `sampling_weights`. Six of 356 records had no survey data, leaving 350, and one education response was excluded from the education denominator.
+
+```r
+# For a binary indicator and supplied sampling weights:
+valid <- !is.na(y) & !is.na(w)
+mean(y[valid])
+sum(w[valid] * y[valid]) / sum(w[valid])
+```
+
+## Results
+
+| Characteristic | Unweighted | Weighted | Published (rounded) |
+|---|---:|---:|---:|
+| Primary education | 49.28% | 52.09% | 52% |
+| Secondary education or higher | 49.86% | 47.14% | 47% |
+| Unemployed in last seven days | 63.71% | 68.17% | 68% |
+
+![Unweighted and weighted estimates reported in the coursework.](cover.png)
+
+All three weighted estimates agree with the publication after rounding. In particular, adjustment increases the unemployment estimate by 4.46 percentage points. This changes the substantive picture of employment disadvantage in the sample; it does not prove that the weighted estimate is closer to the unknown population value. The supplied weights sum to approximately 350 but are not exactly reproduced by normalizing the inverse of `NetworkSize`. This is a verification of reported estimates, not a reconstruction of the entire weighting algorithm.
+
+## Conclusions and limitations
+
+Network recruitment was operationally effective in reaching the target quickly and beyond formal institutions. However, isolated individuals can be excluded, network sizes may be misreported (around 9% could not quantify them), recruitment may be selective, and women entered more slowly in one settlement. The study also prevented duplicate records, departing from theoretical sampling with replacement. These issues matter for public-sector surveys: assess coverage, recruitment patterns, weighting sensitivity and uncertainty before using prevalence estimates to allocate resources. No individual sensitive data are reproduced here.
+
+## Sources
+
+- Jennings Mayo-Wilson et al. (2020), *PLOS ONE*, 15(4), e0231248: [Article](https://doi.org/10.1371/journal.pone.0231248).
+- Jennings Mayo-Wilson (2019), [RDS Dataset Kenya, v1](https://doi.org/10.17632/xdk2frn44k.1).
+
+*Source: MSc coursework, December 2026. Only aggregate results are included.*

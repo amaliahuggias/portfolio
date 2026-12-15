@@ -1,0 +1,71 @@
+---
+title: Wildlife Count Modelling with GLM and GLMM
+description: Poisson and negative binomial models for repeated salamander counts at
+  mining-affected and unaffected streams.
+author: Amalia Huggias Henche
+categories:
+- Statistics
+- R
+- GLM
+- GLMM
+- Ecology
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+---
+
+## Research question
+
+Are observed salamander counts lower at mining-affected streams, and does accounting for repeated visits and overdispersion change the statistical model? This ecological case study uses the `Salamanders` data distributed with `glmmTMB` (Price et al., 2015).
+
+## Dataset and design
+
+All 644 records were retained: 23 sites (12 unaffected, 11 affected), four visits and seven species/life-stage categories. The exposure is defined at site level, so 644 records are not 644 independent exposures. Counts of zero are retained; they are valid observations, not missing data. The analysis models observed counts rather than true abundance because detection probability and observation effort are not separately estimated.
+
+![Observed counts by species and mining condition, original analysis.](counts.png)
+
+## Model development
+
+The baseline Poisson GLM uses a log link with mining status, species and visit as predictors. A site-specific random intercept accounts for repeated measurements in the mixed models. The negative binomial NB2 model additionally allows variance to exceed the mean, $\operatorname{Var}(Y\mid b)=\mu+\mu^2/\theta$.
+
+```r
+library(glmmTMB)
+data(Salamanders, package = "glmmTMB")
+d <- transform(Salamanders, visita = factor(sample),
+               mined = relevel(factor(mined), ref = "no"))
+m0 <- glm(count ~ mined + spp + visita, poisson, data = d)
+m1 <- glmmTMB(count ~ mined + spp + visita + (1|site),
+              family = poisson, data = d)
+m2 <- glmmTMB(count ~ mined + spp + visita + (1|site),
+              family = nbinom2, data = d)
+AIC(m0, m1, m2)
+```
+
+| Model | AIC | Converged |
+|---|---:|---|
+| Poisson GLM | 2045.46 | Yes |
+| Poisson GLMM | 1958.66 | Yes |
+| Negative binomial GLMM (NB2) | 1676.96 | Yes |
+
+![Comparison of model fit using reported AIC.](cover.png)
+
+DHARMa residual simulation identifies substantial overdispersion in the baseline Poisson GLM (dispersion 3.8345, p < 2.2e−16). For NB2, dispersion is 0.96044 (p = 0.936), residual uniformity p = 0.5656 and zero-inflation test p = 0.348. These checks do not prove the assumptions, but support the NB2 specification over Poisson for these observations. No extra zero-inflation component is added solely because zeros are frequent.
+
+## Estimated association
+
+The NB2 mining coefficient is −2.264. Exponentiating gives an adjusted count ratio of 0.104 (95% Wald CI 0.060–0.181), equivalent to an estimated 89.6% lower conditional mean count in affected sites, holding species, visit and random-intercept value fixed. A separate mixed logistic model of `count > 0` gives an odds ratio of 0.067 for mining; this concerns odds of observed detection, not a probability ratio or occupancy estimate.
+
+![Original conditional mean predictions; intervals describe the mean, not future individual counts.](predictions.png)
+
+## Conclusions and application
+
+The observed counts at mining-affected sites are substantially lower after adjusting for visit and species. The negative binomial mixed model better accommodates the variability in the dataset, and the difference is not merely an artifact of selecting a Poisson model. However, the study is observational: habitat or site-level confounders may account for some association. This is not a causal estimate of mining damage. A monitoring program could balance visits, record effort and habitat, and use site-level validation; occupancy models would be required to explicitly separate detection from presence. A follow-up should also check species-specific mining interactions.
+
+## Reproducibility
+
+[Download original analysis code (R)](analysis.R). Data are available through the R package. [Dataset documentation](https://glmmtmb.github.io/glmmTMB/reference/Salamanders.html). The published page reports the saved analysis; source code is provided separately and is not executed during website rendering.

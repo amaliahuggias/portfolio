@@ -1,0 +1,91 @@
+---
+title: Flight Delay Analytics with Pandas and Polars
+description: Data cleaning, carrier-level performance indicators and a controlled
+  eager/lazy processing benchmark on 2013 NYC flights.
+author: Amalia Huggias Henche
+categories:
+- Python
+- Data Analytics
+- ETL
+- Polars
+- Pandas
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+---
+
+## Business question
+
+How do arrival-delay patterns differ by airline, and can a tabular data pipeline compute equivalent results more efficiently using Polars? This case study uses `nycflights13::flights`, a dataset of 336,776 departures from New York City in 2013 with 19 variables.
+
+## Data preparation and indicators
+
+Only the carrier and arrival delay (minutes) are required. Of 336,776 rows, 9,430 have missing arrival delays (2.80%); the analysis retains 327,346. Missing delay does not mean zero delay and may be related to cancelled or diverted flights. A delayed flight is defined here as arriving more than 15 minutes late. There are 77,630 such flights, 23.71% of flights with known arrival delay. Grouped indicators are count, mean, standard deviation and delay share.
+
+```python
+import polars as pl
+
+def summarize(frame):
+    return (frame.select("carrier", "arr_delay")
+            .drop_nulls(subset=["arr_delay"])
+            .with_columns((pl.col("arr_delay") > 15).alias("late"))
+            .group_by("carrier")
+            .agg(pl.len().alias("n"),
+                 pl.col("arr_delay").mean().alias("mean_delay"),
+                 pl.col("arr_delay").std().alias("sd_delay"),
+                 (100*pl.col("late").mean()).alias("late_pct"))
+            .sort("carrier"))
+
+eager = summarize(pl.read_csv("flights.csv"))
+lazy = summarize(pl.scan_csv("flights.csv")).collect()
+```
+
+## Operational findings
+
+![Delay share by carrier (original reported aggregates).](cover.png)
+
+| Carrier | Valid flights | Mean delay (min) | SD (min) | Late share |
+|---|---:|---:|---:|---:|
+| F9 | 681 | 21.92 | 61.65 | 37.30% |
+| FL | 3,175 | 20.12 | 54.09 | 33.54% |
+| YV | 544 | 15.56 | 52.92 | 31.43% |
+| EV | 51,108 | 15.80 | 49.86 | 31.36% |
+| MQ | 25,037 | 10.77 | 43.17 | 27.07% |
+| B6 | 54,049 | 9.46 | 42.84 | 26.11% |
+| 9E | 17,294 | 7.38 | 50.09 | 24.92% |
+| WN | 12,044 | 9.65 | 46.88 | 24.86% |
+| OO | 29 | 11.93 | 48.58 | 24.14% |
+| UA | 57,782 | 3.56 | 40.98 | 21.79% |
+| AA | 31,947 | 0.36 | 42.52 | 18.79% |
+| DL | 47,658 | 1.64 | 44.40 | 18.23% |
+| VX | 5,116 | 1.76 | 49.97 | 18.06% |
+| US | 19,831 | 2.13 | 33.07 | 17.95% |
+| AS | 709 | -9.93 | 36.48 | 14.39% |
+| HA | 342 | -6.92 | 75.13 | 12.57% |
+
+F9 has the largest delay share and mean delay, while AS and HA arrive early on average. However HA has the highest delay standard deviation (75.13 minutes), and OO has just 29 valid flights. The sample sizes and variability differ greatly. A manager prioritizing disruption volume should consider EV, which has a far greater flight volume than F9; multiplying delay shares by volumes gives a different picture from ranking by rates alone. These are descriptive comparisons, not evidence that the carrier causes the delay. Route mix, weather, airport and departure time may confound them.
+
+## Benchmark
+
+The coursework compared identical column selection and aggregation in Pandas and Polars, verified output equivalence with `assert_frame_equal`, and timed five repetitions per method using median elapsed time. Lazy evaluation builds an optimized query before execution, allowing projection and filter pushdown.
+
+| Implementation | Median seconds | Speed-up vs. Pandas |
+|---|---:|---:|
+| Pandas | 0.2010 | 1.00× |
+| Polars eager | 0.0345 | 5.83× |
+| Polars lazy | 0.0218 | 9.21× |
+
+![Reported median benchmark timings.](benchmark.png)
+
+## Conclusions and limitations
+
+The two operational indicators distinguish frequent delays from average delay severity. Carrier comparisons should be stratified by route and operating conditions before drawing performance conclusions; missing arrival outcomes should also be investigated. On the original machine and task, Polars lazy achieved the fastest median time while maintaining equivalent results. This is evidence for this workload, not a universal speed guarantee. A production benchmark should record versions, hardware, cache state and memory use, and test larger files and alternative formats.
+
+## Reproducibility
+
+Dataset: [nycflights13](https://cran.r-project.org/package=nycflights13). In R, `write.csv(nycflights13::flights, "flights.csv", row.names=FALSE, na="")` creates the source file for the Python workflow. [Reproduction script](analysis.py) contains the same metrics and benchmark structure. It is not executed during website generation; the timings on this page are from the supplied original report.
