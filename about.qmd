@@ -1,0 +1,119 @@
+
+---
+title: "About me"
+subtitle: "Academic background, professional experience and technical skills"
+toc: true
+---
+
+## Professional profile
+
+I am a Mathematics graduate and a Master's student in
+Applied Statistics, with professional experience in
+artificial intelligence, automation and data-driven
+solutions.
+
+My background combines mathematical foundations,
+statistical modelling and software development, with
+a particular interest in solving real-world problems
+through data analysis.
+
+## Education
+
+### MSc in Applied Statistics
+
+**University of Granada | 2026–2027**
+
+Main areas of study:
+
+- Generalized Linear Models
+- Multivariate Statistical Analysis
+- Statistical Inference
+- Sampling Methods
+- Statistical Computing
+- Predictive Modelling
+
+**Master's thesis:** Age-period-cohort models with
+applications in insurance.
+
+### BSc in Mathematics
+
+**University of Seville | 2022–2026**
+
+Academic background in mathematics, statistical
+modelling, numerical methods and computational techniques.
+
+**Bachelor's thesis:** Diffusion models applied to
+tabular data (TabDDPM).
+
+## Professional experience
+
+### NTT DATA Spain
+
+**Internship | February – August 2026**
+
+IT Architecture, Artificial Intelligence and Automation.
+
+- Data processing and transformation using Python.
+- Development of RAG architectures.
+- Vector databases and embeddings.
+- Model Context Protocol (MCP) integration.
+- Workflow automation.
+- Dashboard development and data visualization.
+- API integration and data extraction.
+- Backend development with Spring Boot.
+
+## Technical skills
+
+### Statistical methods
+
+- Regression analysis
+- Generalized linear models
+- Multivariate analysis
+- Statistical inference
+- Analysis of variance
+- Predictive model evaluation
+
+### Programming languages
+
+- R
+- Python
+- MATLAB
+- Java
+
+### Data Science and Artificial Intelligence
+
+- NumPy
+- Pandas
+- Scikit-learn
+- Machine Learning
+- Deep Learning
+- RAG and MCP
+- ETL
+
+### Business Intelligence and tools
+
+- Power BI
+- Power Query
+- Excel
+- Quarto
+- Git
+- Elasticsearch
+- Postman
+
+## Languages
+
+| Language | Level |
+|----------|-------|
+| Spanish  | Native |
+| English  | B2 |
+| German   | B2 |
+
+## Certifications and additional training
+
+- Advanced Excel — Santander Open Academy
+- Advanced Power BI — Santander Open Academy
+- Spring Boot 4 and Spring Framework — Udemy
+
+## Curriculum Vitae
+
+[Download my CV (PDF)](documents/CV.pdf){.btn .btn-primary}

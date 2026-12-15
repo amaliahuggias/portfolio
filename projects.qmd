@@ -1,0 +1,20 @@
+
+---
+title: "Projects"
+subtitle: "Statistics, Data Science and Artificial Intelligence"
+toc: false
+listing:
+  contents: projects
+  type: grid
+  grid-columns: 3
+  sort: "title"
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  fields: [image, title, description, categories]
+  page-size: 12
+---
+
+A selection of my academic and personal projects
+in statistical modelling, data analysis, machine
+learning and artificial intelligence.

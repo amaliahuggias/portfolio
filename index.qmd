@@ -1,0 +1,53 @@
+
+---
+title: "Amalia Huggias Henche"
+image: images/profile.jpg
+about:
+  template: trestles
+  image-shape: round
+  image-width: 17em
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/
+    - icon: file-earmark-pdf
+      text: Download CV
+      href: documents/CV.pdf
+toc: false
+---
+
+### Mathematics · Applied Statistics · Data Science
+
+I am a Mathematics graduate from the University of Seville,
+currently pursuing a Master's degree in Applied Statistics
+at the University of Granada.
+
+My professional and academic interests focus on statistical
+modelling, data science, machine learning and artificial
+intelligence.
+
+I have professional experience at NTT DATA, where I worked
+on artificial intelligence, automation, data processing
+and visualization.
+
+I am particularly interested in applying mathematical
+and statistical methods to solve real-world problems
+and support data-driven decision-making.
+
+## Research and professional interests
+
+- Statistical Modelling and Inference
+- Multivariate Data Analysis
+- Predictive Analytics
+- Machine Learning and Deep Learning
+- Artificial Intelligence
+- Business Intelligence
+
+## Explore my work
+
+[View my projects](projects.qmd){.btn .btn-primary}
+
+[More about me](about.qmd){.btn .btn-outline-primary}

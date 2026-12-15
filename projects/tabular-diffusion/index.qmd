@@ -1,0 +1,70 @@
+---
+title: "Generative Models for Tabular Data"
+description: "Mathematical foundations of diffusion models and empirical replication of TabDDPM for synthetic tabular data."
+image: churn-loss.png
+categories: [Deep Learning, Statistics, Generative AI, Python]
+author: "Amalia Huggias Henche"
+toc: true
+---
+
+## Project overview
+
+Bachelor's thesis in Mathematics, University of Seville (2026). Supervised by Miguel Ángel Gutiérrez Naranjo.
+
+This research studies how diffusion models can generate synthetic tabular data containing both continuous and categorical variables, with potential applications in healthcare and financial analytics.
+
+## Mathematical methodology
+
+- Markov chains, multivariate Gaussian distributions and stochastic processes.
+- Kullback–Leibler divergence, variational inference and the evidence lower bound (ELBO).
+- Forward and reverse diffusion processes and neural network training.
+- TabDDPM: Gaussian diffusion for numerical features and multinomial diffusion for categorical features.
+
+![Conceptual illustration of forward Gaussian diffusion, generated for this portfolio; not an experimental result from the thesis.](cover.png)
+
+## Empirical replication
+
+The thesis reports an independent replication experiment using the Machine Learning Efficiency (MLE) framework on the Diabetes and Churn2 datasets. It also reviews a published biomedical application involving lung cancer; that application is not an original experiment of this project.
+
+| Reported metric | Value |
+|---|---:|
+| Overall predictive utility | 98.04% |
+| Average deviation from real-data model performance | 1.97% |
+| Discrepancy relative to the reference study | 0.0002 |
+
+These figures are reported in the thesis abstract. They describe the replication experiment, not universal model accuracy or a formal privacy guarantee.
+
+## Experimental results
+
+I used the official TabDDPM implementation to replicate the training, sampling and evaluation pipeline. Each dataset was trained for 30,000 iterations on CPU. Five classifiers were reported in the results tables, evaluated on held-out real data using macro F1-score.
+
+| Dataset | Synthetic records | Reported utility score |
+|---|---:|---:|
+| Diabetes | 500 | 97.60% |
+| Churn2 | 26,000 | 98.47% |
+
+![Diabetes training loss — original thesis, Figure 8.1.](diabetes-loss.png)
+
+![Churn2 training loss and Gaussian and multinomial components — original thesis, Figure 8.6.](churn-loss.png)
+
+### Test-set macro F1-score
+
+| Classifier | Diabetes real | Diabetes synthetic | Churn2 real | Churn2 synthetic |
+|---|---:|---:|---:|---:|
+| Decision Tree | 0.6623 | 0.6540 | 0.6913 | 0.6845 |
+| Linear Model | 0.7036 | 0.6399 | 0.5719 | 0.6163 |
+| MLP | 0.7544 | 0.7538 | 0.7412 | 0.7500 |
+| Random Forest | 0.7626 | 0.7603 | 0.7353 | 0.7373 |
+| CatBoost | 0.7849 | 0.7398 | 0.7403 | 0.7548 |
+
+Source: thesis Tables 8.1–8.4 and Section 8.3. The utility score is defined in the thesis as one minus the mean absolute difference in test macro F1, expressed as a percentage; it is not classification accuracy.
+
+## Research implications
+
+The results suggest that synthetic data can retain predictive utility in the studied settings. Formal differential privacy guarantees and broader validation remain avenues for future research.
+
+## Full thesis
+
+[Download full thesis (PDF, Spanish)](thesis.pdf){.btn .btn-primary}
+
+The full 89-page document includes the mathematical derivations, experimental results and bibliography. The original replication scripts are not included in this portfolio package.

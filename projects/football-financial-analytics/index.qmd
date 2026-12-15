@@ -1,0 +1,73 @@
+---
+title: "Football Financial Analytics"
+description: "Scalable Power BI dashboard and financial performance comparison of two fictional football clubs across five seasons."
+image: cover.png
+categories: [Sports Analytics, Business Intelligence, Power BI, DAX, ETL]
+author: "Amalia Huggias Henche"
+toc: true
+resources:
+  - dashboard.pbix
+  - presentation.pptx
+  - technical-annex.docx
+---
+
+## Project overview
+
+Independent practical case study based on a practical brief provided by LALIGA, using fictional financial data. The objective was to compare two clubs with contrasting sporting trajectories from 2019/20 to 2023/24 and design a repeatable annual reporting workflow.
+
+This is a simulated business case, not an official analysis of real clubs or a claim of employment by LALIGA.
+
+## Data preparation and modelling
+
+The workflow was developed in Excel, Power Query (M) and Power BI (DAX).
+
+1. Build a data dictionary distinguishing detailed line items from totals to avoid double counting.
+2. Separate financial records and sporting categories into different queries.
+3. Unpivot season columns, standardize labels and apply numeric types after reshaping.
+4. Join data on club and season, then enrich records with dictionary classifications.
+5. Build financial measures and a rolling filter for the five most recent seasons.
+
+Data-quality decisions were documented: conversion errors were replaced with zero as a technical imputation, while apparent inconsistencies in relegation support payments were retained for review. New items require classification and each refresh requires validation.
+
+## Dashboard and key indicators
+
+The dashboard tracks net turnover, revenue growth, broadcasting dependence, squad expenditure, EBITDA before transfers, transfer results, amortisation, EBIT and net income.
+
+![Club 5 revenue structure and evolution — original Power BI visualization from the presentation.](club5-revenue.png)
+
+![Club 7 revenue structure and evolution — original Power BI visualization from the presentation.](club7-revenue.png)
+
+| Indicator | Club 5 | Club 7 |
+|---|---:|---:|
+| Mean annual net turnover | €79.23m | €42.65m |
+| Compound annual revenue growth | +20.1% | −29.7% |
+| Mean broadcasting share | 75.4% | 66.0% |
+| Mean annual squad cost / turnover ratio | 72.9% | 122.3% |
+| Cumulative net income | −€0.33m | −€42.48m |
+
+![Net income comparison — chart from the original presentation.](cover.png)
+
+## Executive findings
+
+**Club 5:** sustained top-tier participation and growing revenue, but substantial broadcasting dependence and negative EBIT excluding transfers in all five seasons. Recommendations include revenue diversification and controlling recurring costs.
+
+**Club 7:** relegation-related revenue volatility and limited cost flexibility. Recommendations include category-adjustable contracts, structural cost review and scenario planning.
+
+Neither club achieved positive EBIT excluding transfers in any of the five seasons. Liquidity and debt were not assessed because balance-sheet data were unavailable. The approximate squad-cost indicator is not an official LALIGA regulatory limit.
+
+## Artificial intelligence and scalability
+
+ChatGPT was used as a technical assistant to review Power Query transformations. A fixed list of season-specific type conversions was replaced by numeric conversion after unpivoting, supporting future annual updates. The change was applied in Power Query.
+
+An AI-assisted financial alert workflow was proposed as a future extension, with numerical rules, human verification and safeguards for confidentiality. It was not implemented as part of this prototype.
+
+## Project materials
+
+The charts above are extracts from the original presentation. The following project deliverables are available for download:
+
+- [Editable Power BI dashboard (.pbix)](dashboard.pbix)
+- [Executive presentation (.pptx)](presentation.pptx)
+- [Technical annex (.docx)](technical-annex.docx)
+
+The dashboard can be opened in Power BI Desktop. Refreshing the source may require updating its local file connection. The original case brief and supplied workbook are not included.
+
