@@ -1,0 +1,88 @@
+---
+title: Modelización de recuentos de fauna con GLM y GLMM
+description: Modelos de Poisson y binomial negativa para recuentos repetidos de salamandras en arroyos afectados y no afectados
+  por minería.
+author: Amalia Huggias Henche
+categories:
+- Estadística
+- R
+- GLM
+- GLMM
+- Ecología
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+lightbox: true
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+## Pregunta de investigación
+
+¿Son menores los recuentos observados de salamandras en arroyos afectados por la minería? ¿Cambia el modelo estadístico al tener en cuenta las visitas repetidas y la sobredispersión? Este caso de estudio utiliza los datos `Salamanders` del paquete `glmmTMB` (Price et al., 2015).
+
+## Datos y diseño
+
+Se conservaron los 644 registros: 23 lugares de estudio (12 no afectados y 11 afectados), cuatro visitas y siete categorías de especie o estadio vital. La exposición se define por lugar, de modo que 644 registros no equivalen a 644 exposiciones independientes. Se conservan los ceros, que son observaciones válidas y no valores ausentes. Se modelizan los recuentos observados, no la abundancia real, porque no se estiman por separado la probabilidad de detección ni el esfuerzo de observación.
+
+![Recuentos observados según especie y presencia de actividad minera, análisis original.](counts.png){width=760px}
+
+## Desarrollo de los modelos
+
+El GLM de Poisson inicial utiliza enlace logarítmico y como predictores la condición minera, la especie y la visita. Los modelos mixtos incorporan un intercepto aleatorio por lugar para tener en cuenta las observaciones repetidas. El modelo binomial negativo NB2 permite además que la varianza supere la media, $\operatorname{Var}(Y\mid b)=\mu+\mu^2/\theta$.
+
+```r
+library(glmmTMB)
+data(Salamanders, package = "glmmTMB")
+d <- transform(Salamanders, visita = factor(sample),
+               mined = relevel(factor(mined), ref = "no"))
+m0 <- glm(count ~ mined + spp + visita, poisson, data = d)
+m1 <- glmmTMB(count ~ mined + spp + visita + (1|site),
+              family = poisson, data = d)
+m2 <- glmmTMB(count ~ mined + spp + visita + (1|site),
+              family = nbinom2, data = d)
+AIC(m0, m1, m2)
+```
+
+| Modelo | AIC | Convergencia |
+|---|---:|---|
+| GLM de Poisson | 2045,46 | Sí |
+| GLMM de Poisson | 1958,66 | Sí |
+| GLMM binomial negativo (NB2) | 1676,96 | Sí |
+
+![Comparación del ajuste mediante los valores de AIC obtenidos.](model-aic-comparison.png){width=620px}
+
+La simulación de residuos mediante DHARMa detecta una sobredispersión considerable en el GLM inicial (dispersión 3,8345; p < 2,2e−16). Para NB2, la dispersión es 0,96044 (p = 0,936), el contraste de uniformidad de residuos da p = 0,5656 y el de inflación de ceros p = 0,348. Estos diagnósticos no demuestran las hipótesis, pero apoyan NB2 frente a Poisson para estas observaciones. No se incorpora un componente de inflación de ceros únicamente por su elevada frecuencia.
+
+La primera comparación permite evaluar si las observaciones de un mismo lugar deben compartir un efecto aleatorio; la segunda estudia si la varianza condicional se describe adecuadamente con Poisson. El AIC disminuye en 86,80 al añadir el efecto de lugar y otros 281,70 al pasar a NB2. Junto con los diagnósticos, estas comparaciones muestran por qué el modelo de Poisson sencillo resulta insuficiente. Un AIC menor aporta evidencia relativa sobre el ajuste, no mide la precisión predictiva.
+
+## Asociación estimada
+
+El coeficiente de minería en NB2 es −2,264. Al exponenciarlo se obtiene una razón de recuentos ajustada de 0,104 (IC de Wald al 95 %: 0,060–0,181), equivalente a un recuento medio condicional estimado un 89,6 % menor en lugares afectados, manteniendo fijas la especie, la visita y el valor del intercepto aleatorio. Un modelo logístico mixto separado para `count > 0` estima una razón de momios de 0,067 para minería; se refiere a los momios de detección observada, no a una razón de probabilidades ni a una estimación de ocupación.
+
+![Predicciones originales de la media condicional; los intervalos corresponden a la media, no a futuros recuentos individuales.](predictions.png){width=760px}
+
+La razón de recuentos se interpreta más fácilmente que el coeficiente logarítmico: un recuento esperado hipotético de 10 en un lugar no afectado correspondería a aproximadamente 1,04 en un lugar afectado, con las mismas covariables y valor de efecto aleatorio. Es un ejemplo de la asociación multiplicativa ajustada, no una predicción para un lugar concreto.
+
+## Conclusiones y aplicación
+
+Los recuentos observados son sustancialmente menores en los lugares afectados tras ajustar por visita y especie. El modelo mixto binomial negativo recoge mejor la variabilidad de los datos y la diferencia no es únicamente consecuencia de haber seleccionado un modelo de Poisson. Sin embargo, el estudio es observacional: pueden intervenir características del hábitat u otros factores de confusión propios del lugar. No es una estimación causal del daño minero. Un programa de seguimiento podría equilibrar las visitas, registrar esfuerzo y hábitat y validar por lugares; se necesitarían modelos de ocupación para separar explícitamente detección y presencia. También convendría examinar interacciones entre minería y especie.
+
+## Reproducibilidad
+
+[Descargar código original del análisis (R)](analysis.R). Los datos están disponibles en el paquete de R. [Documentación del conjunto de datos](https://glmmtmb.github.io/glmmTMB/reference/Salamanders.html). La página recoge los resultados guardados; el código se facilita por separado y no se ejecuta al generar la web.
+
+### Guía de ejecución
+
+[Datos, dependencias e instrucciones](reproduction.txt). El conjunto de datos está incluido en `glmmTMB`; no se necesita ningún archivo privado. El procedimiento en R procede del trabajo académico original y se conservan los resultados obtenidos.
+
+
+*Las figuras y los archivos descargables se conservan en su idioma original.*

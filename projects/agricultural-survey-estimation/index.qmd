@@ -1,7 +1,7 @@
 ---
 title: Estimating Agricultural Production from a Sample
-description: Model-based survey estimation using weighted least squares, an auxiliary
-  area variable and the Brewer–Royall predictor.
+description: Model-based survey estimation using weighted least squares, an auxiliary area variable and the Brewer–Royall
+  predictor.
 author: Amalia Huggias Henche
 categories:
 - Statistics
@@ -16,7 +16,13 @@ format:
     code-fold: true
 execute:
   enabled: false
+lightbox: true
+lang: en
 ---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
+:::
 
 ## Objective
 
@@ -29,7 +35,7 @@ The sample contains farm area $x$ and production $y$. Areas span 21–41 units, 
 The superpopulation model is $Y_i=\beta x_i+\sqrt{x_i}u_i$, with independent mean-zero errors and common variance for $u_i$. Consequently, $\mathrm{Var}(Y_i\mid x_i)=\sigma^2 x_i$. Weighted least squares through the origin uses weights $1/x_i$ and estimates $\hat\beta=\sum y_i/\sum x_i$.
 
 ```r
-# granjas.txt is the original course data file (not supplied here).
+# granjas.txt is the original course data file (not included in this archive).
 granjas <- read.table("granjas.txt", header = TRUE)
 fit <- lm(y ~ x - 1, data = granjas, weights = 1/x)
 fit_free <- lm(y ~ x, data = granjas, weights = 1/x)
@@ -37,11 +43,13 @@ u <- residuals(fit) / sqrt(granjas$x)
 plot(granjas$x, u); abline(h = 0)
 ```
 
+The weighting has a practical interpretation: under this model, larger farms have larger absolute output variance. Giving each observation weight $1/x_i$ prevents those larger variances from dominating the estimate. The restriction through the origin is a modelling assumption, not something established by the data.
+
 ## Diagnostics and findings
 
 The correlation between area and production is 0.6902. The fitted slope is 1,240.018; allowing an intercept gives −17,383.47 + 1,816.62 × area. The two fits diverge at the ends of the observed area range, and no farms near zero are available to establish the origin restriction. Two unusually low outputs (3,217 and 3,993 at areas 26 and 29) are retained because there is no evidence of measurement error.
 
-![Comparison of fitted regressions from the original report.](regression.png)
+![Comparison of fitted regressions from the original report.](regression.png){width=620px}
 
 The transformed residual standard deviations are 2,587.22 for areas at or below 30 and 1,354.05 above 30; the smaller farms also tend to have more negative residuals. The plots therefore provide only partial support for the assumed mean and variance structure.
 
@@ -58,10 +66,18 @@ $$\hat{\bar Y}=\frac{\sum_{i\in s}y_i+\hat\beta(N\bar X-\sum_{i\in s}x_i)}{N}=\b
 | Ratio-based population mean | 38,688.57 |
 | Difference | +1,304.31 (3.49%) |
 
-![Comparison of sample and model-based population mean, based on reported estimates.](cover.png)
+![Comparison of sample and model-based population mean, based on reported estimates.](production-estimates.png){width=620px}
+
+The 3.49% increase is a change in the estimated population mean, not an increase in actual production. The sample has a smaller mean area than the population; the ratio estimate adjusts for that imbalance. This is most useful when an auxiliary variable is inexpensive to obtain for the population but the outcome is costly to measure.
 
 ## Conclusions and limitations
 
 The higher population mean area makes the model-based estimate larger than the unadjusted sample mean. Area is useful but clearly does not explain all differences in farm output: two comparatively unproductive farms would be missed by a size-only prediction. In operational use, crop type, soil, irrigation and management could help explain deviations; collecting this information is a proposed extension, not an observed finding. The estimate is conditional on the superpopulation model and its optimality is not design-based. No confidence interval or design-based precision claim is made without the raw data and sampling design.
 
 *Source: MSc survey sampling coursework, November 2026. Original numerical results and figure; no raw farm data supplied.*
+
+## Reproduction materials
+
+[Adapted R script](reproduce-agriculture.R) · [Instructions](reproduction.txt).
+
+The summary-only mode checks the estimate from rounded published values; the full workflow requires the original `granjas.txt`. No individual farm records are reconstructed or distributed.

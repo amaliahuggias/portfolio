@@ -1,0 +1,50 @@
+---
+title: Sobre mí
+subtitle: Formación, experiencia e intereses
+toc: true
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](about.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+## Mi trayectoria académica
+
+Me gusta la parte matemática de la estadística, pero también me interesa lo que ocurre al aplicar un método a datos reales: qué hipótesis son importantes, cuánta incertidumbre queda y cómo podemos explicar los resultados.
+
+Cursé el Grado en Matemáticas en la Universidad de Sevilla (2022–2026). Mi TFG se centró en los fundamentos matemáticos de los modelos de difusión y su aplicación a datos tabulares sintéticos. Actualmente curso el Máster en Estadística Aplicada de la Universidad de Granada (2026–2027), con un TFM centrado en modelos edad–periodo–cohorte y sus aplicaciones en seguros.
+
+## Aprender a través de la experiencia profesional
+
+Entre febrero y agosto de 2026 realicé prácticas en NTT DATA España, dentro de un equipo de arquitectura tecnológica para un cliente del sector bancario. Fue una oportunidad para afrontar problemas técnicos en un entorno empresarial, colaborar con compañeros y conocer cómo los datos, la automatización y la inteligencia artificial pueden ayudar en los procesos del día a día.
+
+La presentación semanal de avances a los responsables del proyecto también fue una parte importante de esa experiencia. Me ayudó a comprender el valor de comunicar los resultados con claridad, explicar las decisiones tomadas y trabajar hacia objetivos comunes.
+
+## Enseñanza y voluntariado
+
+Desde 2021 imparto clases particulares de matemáticas a estudiantes de ESO y Bachillerato. La enseñanza me ha ayudado a desarrollar paciencia, capacidad de adaptación y distintas formas de explicar ideas complejas según las necesidades de cada estudiante.
+
+Durante 2024–2025 participé como voluntaria en Fundación Persán, prestando apoyo educativo a personas en riesgo de exclusión social. También he colaborado enseñando español a jóvenes inmigrantes que se preparaban para incorporarse a la educación secundaria. Enseñar español y matemáticas a personas diferentes me ha hecho prestar atención a cómo explico una idea, en lugar de dar por hecho que una misma explicación sirve a todos.
+
+## Experiencias internacionales
+
+Mis experiencias internacionales han sido una parte importante de mi desarrollo personal:
+
+- **2017–2019:** proyecto europeo de intercambio intercultural entre España, Alemania y Polonia, con actividades educativas y culturales.
+- **2019:** estancia académica de un mes en Polam Hall School, Darlington (Inglaterra), para practicar y mejorar mi inglés.
+- **Alemania:** participación en varios intercambios bilaterales, desarrollando competencias lingüísticas, autonomía y conocimiento de otras culturas.
+
+**Idiomas:** español (nativo), inglés (B2) y alemán (B2).
+
+## Cómo trabajo
+
+Cuando afronto un problema, me gusta comprender el razonamiento detrás de cada paso. Procuro organizar mi trabajo y comunicar los avances con claridad, manteniéndome abierta a otras formas de resolverlo.
+
+En un análisis estadístico, esto significa comprobar si los datos y las hipótesis permiten sostener las conclusiones y poder explicar por qué he elegido un método concreto.
+
+## Objetivos profesionales
+
+Me gustaría desarrollar mi carrera en estadística aplicada y análisis de datos, con especial interés en finanzas y seguros. Mi objetivo actual es adquirir experiencia aplicando métodos estadísticos a proyectos reales.
+
+[Ver mis proyectos](projects-es.qmd){.btn .btn-primary .home-action} [Descargar CV](documents/cv.pdf){.btn .btn-outline-primary .home-action}

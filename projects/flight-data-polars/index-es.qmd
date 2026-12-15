@@ -1,0 +1,106 @@
+---
+title: Análisis de retrasos aéreos con Pandas y Polars
+description: Limpieza, indicadores por aerolínea y comparación de rendimiento eager/lazy con datos de vuelos de Nueva York
+  de 2013.
+author: Amalia Huggias Henche
+categories:
+- Python
+- Análisis de datos
+- ETL
+- Polars
+- Pandas
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+lightbox: true
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+## Pregunta de negocio
+
+¿Cómo varían los retrasos de llegada según la aerolínea? ¿Puede calcularse la misma información de manera más eficiente con Polars? Este estudio utiliza `nycflights13::flights`, una base con 336.776 salidas desde Nueva York en 2013 y 19 variables.
+
+## Preparación de datos e indicadores
+
+Solo se necesitan la aerolínea y el retraso de llegada (minutos). De 336.776 filas, 9.430 no tienen retraso de llegada registrado (2,80 %), por lo que se conservan 327.346. Un valor ausente no equivale a retraso cero y puede estar relacionado con cancelaciones o desvíos. Se define como retrasado un vuelo que llega más de 15 minutos tarde. Hay 77.630 vuelos de este tipo, un 23,71 % de los que tienen información de llegada. Los indicadores por grupo son recuento, media, desviación típica y porcentaje de retrasos.
+
+```python
+import polars as pl
+
+def summarize(frame):
+    return (frame.select("carrier", "arr_delay")
+            .drop_nulls(subset=["arr_delay"])
+            .with_columns((pl.col("arr_delay") > 15).alias("late"))
+            .group_by("carrier")
+            .agg(pl.len().alias("n"),
+                 pl.col("arr_delay").mean().alias("mean_delay"),
+                 pl.col("arr_delay").std().alias("sd_delay"),
+                 (100*pl.col("late").mean()).alias("late_pct"))
+            .sort("carrier"))
+
+eager = summarize(pl.read_csv("flights.csv"))
+lazy = summarize(pl.scan_csv("flights.csv")).collect()
+```
+
+## Resultados operativos
+
+![Porcentaje de vuelos retrasados por aerolínea, según los agregados originales.](carrier-delay-share.png){width=760px}
+
+| Aerolínea | Vuelos válidos | Retraso medio (min) | DT (min) | Porcentaje de retraso |
+|---|---:|---:|---:|---:|
+| F9 | 681 | 21,92 | 61,65 | 37,30 % |
+| FL | 3.175 | 20,12 | 54,09 | 33,54 % |
+| YV | 544 | 15,56 | 52,92 | 31,43 % |
+| EV | 51.108 | 15,80 | 49,86 | 31,36 % |
+| MQ | 25.037 | 10,77 | 43,17 | 27,07 % |
+| B6 | 54.049 | 9,46 | 42,84 | 26,11 % |
+| 9E | 17.294 | 7,38 | 50,09 | 24,92 % |
+| WN | 12.044 | 9,65 | 46,88 | 24,86 % |
+| OO | 29 | 11,93 | 48,58 | 24,14 % |
+| UA | 57.782 | 3,56 | 40,98 | 21,79 % |
+| AA | 31.947 | 0,36 | 42,52 | 18,79 % |
+| DL | 47.658 | 1,64 | 44,40 | 18,23 % |
+| VX | 5.116 | 1,76 | 49,97 | 18,06 % |
+| US | 19.831 | 2,13 | 33,07 | 17,95 % |
+| AS | 709 | -9,93 | 36,48 | 14,39 % |
+| HA | 342 | -6,92 | 75,13 | 12,57 % |
+
+F9 presenta el mayor porcentaje y retraso medio, mientras que AS y HA llegan de media antes de la hora prevista. Sin embargo, HA tiene la mayor desviación típica (75,13 minutos) y OO solo cuenta con 29 vuelos válidos. Los tamaños muestrales y la variabilidad son muy distintos. Si la prioridad de un gestor es el número de incidencias, debe prestar atención a EV, que tiene un volumen de vuelos mucho mayor que F9. Multiplicar los porcentajes de retraso por los volúmenes cambia la clasificación respecto a usar únicamente las tasas. Son comparaciones descriptivas, no evidencia de que la aerolínea cause el retraso; pueden intervenir las rutas, el tiempo meteorológico, el aeropuerto y la hora de salida.
+
+Para priorizar, las cifras redondeadas implican aproximadamente 16.030 llegadas con retraso de EV (51.108 × 31,36 %) frente a unas 254 de F9 (681 × 37,30 %). Esta última tiene una tasa peor, pero EV representa un número mucho mayor de incidencias. Un equipo de operaciones elegiría prioridades diferentes según busque reducir la tasa o el número total de retrasos. Los recuentos son aproximaciones obtenidas de porcentajes redondeados.
+
+## Comparación de rendimiento computacional
+
+En el trabajo se comparó la misma selección de columnas y agregación con Pandas y Polars, se verificó la equivalencia de los resultados mediante `assert_frame_equal` y se cronometraron cinco repeticiones por método utilizando la mediana. La evaluación diferida (lazy) construye una consulta optimizada antes de ejecutarla, lo que permite anticipar la selección de columnas y los filtros.
+
+| Implementación | Mediana (segundos) | Aceleración frente a Pandas |
+|---|---:|---:|
+| Pandas | 0,2010 | 1,00× |
+| Polars eager | 0,0345 | 5,83× |
+| Polars lazy | 0,0218 | 9,21× |
+
+![Medianas de los tiempos de ejecución del experimento original.](benchmark.png){width=620px}
+
+## Conclusiones y limitaciones
+
+Los indicadores operativos distinguen la frecuencia de los retrasos de su magnitud media. Para extraer conclusiones sobre el rendimiento de las compañías convendría estratificar por ruta y condiciones operativas, e investigar los resultados de llegada ausentes. En el equipo y tarea originales, Polars lazy obtuvo la menor mediana manteniendo resultados equivalentes. Es evidencia para esa carga de trabajo, no una garantía de velocidad universal. Una comparación en producción debería registrar versiones, hardware, estado de caché y consumo de memoria, y probar archivos mayores y formatos alternativos.
+
+## Reproducibilidad
+
+Datos: [nycflights13](https://cran.r-project.org/package=nycflights13). En R, `write.csv(nycflights13::flights, "flights.csv", row.names=FALSE, na="")` genera el fichero de entrada del procedimiento Python. El [código de reproducción](analysis.py) contiene los mismos indicadores y estructura de comparación. No se ejecuta al generar la web; los tiempos aquí presentados proceden del informe original.
+
+### Guía de ejecución
+
+[Exportación de datos (R)](export-flights.R) · [Entorno e instrucciones](reproduction.txt). La comparación debe repetirse en el equipo del lector en lugar de dar por garantizados los tiempos históricos.
+
+
+*Las figuras y los archivos descargables se conservan en su idioma original.*

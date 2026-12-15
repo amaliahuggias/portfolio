@@ -1,0 +1,11 @@
+dataset,classifier,real_test,synthetic_test
+Diabetes,Decision Tree,0.6623,0.6540
+Diabetes,Linear Model,0.7036,0.6399
+Diabetes,MLP,0.7544,0.7538
+Diabetes,Random Forest,0.7626,0.7603
+Diabetes,CatBoost,0.7849,0.7398
+Churn2,Decision Tree,0.6913,0.6845
+Churn2,Linear Model,0.5719,0.6163
+Churn2,MLP,0.7412,0.7500
+Churn2,Random Forest,0.7353,0.7373
+Churn2,CatBoost,0.7403,0.7548

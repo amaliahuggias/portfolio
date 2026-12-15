@@ -1,0 +1,108 @@
+/* Home and About me: additional styles. Keep styles.css unchanged. */
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(120px, 185px) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  margin: 1.5rem 0 2.5rem;
+}
+.home-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+.home-photo p, .home-photo figure { margin: 0; }
+.home-action { margin: 0.2rem 0.4rem 0.2rem 0; }
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.featured-card {
+  border: 1px solid #DCE5E8;
+  border-radius: 10px;
+  padding: 1rem;
+  background: #F7FAFB;
+}
+.featured-card img {
+  width: 100%;
+  height: 165px;
+  object-fit: contain;
+  background: white;
+  border-radius: 5px;
+}
+.featured-card h3 { font-size: 1.15rem; margin: 0.75rem 0; }
+.featured-card p { font-size: 0.95rem; }
+.featured-card p:last-child { margin-bottom: 0; color: #536C75; }
+.btn-outline-primary { color: #155B68; border-color: #155B68; }
+.btn-outline-primary:hover { background-color: #155B68; color: white; border-color: #155B68; }
+@media (max-width: 650px) {
+  .home-intro, .featured-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .home-photo img { width: 150px; }
+}
+
+
+/* Reading layout: project figures only (not profile or gallery thumbnails). */
+main#quarto-document-content .quarto-figure {
+  margin: 1.1rem auto 1.6rem;
+  text-align: center;
+}
+main#quarto-document-content .quarto-figure .figure {
+  max-width: 100%;
+  margin-inline: auto;
+}
+main#quarto-document-content .quarto-figure img.figure-img {
+  max-width: min(100%, 760px);
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}
+main#quarto-document-content .quarto-figure figcaption {
+  max-width: 690px;
+  margin: 0.45rem auto 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #536C75;
+  text-align: center;
+}
+main#quarto-document-content .quarto-figure a.glightbox { cursor: zoom-in; }
+main#quarto-document-content h2 { margin-top: 1.7rem; }
+main#quarto-document-content p { margin-bottom: 0.85rem; }
+.spanish-summary {
+  border-bottom: 1px solid #DCE5E8;
+  margin: 0.3rem 0 1.2rem;
+  padding: 0.25rem 0 0.65rem;
+  font-size: 0.92rem;
+}
+.spanish-summary summary {
+  color: #155B68;
+  cursor: pointer;
+  font-weight: 500;
+}
+.spanish-summary p { padding: 0.5rem 0 0; margin-bottom: 0.25rem; }
+/* Keep tables and code usable on smaller screens. */
+main#quarto-document-content div.sourceCode { overflow-x: auto; }
+main#quarto-document-content .table-responsive { overflow-x: auto; }
+@media (max-width: 650px) {
+  main#quarto-document-content .quarto-figure { margin: 0.9rem auto 1.3rem; }
+  main#quarto-document-content .quarto-figure figcaption { font-size: 0.8rem; }
+  main#quarto-document-content h2 { margin-top: 1.4rem; }
+}
+
+
+/* Bilingual navigation. The same links also work in the page body without JavaScript. */
+.language-switch { display:flex; justify-content:flex-end; align-items:center; gap:0.35rem; margin:0 0 1.15rem; font-size:0.88rem; white-space:nowrap; }
+.language-switch p { margin:0 !important; }
+.language-switch .language-current { font-weight:700; color:#155B68; }
+.language-switch a { color:#155B68; text-decoration:underline; text-underline-offset:0.18em; }
+#quarto-header .language-switch { margin:0 0.3rem 0 0.5rem; color:#fff; }
+#quarto-header .language-switch .language-current { color:#fff; font-weight:700; }
+#quarto-header .language-switch a { color:#fff; opacity:0.9; }
+#quarto-header .language-switch a:hover { opacity:1; }
+#quarto-header .quarto-navbar-tools { display:flex; align-items:center; flex-shrink:0; }
+.language-switch a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media (max-width: 576px) { #quarto-header .language-switch { font-size:0.76rem; margin-inline:0.2rem; } }

@@ -1,7 +1,7 @@
 ---
 title: Flight Delay Analytics with Pandas and Polars
-description: Data cleaning, carrier-level performance indicators and a controlled
-  eager/lazy processing benchmark on 2013 NYC flights.
+description: Data cleaning, carrier-level performance indicators and a controlled eager/lazy processing benchmark on 2013
+  NYC flights.
 author: Amalia Huggias Henche
 categories:
 - Python
@@ -17,7 +17,13 @@ format:
     code-fold: true
 execute:
   enabled: false
+lightbox: true
+lang: en
 ---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
+:::
 
 ## Business question
 
@@ -47,7 +53,7 @@ lazy = summarize(pl.scan_csv("flights.csv")).collect()
 
 ## Operational findings
 
-![Delay share by carrier (original reported aggregates).](cover.png)
+![Delay share by carrier (original reported aggregates).](carrier-delay-share.png){width=760px}
 
 | Carrier | Valid flights | Mean delay (min) | SD (min) | Late share |
 |---|---:|---:|---:|---:|
@@ -70,6 +76,8 @@ lazy = summarize(pl.scan_csv("flights.csv")).collect()
 
 F9 has the largest delay share and mean delay, while AS and HA arrive early on average. However HA has the highest delay standard deviation (75.13 minutes), and OO has just 29 valid flights. The sample sizes and variability differ greatly. A manager prioritizing disruption volume should consider EV, which has a far greater flight volume than F9; multiplying delay shares by volumes gives a different picture from ranking by rates alone. These are descriptive comparisons, not evidence that the carrier causes the delay. Route mix, weather, airport and departure time may confound them.
 
+For a practical prioritization, the rounded figures imply about 16,030 late arrivals for EV (51,108 × 31.36%) versus about 254 for F9 (681 × 37.30%). The latter has a worse rate, while the former represents a much larger number of disruptions. An operations team would therefore choose a different priority depending on whether its goal is reducing the rate or the total number of delays. These counts are approximations from rounded percentages.
+
 ## Benchmark
 
 The coursework compared identical column selection and aggregation in Pandas and Polars, verified output equivalence with `assert_frame_equal`, and timed five repetitions per method using median elapsed time. Lazy evaluation builds an optimized query before execution, allowing projection and filter pushdown.
@@ -80,7 +88,7 @@ The coursework compared identical column selection and aggregation in Pandas and
 | Polars eager | 0.0345 | 5.83× |
 | Polars lazy | 0.0218 | 9.21× |
 
-![Reported median benchmark timings.](benchmark.png)
+![Reported median benchmark timings.](benchmark.png){width=620px}
 
 ## Conclusions and limitations
 
@@ -88,4 +96,8 @@ The two operational indicators distinguish frequent delays from average delay se
 
 ## Reproducibility
 
-Dataset: [nycflights13](https://cran.r-project.org/package=nycflights13). In R, `write.csv(nycflights13::flights, "flights.csv", row.names=FALSE, na="")` creates the source file for the Python workflow. [Reproduction script](analysis.py) contains the same metrics and benchmark structure. It is not executed during website generation; the timings on this page are from the supplied original report.
+Dataset: [nycflights13](https://cran.r-project.org/package=nycflights13). In R, `write.csv(nycflights13::flights, "flights.csv", row.names=FALSE, na="")` creates the source file for the Python workflow. [Reproduction script](analysis.py) contains the same metrics and benchmark structure. It is not executed during website generation; the timings on this page are from the original report.
+
+### Execution guide
+
+[Data export script (R)](export-flights.R) · [Environment and execution instructions](reproduction.txt). The benchmark should be rerun on the reader's machine rather than treating historical timings as guaranteed performance.

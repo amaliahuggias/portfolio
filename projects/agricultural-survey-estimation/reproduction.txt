@@ -1,0 +1,4 @@
+Run with base R: Rscript reproduce-agriculture.R
+This first mode checks the rounded published slope and population estimate only (approximately 38,688.56 vs 38,688.57 in the report).
+Full workflow: Rscript reproduce-agriculture.R granjas.txt
+The original file must contain columns x and y for 27 farms. It was not supplied; no individual values have been fabricated. The full workflow fits weighted regressions and writes diagnostic plots. R execution was not available during portfolio preparation.

@@ -1,0 +1,125 @@
+---
+title: Proyectos
+subtitle: Estadística aplicada, ciencia de datos y análisis de problemas reales
+toc: true
+toc-title: Áreas de especialización
+listing:
+- id: business-projects
+  contents:
+  - projects/football-financial-analytics/index-es.qmd
+  - projects/flight-data-polars/index-es.qmd
+  type: grid
+  grid-columns: 2
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields:
+  - image
+  - title
+  - description
+  - categories
+  page-size: 12
+- id: ai-projects
+  contents:
+  - projects/tabular-diffusion/index-es.qmd
+  type: grid
+  grid-columns: 2
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields:
+  - image
+  - title
+  - description
+  - categories
+  page-size: 12
+- id: statistical-projects
+  contents:
+  - projects/wildlife-count-models/index-es.qmd
+  - projects/survival-analysis/index-es.qmd
+  - projects/wine-statistical-modelling/index-es.qmd
+  type: grid
+  grid-columns: 3
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields:
+  - image
+  - title
+  - description
+  - categories
+  page-size: 12
+- id: multivariate-projects
+  contents:
+  - projects/cultural-participation-clustering/index-es.qmd
+  - projects/pca-country-profiles/index-es.qmd
+  type: grid
+  grid-columns: 2
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields:
+  - image
+  - title
+  - description
+  - categories
+  page-size: 12
+- id: survey-spatial-projects
+  contents:
+  - projects/agricultural-survey-estimation/index-es.qmd
+  - projects/respondent-driven-sampling/index-es.qmd
+  - projects/spatial-red-legged-partridge/index-es.qmd
+  type: grid
+  grid-columns: 3
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields:
+  - image
+  - title
+  - description
+  - categories
+  page-size: 12
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](projects.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+Una selección de trabajos de investigación y proyectos aplicados, desde la modelización estadística hasta la inteligencia empresarial y la inteligencia artificial. En cada proyecto explico la pregunta de análisis, la metodología, los resultados y las limitaciones.
+
+## Análisis empresarial y financiero
+
+Rendimiento financiero, indicadores estratégicos y análisis de datos operativos.
+
+::: {#business-projects}
+:::
+
+## Aprendizaje automático e IA
+
+Modelos generativos e investigación matemática.
+
+::: {#ai-projects}
+:::
+
+## Modelización estadística
+
+Regresión, modelos de recuento, diagnóstico y análisis de supervivencia.
+
+::: {#statistical-projects}
+:::
+
+## Análisis multivariante
+
+Reducción de dimensionalidad, conglomerados y análisis de proximidades.
+
+::: {#multivariate-projects}
+:::
+
+## Muestreo y estadística espacial
+
+Estimación poblacional, metodología de encuestas y patrones espaciales.
+
+::: {#survey-spatial-projects}
+:::

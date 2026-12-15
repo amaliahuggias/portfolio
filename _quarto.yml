@@ -1,32 +1,50 @@
 project:
   type: website
-
+  resources:
+  - documents/cv.pdf
 website:
-  title: "Amalia Huggias Henche"
+  title: Amalia Huggias Henche
   navbar:
-    background: "#155B68"
-    foreground: "#FFFFFF"
+    background: '#155B68'
+    foreground: '#FFFFFF'
     left:
-      - href: index.qmd
-        text: Home
-      - href: about.qmd
-        text: About me
-      - href: projects.qmd
-        text: Projects
+    - href: index.qmd
+      text: Home
+    - href: about.qmd
+      text: About me
+    - href: projects.qmd
+      text: Projects
+    - href: documents/cv.pdf
+      text: CV
     right:
-      - icon: github
-        href: https://github.com/amaliahuggias
-      - icon: linkedin
-        href: https://www.linkedin.com/in/amalia-huggias-henche-195321229/
-
+    - icon: github
+      href: https://github.com/amaliahuggias
+    - icon: linkedin
+      href: https://www.linkedin.com/in/amalia-huggias-henche-195321229/
   page-footer:
-    center: "© 2026 Amalia Huggias Henche"
-
+    center: © 2026 Amalia Huggias Henche
 format:
   html:
     theme: cosmo
-    css: styles.css
+    css:
+    - styles.css
+    - home-additions.css
     toc: true
     code-fold: true
     code-copy: true
     smooth-scroll: true
+    include-after-body:
+      text: "<script>\n(function () {\n  function localize() {\n    const es = document.documentElement.lang.toLowerCase().startsWith('es');\n\
+        \    const header = document.querySelector('#quarto-header');\n    if (!header) return;\n    const brand = header.querySelector('.navbar-brand');\n\
+        \    const nav = header.querySelectorAll('.navbar-nav a.nav-link');\n    if (es && brand) {\n      const home = new\
+        \ URL(brand.getAttribute('href'), document.baseURI);\n      const base = new URL('./', home);\n      const names =\
+        \ {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};\n\
+        \      brand.href = new URL('index-es.html', base).href;\n      nav.forEach(function (a) {\n        const span = a.querySelector('.menu-text');\n\
+        \        const val = span && names[span.textContent.trim()];\n        if (!val) return;\n        span.textContent\
+        \ = val[0]; a.href = new URL(val[1], base).href;\n        const current = new URL(a.href).pathname === location.pathname;\n\
+        \        a.classList.toggle('active', current);\n        if (current) a.setAttribute('aria-current','page'); else\
+        \ a.removeAttribute('aria-current');\n      });\n    }\n    const switcher = document.querySelector('main .language-switch');\n\
+        \    const tools = header.querySelector('.quarto-navbar-tools');\n    if (switcher && tools) tools.appendChild(switcher);\n\
+        \  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();\n\
+        })();\n</script>"
+lang: en

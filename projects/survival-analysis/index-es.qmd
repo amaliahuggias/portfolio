@@ -1,0 +1,180 @@
+---
+title: 'Análisis de supervivencia: comparación de tratamientos'
+description: Análisis del tiempo hasta un evento con Kaplan–Meier, censura, intervalos de Greenwood, contraste log-rank y
+  tiempo medio de supervivencia restringido.
+author: Amalia Huggias Henche
+categories:
+- Estadística
+- R
+- Supervivencia
+- Sanidad
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+lightbox: true
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+## Resumen
+
+¿Cómo se compara el tiempo hasta un evento cuando no todas las personas lo experimentan durante el periodo de observación? Este caso académico histórico utiliza un ensayo de AZT frente a placebo para ilustrar el análisis no paramétrico de supervivencia, una metodología aplicable también a seguros, riesgo de crédito y retención de clientes.
+
+| Resultado principal | Estimación |
+|---|---:|
+| Participantes | 32 (16 por grupo) |
+| Fallecimientos observados / censuras por la derecha | 15 / 17 |
+| Supervivencia AZT a 12 meses | 77,78 % |
+| Supervivencia placebo a 12 meses | 37,50 % |
+| P-valor log-rank | 0,0201 |
+
+Al año, la diferencia estimada es de 40,28 puntos porcentuales. El contraste log-rank aporta evidencia de curvas distintas en esta muestra histórica. Sin embargo, el reducido número de personas en riesgo al final del seguimiento hace que las estimaciones tardías sean inciertas. Es un caso estadístico, no una recomendación sobre el tratamiento actual del VIH.
+
+## Preparación de datos y censura administrativa
+
+El trabajo original describe 32 pacientes asignados aleatoriamente a AZT o placebo, reclutados entre febrero de 1987 y septiembre de 1988. Se fija febrero de 1989 como final administrativo del estudio. Nueve últimas observaciones sobrepasan esa fecha; las nueve se censuran en el cierre, incluidas tres que originalmente constaban como fallecimientos posteriores. Se conserva el estado del paciente censurado anteriormente.
+
+Para cada participante, la duración observada es la diferencia en meses completos entre su entrada y la menor de la fecha de última observación y la fecha de cierre. El indicador de evento vale 1 si se observa un fallecimiento durante el seguimiento y 0 en caso de censura por la derecha. Censurar significa que no conocemos el tiempo exacto del evento más allá del tiempo observado, no que la persona nunca experimente el evento.
+
+| Tratamiento | Participantes | Fallecimientos | Censuras |
+|---|---:|---:|---:|
+| AZT | 16 | 4 | 12 |
+| Placebo | 16 | 11 | 5 |
+| Total | 32 | 15 | 17 |
+
+Las proporciones brutas de fallecimientos (25 % y 68,75 %) son descripciones útiles, pero no estiman la supervivencia en un mismo instante, pues las duraciones de seguimiento difieren.
+
+## Metodología estadística
+
+### Tabla de vida actuarial
+
+El primer método agrupa el seguimiento en intervalos de seis meses. Si $N_j$ es el número en riesgo al comienzo del intervalo $j$, $D_j$ el número de fallecimientos y $W_j$ el número de censuras, se aproxima el conjunto efectivo en riesgo mediante $N_j-W_j/2$. Se supone que la censura es aproximadamente uniforme dentro de cada intervalo.
+
+$$\widehat{S}_j=\prod_{i=1}^{j}\left(1-\frac{D_i}{N_i-W_i/2}\right).$$
+
+| Intervalo (meses) | En riesgo al inicio | Fallecimientos | Censuras | Supervivencia acumulada |
+|---|---:|---:|---:|---:|
+| 0–6 | 32 | 7 | 1 | 77,78 % |
+| 6–12 | 24 | 6 | 6 | 55,56 % |
+| 12–18 | 12 | 1 | 3 | 50,26 % |
+| 18–24 | 8 | 1 | 5 | 41,13 % |
+| 24–30 | 2 | 0 | 2 | 41,13 % |
+
+Los intervalos son cerrados por la izquierda y abiertos por la derecha. La última fila recoge las censuras exactamente en el mes 24 y no implica seguimiento hasta el mes 30. Trece de los quince fallecimientos observados se produjeron antes del mes 12, lo que hace especialmente relevante el primer año.
+
+### Estimador de Kaplan–Meier
+
+Kaplan–Meier utiliza los meses de evento registrados sin agruparlos. En cada instante de evento $t_j$, $n_j$ representa el número de personas en riesgo inmediatamente antes y $d_j$ los fallecimientos en ese instante.
+
+$$\widehat{S}(t)=\prod_{t_j\le t}\left(1-\frac{d_j}{n_j}\right).$$
+
+Por ejemplo, el primer fallecimiento del conjunto se produce en el mes 1 y la supervivencia desciende de 1 a $31/32=0.96875$. En el mes 2 fallecen dos de los 31 pacientes restantes, por lo que $\widehat{S}(2)=31/32\times29/31=0.90625$.
+
+La censura reduce los conjuntos posteriores en riesgo, pero no produce un descenso de supervivencia por sí misma. Cuando eventos y censuras comparten mes, se procesan primero los eventos.
+
+### Cuantificación de la incertidumbre
+
+El estimador de varianza de Greenwood es:
+
+$$\widehat{\mathrm{Var}}[\widehat{S}(t)]=\widehat{S}(t)^2\sum_{t_j\le t}\frac{d_j}{n_j(n_j-d_j)}.$$
+
+Los intervalos de confianza puntuales al 95 % se calculan en escala logarítmica de supervivencia y se acotan superiormente en 1. Cuantifican la incertidumbre en cada instante, no la cobertura simultánea de toda la curva. Se supone independencia de las observaciones y censura no informativa dentro de cada grupo.
+
+## Resultados
+
+### Supervivencia global
+
+![Curva global de Kaplan–Meier. Las bandas indican intervalos de confianza puntuales al 95 %; las cruces indican censuras.](kaplan-meier-overall.png){width=620px}
+
+| Mes | Supervivencia | IC 95 % | En riesgo justo antes del mes |
+|---|---:|---:|---:|
+| 6 | 71,61 % | 57,50–89,19 % | 24 |
+| 12 | 55,67 % | 39,91–77,64 % | 12 |
+| 18 | 50,10 % | 33,87–74,12 % | 8 |
+| 24 | 40,08 % | 22,27–72,14 % | 2 |
+
+La mediana de supervivencia global estimada es de 22 meses. La caída en el mes 22 es relativamente grande porque solo quedan cinco personas en riesgo antes del evento. El error típico aumenta de aproximadamente 0,0308 en el primer evento a 0,1202 en el último, ilustrando por qué las estimaciones tardías son menos precisas.
+
+### Comparación por tratamiento
+
+![Curvas exactas reconstruidas de la tabla original por tratamiento, con IC puntuales al 95 %, marcas de censura y personas en riesgo.](kaplan-meier-treatment.png){width=760px}
+
+| Mes | Supervivencia AZT (IC 95 %) | Supervivencia placebo (IC 95 %) | Diferencia (pp) |
+|---|---:|---:|---:|
+| 6 | 87,50 % (72,71–100 %) | 56,25 % (36,51–86,66 %) | 31,25 |
+| 12 | 77,78 % (57,85–100 %) | 37,50 % (19,92–70,59 %) | 40,28 |
+| 18 | 77,78 % (57,85–100 %) | 28,13 % (12,04–65,72 %) | 49,65 |
+| 24 | 51,85 % (22,09–100 %) | 28,13 % (12,04–65,72 %) | 23,73 |
+
+La curva de AZT se sitúa por encima de la de placebo tras el primer evento. La separación aparece pronto y no está determinada únicamente por las últimas observaciones. Placebo alcanza la mediana de supervivencia en el mes 8, mientras que AZT no la alcanza dentro del periodo observado. Esto no implica que su mediana sea infinita.
+
+En el mes 24 solo queda un participante en riesgo por grupo inmediatamente antes de ese instante. Los intervalos amplios impiden precisar la magnitud de la diferencia tardía. El solapamiento de intervalos puntuales no constituye un contraste formal de igualdad de curvas completas.
+
+### Contraste log-rank
+
+El contraste compara fallecimientos observados y esperados en cada instante de evento bajo la hipótesis nula de funciones de supervivencia iguales. Los fallecimientos esperados del grupo A son $d_j n_{Aj}/n_j$ en $t_j$. La varianza tiene en cuenta los conjuntos en riesgo de ambos grupos y los empates en los instantes de evento.
+
+| Grupo | Fallecimientos observados | Esperados bajo igualdad de supervivencia |
+|---|---:|---:|
+| AZT | 4 | 8,38 |
+| Placebo | 11 | 6,62 |
+
+El estadístico es $\chi^2=5.4008$ con un grado de libertad, y $p=0.0201$. Al nivel convencional del 5 %, los datos aportan evidencia contra la igualdad de las curvas. El contraste es asintótico y la muestra pequeña; el p-valor no cuantifica la probabilidad de que la hipótesis nula sea cierta ni el tamaño del efecto.
+
+En el análisis original de R se utilizó el paquete `survival` del modo siguiente (no se distribuye el objeto individual `datos`):
+
+```r
+library(survival)
+fit <- survfit(Surv(tiempo, evento) ~ tratamiento,
+               data = datos, conf.type = "log")
+summary(fit, times = c(6, 12, 18, 24))
+survdiff(Surv(tiempo, evento) ~ tratamiento, data = datos, rho = 0)
+```
+
+## Ampliación: tiempo medio de supervivencia restringido
+
+El tiempo medio de supervivencia restringido (RMST) es el área bajo la curva de supervivencia hasta un horizonte temporal $\tau$:
+
+$$\mathrm{RMST}(\tau)=\int_0^\tau S(t)\,dt.$$
+
+A diferencia de la media de supervivencia no restringida, no necesita extrapolar más allá del horizonte elegido. Como ampliación descriptiva, se seleccionaron 12 meses para ilustrar el primer año, cuando los conjuntos en riesgo son mayores que al final del seguimiento.
+
+| Grupo | RMST estimado hasta 12 meses |
+|---|---:|
+| AZT | 10,81 meses |
+| Placebo | 7,56 meses |
+| Diferencia | 3,24 meses |
+
+En el primer año, el tiempo medio estimado con vida es aproximadamente 3,24 meses mayor en el grupo AZT. Es una comparación restringida y descriptiva, no una diferencia en esperanza de vida total. No se ha calculado un intervalo de confianza ni un contraste específico para el RMST en esta ampliación.
+
+## Aplicaciones en seguros y análisis de riesgos
+
+El mismo marco estadístico permite estudiar el tiempo hasta un siniestro, su resolución, la cancelación de una póliza o el impago. Por ejemplo, si una póliza sigue activa en la fecha del informe, su duración observada está censurada por la derecha y no debe registrarse como cancelación. Una curva de Kaplan–Meier estima la probabilidad de conservar una póliza durante un periodo; comparar curvas entre segmentos puede mostrar diferencias en patrones de retención.
+
+En la práctica, los riesgos competitivos, los siniestros repetidos, la entrada tardía, el ajuste por covariables y la censura informativa pueden requerir modelos más avanzados. Este proyecto ilustra las técnicas fundamentales; no ajusta un modelo asegurador ni estima riesgos de seguros a partir de datos clínicos.
+
+## Conclusiones y limitaciones
+
+- Tener en cuenta las diferencias de seguimiento cambia la interpretación de los recuentos de eventos observados.
+- Los grupos tienen patrones de supervivencia estimada distintos en este caso histórico; el contraste log-rank apoya una diferencia durante el periodo observado.
+- La incertidumbre aumenta considerablemente al disminuir el número en riesgo. Una curva plana tras el último fallecimiento no demuestra que los participantes restantes sobrevivan indefinidamente.
+- La asignación aleatoria respalda una interpretación de efecto del tratamiento condicionada a la integridad del ensayo y a las hipótesis de censura; el pequeño tamaño muestral, la resolución mensual y la inferencia asintótica limitan la precisión.
+
+## Reproducibilidad
+
+[Descargar datos agregados](risk-set-counts.csv) · [Descargar código R](reproduce-survival.R).
+
+El fichero agregado registra los números en riesgo, fallecimientos y censuras por tratamiento y mes observado, reconstruidos de la tabla original tras la censura administrativa. No contiene identificadores ni fechas originales de entrada y salida. El script calcula Kaplan–Meier, intervalos de Greenwood, tabla actuarial, log-rank y RMST a 12 meses con R base. Debe ejecutarse desde el directorio que contiene el CSV. Las figuras y resultados se recalcularon independientemente en Python con los mismos recuentos; el script R no se ha ejecutado en el entorno disponible.
+
+*Fuente: Amalia Huggias Henche, trabajo del Máster en Estadística Aplicada de la Universidad de Granada, 6 de diciembre de 2026. Ejercicio clínico histórico sin identificador externo del ensayo en el informe. El RMST, los materiales agregados y los gráficos actualizados son ampliaciones posteriores para el portfolio.*
+
+
+*Las figuras y los archivos descargables se conservan en su idioma original.*

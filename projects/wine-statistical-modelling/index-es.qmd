@@ -1,0 +1,91 @@
+---
+title: Modelización estadística de la composición del vino
+description: Regresión lineal múltiple, multicolinealidad, transformaciones y diagnóstico de modelos en vinos de Macedonia
+  del Norte.
+author:
+- Alicia Baena Martínez
+- Clara Ruo García Segovia
+- Amalia Huggias Henche
+categories:
+- Estadística
+- R
+- Regresión
+- Selección de modelos
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+lightbox: true
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+## Pregunta de investigación y autoría
+
+¿Pueden las propiedades químicas medidas explicar el grado alcohólico de vinos blancos y tintos? Este trabajo grupal estudia la relación entre el porcentaje de alcohol en volumen y las mediciones de laboratorio, prestando atención a la especificación y al diagnóstico del modelo en lugar de afirmar que se trata de un predictor industrial validado.
+
+**Trabajo grupal:** Alicia Baena Martínez, Clara Ruo García Segovia y Amalia Huggias Henche (Máster en Estadística Aplicada, octubre de 2026). Los resultados son conjuntos; el informe original no especifica las aportaciones individuales.
+
+## Datos y análisis exploratorio
+
+El conjunto *North Macedonian Red and White Wine Dataset* (Cveta Martinovska, Kaggle) reúne 614 vinos tintos y 409 blancos (1.023 en total). El grado alcohólico medio es 12,563 % vol., con desviación típica 1,230 y rango de 8,48 a 16,26. Los predictores incluyen densidad, extracto total y sin azúcar, azúcar, acidez, azufre, año, variedad de uva y región. El año se trata como factor, no como tendencia lineal. La muestra contiene variedades de uva distintas para vinos blancos y tintos, por lo que tipo y variedad no pueden interpretarse como efectos independientes en la misma especificación.
+
+Los diagramas de cajas originales indican valores típicos mayores de alcohol, extracto sin azúcar y acidez volátil en tintos, y mayores niveles de azufre total y libre en blancos. El azúcar tiene una fuerte asimetría positiva (5,739). Las correlaciones de densidad con extracto total (0,93) y azúcar (0,89), y de azúcar con extracto total (0,88), sugieren que varias mediciones contienen información química solapada. No es necesario balancear clases únicamente porque la respuesta es continua y los tipos de vino tienen tamaños muestrales distintos.
+
+![Correlaciones seleccionadas del análisis exploratorio original.](selected-correlations.png){width=620px}
+
+## Estrategia de regresión
+
+Se parte de una regresión lineal múltiple y se elimina el extracto total del conjunto de mediciones solapadas, en lugar de considerar independientes las tres medidas de extracto y azúcar. Después se aplican transformaciones logarítmicas a predictores asimétricos y se examina la multicolinealidad mediante VIF y GVIF ajustado. El modelo reducido sin transformar (`mod1`) presenta R² = 0,9488, R² ajustado = 0,9468 y error típico residual de 0,284 puntos porcentuales. Son medidas de ajuste en la muestra para ese modelo, no rendimiento de prueba ni resultados del modelo final.
+
+| Predictor | VIF antes de logaritmos | VIF después |
+|---|---:|---:|
+| Densidad relativa | 16,21 | 3,41 |
+| Azúcar | 12,59 | 2,78 |
+| Extracto sin azúcar | 6,75 | 6,54 |
+
+Las transformaciones logarítmicas reducen la inflación de varianza de densidad y azúcar, aunque el extracto sin azúcar aún merece atención. Los valores proceden de la tabla VIF, no de las cifras ligeramente distintas que aparecen en la explicación original.
+
+Las correlaciones altas no son solo un problema numérico: mediciones relacionadas pueden reflejar aspectos solapados de la composición del vino. Eliminar una de ellas ayuda a evitar interpretaciones inestables de los coeficientes individuales. Tomar logaritmos de densidad y azúcar (positivas) modifica tanto la forma funcional como los diagnósticos de colinealidad. Se busca un modelo interpretable y comprobable, no simplemente el mayor R² en la muestra.
+
+## Selección y diagnóstico del modelo
+
+La selección paso a paso por AIC elimina azufre libre, azufre total, acidez total y acidez volátil del candidato log-transformado. La fórmula seleccionada mantiene logaritmo de densidad, logaritmo de azúcar, extracto sin azúcar, año, variedad y región. El AIC final es 2.124,793 frente a 2.128,957 del modelo log-transformado completo (según la tabla comparativa, no la traza stepwise con distinta normalización).
+
+```r
+# Illustrative reconstruction of the reported model formula.
+# Requires the original merged dataset with these named variables.
+d$year <- factor(d$year)
+d$grape_variety <- factor(d$grape_variety)
+d$wine_region <- factor(d$wine_region)
+m_final <- lm(alcohol ~ log(specific_gravity) + log(sugar) +
+                extract_without_sugar + year + grape_variety + wine_region,
+              data = d)
+plot(m_final)
+```
+
+Los gráficos de diagnóstico finales aún muestran desviaciones en las colas y ligera no linealidad de la densidad. Durbin–Watson es 1,5555 (p comunicado = 2,15e−14); la ordenación y agrupación por origen o variedad complican las hipótesis de independencia. Un p-valor de Kolmogorov–Smirnov de 0,0508 no demuestra normalidad, especialmente si se estiman parámetros a partir de los residuos. La dispersión visual no demuestra varianza constante. La selección por AIC es relativa, no prueba de robustez.
+
+## Conclusiones y limitaciones
+
+Densidad, azúcar y extracto sin azúcar son fundamentales para explicar la variación del alcohol en esta muestra. El modelo simplificado conserva medidas químicamente informativas y características de grupo; añadir acidez y azufre no mejora suficientemente el AIC en la especificación estudiada. Esto sugiere una vía hacia modelos de laboratorio parsimoniosos, no que la acidez o el azufre sean irrelevantes para la calidad del vino. El grado alcohólico no es una medida directa de calidad. Antes de implantar el modelo habría que realizar validación cruzada por grupos, investigar posibles fugas de información derivadas de la medición (especialmente densidad/extractos), considerar efectos mixtos o términos no lineales y comunicar errores fuera de muestra. No se dispone de validación externa.
+
+## Fuente
+
+[North Macedonian Red and White Wine Dataset](https://www.kaggle.com/datasets/cvetamartinovska/north-macedonian-red-and-white-wine-dataset). Informe grupal original, octubre de 2026. Solo se presenta una versión de los resultados conjuntos para el portfolio; no se redistribuyen el informe ni los datos originales. El código ilustra la fórmula comunicada, no un nuevo ajuste.
+
+## Materiales de reproducción
+
+[Modelo reconstruido en R](reproduce-wine.R) · [Datos e instrucciones](reproduction.txt).
+
+Esta ampliación implementa la fórmula final documentada y diagnósticos básicos. No es el código original del grupo ni una nueva ejecución verificada de manera independiente; los resultados publicados se atribuyen a las tres autoras.
+
+
+*Las figuras y los archivos descargables se conservan en su idioma original.*

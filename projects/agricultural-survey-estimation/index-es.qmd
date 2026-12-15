@@ -1,0 +1,86 @@
+---
+title: Estimación de la producción agrícola a partir de una muestra
+description: Estimación poblacional basada en modelos mediante mínimos cuadrados ponderados, una variable auxiliar de superficie
+  y el predictor de Brewer–Royall.
+author: Amalia Huggias Henche
+categories:
+- Estadística
+- R
+- Muestreo
+- Regresión
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+lightbox: true
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+## Objetivo
+
+Estimar la producción media de una población de 120 granjas cuando solo se dispone de la producción observada en 27 de ellas, pero se conoce la superficie media poblacional. La información auxiliar puede mejorar la estimación cuando la producción está relacionada con el tamaño de las explotaciones.
+
+## Datos y modelo
+
+La muestra contiene la superficie $x$ y la producción $y$. Las superficies oscilan entre 21 y 41 unidades, con una media muestral de 30,1481; la producción media muestral es de 37.384,26 unidades. La superficie media poblacional es 31,2. La fuente original no especifica las unidades físicas ni el diseño muestral, por lo que no se presupone ninguno de ellos.
+
+El modelo de superpoblación es $Y_i=\beta x_i+\sqrt{x_i}u_i$, con errores independientes de media cero y varianza común para $u_i$. Por tanto, $\mathrm{Var}(Y_i\mid x_i)=\sigma^2 x_i$. El ajuste por mínimos cuadrados ponderados sin término independiente utiliza pesos $1/x_i$ y estima $\hat\beta=\sum y_i/\sum x_i$.
+
+```r
+# granjas.txt is the original course data file (not included in this archive).
+granjas <- read.table("granjas.txt", header = TRUE)
+fit <- lm(y ~ x - 1, data = granjas, weights = 1/x)
+fit_free <- lm(y ~ x, data = granjas, weights = 1/x)
+u <- residuals(fit) / sqrt(granjas$x)
+plot(granjas$x, u); abline(h = 0)
+```
+
+La ponderación tiene una interpretación práctica: según este modelo, las granjas de mayor tamaño presentan una mayor varianza absoluta en su producción. Asignar a cada observación un peso $1/x_i$ evita que esas varianzas dominen la estimación. La restricción de paso por el origen es una hipótesis del modelo, no algo demostrado por los datos.
+
+## Diagnóstico y resultados
+
+La correlación entre superficie y producción es 0,6902. La pendiente ajustada es 1.240,018; si se permite un término independiente, se obtiene −17.383,47 + 1.816,62 × superficie. Los ajustes difieren en los extremos del intervalo observado y no hay granjas próximas a superficie cero que permitan comprobar la restricción de paso por el origen. Se conservan dos producciones inusualmente bajas (3.217 y 3.993 para superficies 26 y 29), pues no hay evidencia de errores de medida.
+
+![Comparación de las rectas ajustadas en el informe original.](regression.png){width=620px}
+
+Las desviaciones típicas de los residuos transformados son 2.587,22 en las granjas de superficie menor o igual a 30 y 1.354,05 en las de superficie superior; las primeras también tienden a presentar residuos más negativos. Por tanto, los gráficos solo apoyan parcialmente las hipótesis sobre la media y la varianza.
+
+## Predicción poblacional
+
+El predictor de Brewer–Royall combina la producción observada con la predicha para las explotaciones no observadas:
+
+$$\hat{\bar Y}=\frac{\sum_{i\in s}y_i+\hat\beta(N\bar X-\sum_{i\in s}x_i)}{N}=\bar X\frac{\bar y_s}{\bar x_s}.$$
+
+| Magnitud | Valor |
+|---|---:|
+| Granjas observadas | 27 de 120 |
+| Producción media muestral | 37.384,26 |
+| Media poblacional estimada por razón | 38.688,57 |
+| Diferencia | +1.304,31 (3,49 %) |
+
+![Comparación de la media muestral y la estimación poblacional basada en el modelo.](production-estimates.png){width=620px}
+
+El incremento del 3,49 % corresponde a la estimación de la media poblacional, no a un aumento real de la producción. La superficie media de la muestra es inferior a la de la población; el estimador de razón corrige ese desequilibrio. Este método resulta especialmente útil cuando se puede obtener una variable auxiliar para toda la población a bajo coste, pero medir la variable de interés es caro.
+
+## Conclusiones y limitaciones
+
+La mayor superficie media poblacional hace que la estimación basada en el modelo supere la media muestral sin ajustar. La superficie es útil, pero no explica todas las diferencias en producción: dos granjas relativamente improductivas pasarían inadvertidas con una predicción basada únicamente en tamaño. En una aplicación real, el tipo de cultivo, el suelo, el riego y la gestión podrían explicar parte de esas desviaciones; recoger esa información es una propuesta de ampliación, no un resultado observado. La estimación depende del modelo de superpoblación y su optimalidad no es de diseño. Sin los datos originales ni el diseño muestral no se presenta un intervalo de confianza ni se afirma una precisión basada en el diseño.
+
+*Fuente: trabajo de Encuestas por Muestreo del máster, noviembre de 2026. Resultados numéricos y figura originales; no se dispone de los microdatos de las granjas.*
+
+## Materiales de reproducción
+
+[Código R adaptado](reproduce-agriculture.R) · [Instrucciones](reproduction.txt).
+
+El modo de comprobación de resultados agregados verifica la estimación a partir de los valores publicados redondeados; el análisis completo requiere el fichero original `granjas.txt`. No se reconstruyen ni distribuyen registros individuales de granjas.
+
+
+*Las figuras y los archivos descargables se conservan en su idioma original.*

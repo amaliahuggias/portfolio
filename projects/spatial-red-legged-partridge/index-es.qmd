@@ -1,0 +1,89 @@
+---
+title: Análisis espacial de registros de perdiz roja
+description: Registros de presencia de GBIF, control de calidad geoespacial, cuadrículas de 25 km e índice de Moran en España
+  peninsular.
+author: Amalia Huggias Henche
+categories:
+- R
+- Estadística espacial
+- SIG
+- Ecología
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+lightbox: true
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+## Objetivo
+
+Quería estudiar dónde se concentran los registros de perdiz roja (*Alectoris rufa*) en la España peninsular durante el primer trimestre de 2023 y si las zonas próximas presentan intensidades de registro similares. Utilicé R para preparar y agregar los datos geográficos y analizar la autocorrelación espacial, con resultados preparados para su posterior exploración en QGIS.
+
+Es fundamental distinguir dónde se **registran** las aves de dónde se encuentran realmente. GBIF reúne observaciones de distintas fuentes, no los resultados de un muestreo uniforme en toda España. Por ello, el análisis se centra en los patrones de los registros de presencia.
+
+## Calidad de datos y proceso de trabajo
+
+La consulta de GBIF guardada devolvió 6.353 registros. Se comprobaron las coordenadas, el año, las claves únicas de GBIF y la incertidumbre posicional. Se eliminaron cinco registros con incertidumbre conocida superior a 5 km, quedando 6.348; de ellos, 5.574 (87,8 %) no tienen incertidumbre posicional declarada. Tras recortar espacialmente con el mayor polígono español de Natural Earth, quedaron 5.802 registros. Todos se asignaron a una celda. Una sola fuente aporta 5.441 de los registros depurados (85,7 %), lo que supone un posible sesgo de cobertura importante.
+
+| Fase | Registros |
+|---|---:|
+| Consulta GBIF | 6.353 |
+| Tras los filtros de calidad | 6.348 |
+| España peninsular, asignados a cuadrícula | 5.802 |
+
+Se proyectan las coordenadas de WGS84 a ETRS89 / LAEA Europe (EPSG:3035) para calcular superficies de forma adecuada. Se recorta una cuadrícula de 25 × 25 km con el límite peninsular. Los recuentos se normalizan por la superficie real de cada celda para obtener registros por 100 km²; se excluyen del mapa de intensidad y del contraste espacial las celdas inferiores a 500 km² para evitar ratios inestables en los bordes.
+
+![Número de registros por celda de 25 km.](occurrence-map.png){width=650px}
+
+![Registros por 100 km²; las celdas grises tienen menos de 500 km².](density.png){width=650px}
+
+El primer mapa cuenta los registros en cada celda. El segundo divide esos recuentos por la superficie real incluida en la península. Una celda completa ocupa 625 km², por lo que 250 registros en ella equivaldrían a 40 por 100 km². Una celda costera recortada tiene una superficie menor; tratarla como un cuadrado completo distorsionaría la comparación. Las celdas grises del segundo mapa quedan excluidas por su tamaño reducido, no por ausencia de aves.
+
+La transformación corrige las diferencias de superficie, pero no el número de personas que observan aves ni el tiempo dedicado a buscarlas.
+
+## Autocorrelación espacial
+
+La vecindad de tipo reina incluye las celdas que comparten lado o vértice, con pesos estandarizados por filas. El índice $I$ de Moran compara valores centrados de celdas vecinas; el análisis utiliza $z=\log(1+\text{registros por 100 km}^2)$ para reducir la influencia de los valores extremos y conservar los ceros.
+
+El estadístico de Moran mide si los valores de las celdas próximas tienden a desviarse de la media global en el mismo sentido. Si $w_{ij}$ es el peso espacial entre las celdas $i$ y $j$, el estadístico es:
+
+$$I=\frac{n}{\sum_{i,j}w_{ij}}\frac{\sum_{i,j}w_{ij}(z_i-\bar z)(z_j-\bar z)}{\sum_i(z_i-\bar z)^2}.$$
+
+En el diagrama de dispersión, el eje horizontal representa el valor de la celda y el vertical su retardo espacial ponderado. Una pendiente positiva indica que las celdas con intensidad de registro relativamente alta tienden a estar cerca de otras de alta intensidad, y las de intensidad baja cerca de otras de intensidad baja.
+
+```r
+library(spdep)
+nb <- poly2nb(analisis, queen = TRUE)
+w <- nb2listw(nb, style = "W", zero.policy = TRUE)
+set.seed(2026)
+moran.mc(analisis$z, w, nsim = 999,
+         alternative = "two.sided", zero.policy = TRUE)
+```
+
+El índice de Moran observado es 0,35713, con rango 1.000 entre las 999 permutaciones y el valor observado. Ninguna de las 999 simulaciones superó el estadístico observado. Con la convención habitual de sumar uno, la estimación Monte Carlo de la cola superior es 0,001 (0,002 si se duplica para dos colas iguales). Esto apoya una asociación espacial positiva bajo intercambiabilidad. Con 999 permutaciones no se justifica comunicar un p-valor arbitrariamente pequeño. No se encontraron celdas aisladas.
+
+![Diagrama de Moran de la intensidad de registro transformada y su retardo espacial.](moran.png){width=650px}
+
+## Conclusiones y limitaciones
+
+Los mapas muestran concentraciones en zonas del centro peninsular, del interior occidental y de Andalucía, con algunas celdas del suroeste próximas a los 250 registros. En el norte y otras áreas abundan las celdas con pocos registros. El patrón persiste tras normalizar por superficie y las celdas próximas tienden a tener intensidades similares. Sin embargo, el muestreo oportunista, la cobertura desigual de las fuentes, la precisión posicional desconocida y el esfuerzo de observación no registrado pueden producir ese patrón. Cero registros no significa ausencia y una intensidad alta no equivale a densidad poblacional. Los resultados permiten identificar zonas para posteriores trabajos de campo, pero no justificar que sean focos de abundancia sin muestreo independiente. En particular, conviene investigar la concentración de registros en una única fuente (85,7 % de los depurados) antes de interpretar las diferencias como patrones ecológicos. Un muestreo sistemático debería registrar esfuerzo, hábitat e historiales de detección y repetir el análisis con otros tamaños de cuadrícula y definiciones de vecindad.
+
+## Reproducibilidad y atribución
+
+El [código R original](analysis.R) incluye adquisición, filtrado, cartografía, contraste espacial y exportación agregada a GeoPackage/CSV para QGIS. La descarga histórica de GBIF y los archivos SIG exportados no están incluidos; una consulta nueva puede devolver otros registros. Las figuras proceden del análisis original. [Búsqueda de especies en GBIF](https://www.gbif.org/species/search?q=Alectoris%20rufa) · [Documentación de rgbif](https://docs.ropensci.org/rgbif/) · [Natural Earth](https://www.naturalearthdata.com/). No se distribuyen las coordenadas individuales. Para reproducir exactamente el análisis histórico y completar la atribución se requiere el DOI de descarga de GBIF y la información de licencias por conjunto de datos. Estos datos no están disponibles en el archivo; los mapas no deberían publicarse hasta confirmar la atribución y las condiciones de reutilización.
+
+### Guía de ejecución
+
+[Adquisición de datos, dependencias e instrucciones](reproduction.txt). La consulta en directo constituye un procedimiento repetible, no un conjunto histórico fijo; se necesita la descarga original y la atribución por conjunto de datos para reproducir los resultados exactos.
+
+
+*Las figuras y los archivos descargables se conservan en su idioma original.*

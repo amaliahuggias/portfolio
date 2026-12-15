@@ -1,20 +1,125 @@
-
 ---
-title: "Projects"
-subtitle: "Statistics, Data Science and Artificial Intelligence"
-toc: false
+title: Projects
+subtitle: Applied statistics, data science and real-world analytics
+toc: true
+toc-title: Explore by area
 listing:
-  contents: projects
+- id: business-projects
+  contents:
+  - projects/football-financial-analytics/index.qmd
+  - projects/flight-data-polars/index.qmd
+  type: grid
+  grid-columns: 2
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields:
+  - image
+  - title
+  - description
+  - categories
+  page-size: 12
+- id: ai-projects
+  contents:
+  - projects/tabular-diffusion/index.qmd
+  type: grid
+  grid-columns: 2
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields:
+  - image
+  - title
+  - description
+  - categories
+  page-size: 12
+- id: statistical-projects
+  contents:
+  - projects/wildlife-count-models/index.qmd
+  - projects/survival-analysis/index.qmd
+  - projects/wine-statistical-modelling/index.qmd
   type: grid
   grid-columns: 3
-  sort: "title"
-  categories: true
-  sort-ui: true
-  filter-ui: true
-  fields: [image, title, description, categories]
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields:
+  - image
+  - title
+  - description
+  - categories
   page-size: 12
+- id: multivariate-projects
+  contents:
+  - projects/cultural-participation-clustering/index.qmd
+  - projects/pca-country-profiles/index.qmd
+  type: grid
+  grid-columns: 2
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields:
+  - image
+  - title
+  - description
+  - categories
+  page-size: 12
+- id: survey-spatial-projects
+  contents:
+  - projects/agricultural-survey-estimation/index.qmd
+  - projects/respondent-driven-sampling/index.qmd
+  - projects/spatial-red-legged-partridge/index.qmd
+  type: grid
+  grid-columns: 3
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields:
+  - image
+  - title
+  - description
+  - categories
+  page-size: 12
+lang: en
 ---
 
-A selection of my academic and personal projects
-in statistical modelling, data analysis, machine
-learning and artificial intelligence.
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN]{.language-current lang=en}  /  [ES](projects-es.qmd){lang=es hreflang=es .language-other}
+:::
+
+A selection of academic research and applied projects, from statistical modelling to business intelligence and artificial intelligence. Each project explains the analytical question, methodology, results and limitations.
+
+## Business & Financial Analytics
+
+Financial performance, strategic indicators and operational data analysis.
+
+::: {#business-projects}
+:::
+
+## Machine Learning & AI
+
+Generative modelling and mathematical research.
+
+::: {#ai-projects}
+:::
+
+## Statistical Modelling
+
+Regression, count models, model diagnostics and time-to-event analysis.
+
+::: {#statistical-projects}
+:::
+
+## Multivariate Analysis
+
+Dimensionality reduction, clustering and proximity analysis.
+
+::: {#multivariate-projects}
+:::
+
+## Survey & Spatial Statistics
+
+Population estimation, survey methodology and spatial patterns.
+
+::: {#survey-spatial-projects}
+:::

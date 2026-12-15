@@ -1,0 +1,118 @@
+---
+title: Amalia Huggias Henche
+subtitle: Matemáticas · Estadística aplicada · Ciencia de datos
+toc: false
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+:::: {.home-intro}
+
+::: {.home-photo}
+![](images/profile.jpg){fig-alt="Retrato de Amalia Huggias Henche"}
+:::
+
+::: {.home-summary}
+Soy graduada en Matemáticas por la Universidad de Sevilla y actualmente curso el Máster en Estadística Aplicada de la Universidad de Granada.
+
+Me interesa la modelización estadística, especialmente en finanzas y seguros. Durante mis prácticas en NTT DATA trabajé en proyectos de inteligencia artificial y automatización para un cliente del sector bancario. En esta web reúno mis trabajos de investigación y proyectos de análisis de datos aplicados.
+
+Sevilla, España
+
+[Ver mis proyectos](projects-es.qmd){.btn .btn-primary .home-action} [Descargar CV](documents/cv.pdf){.btn .btn-outline-primary .home-action}
+:::
+
+::::
+
+## Proyectos destacados
+
+:::: {.featured-grid}
+
+::: {.featured-card}
+[![](projects/football-financial-analytics/cover.png){fig-alt="Portada del proyecto de análisis financiero de clubes"}](projects/football-financial-analytics/index-es.qmd)
+
+### [Análisis económico-financiero de clubes de fútbol](projects/football-financial-analytics/index-es.qmd)
+
+Caso práctico de LALIGA con datos ficticios para analizar la sostenibilidad financiera, el riesgo asociado a los ingresos y la flexibilidad de costes mediante un dashboard reutilizable en Power BI.
+
+*Análisis financiero · DAX · Business Intelligence*
+:::
+
+::: {.featured-card}
+[![](projects/tabular-diffusion/cover.png){fig-alt="Portada del proyecto de difusión tabular"}](projects/tabular-diffusion/index-es.qmd)
+
+### [Modelos generativos para datos tabulares](projects/tabular-diffusion/index-es.qmd)
+
+Mi Trabajo de Fin de Grado en Matemáticas sobre los fundamentos teóricos y la replicación experimental de TabDDPM para generar datos tabulares sintéticos.
+
+*Matemáticas · Python · IA generativa*
+:::
+
+::::
+
+[Ver todos los proyectos](projects-es.qmd){.btn .btn-outline-primary .home-action}
+
+## Áreas de especialización
+
+:::: {.expertise-grid}
+
+::: {.expertise-card}
+### Modelización estadística
+
+Regresión lineal y múltiple, modelos lineales generalizados (GLM), modelos logísticos, binomiales y de Poisson, modelos de efectos mixtos, de respuesta discreta y análisis de supervivencia.
+:::
+
+::: {.expertise-card}
+### Análisis multivariante
+
+Análisis de componentes principales (ACP), análisis de conglomerados, árboles de clasificación, análisis de datos de proximidad y escalamiento multidimensional métrico y no métrico (MDS).
+:::
+
+::: {.expertise-card}
+### Inferencia estadística y muestreo
+
+Estimación de parámetros, contrastes de hipótesis, ANOVA, diseño de experimentos, encuestas por muestreo y estimación poblacional.
+:::
+
+::: {.expertise-card}
+### Análisis de datos y Business Intelligence
+
+Análisis exploratorio, limpieza, transformación, visualización, ETL, dashboards interactivos, análisis financiero e indicadores estratégicos.
+:::
+
+::: {.expertise-card}
+### Aprendizaje automático e inteligencia artificial
+
+Modelización predictiva, evaluación de modelos, aprendizaje profundo, modelos de difusión, RAG, embeddings, MCP y agentes de IA.
+:::
+
+::: {.expertise-card}
+### Estadística espacial
+
+Procesamiento de datos geográficos, cartografía, sistemas de información geográfica y autocorrelación espacial.
+:::
+
+::::
+
+## Competencias técnicas
+
+::: {.skills-section}
+**Programación y computación estadística:** R, Python, MATLAB, Java, FreeFem++.
+
+**Bibliotecas de Python:** NumPy, Pandas, Polars, Matplotlib, Scikit-learn.
+
+**Business Intelligence:** Power BI, Power Query, DAX, Excel avanzado.
+
+**Herramientas de datos e IA:** Elasticsearch, ETL, Big Data, RAG, MCP.
+
+**Herramientas geoespaciales:** QGIS, datos de GBIF.
+
+**Desarrollo y reproducibilidad:** Git, GitHub, Quarto, R Markdown, Postman, Selenium, n8n, Spring Boot, REST APIs.
+:::
+
+## Sobre mí
+
+[Más sobre mi trayectoria, experiencia docente e intercambios internacionales](about-es.qmd).

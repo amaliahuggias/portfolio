@@ -1,0 +1,89 @@
+---
+title: Análisis de componentes principales en Python
+description: Reducción de la dimensionalidad de perfiles numéricos de países mediante NumPy y scikit-learn, con comprobación
+  de la implementación manual.
+author: Amalia Huggias Henche
+categories:
+- Python
+- Estadística
+- PCA
+- Análisis multivariante
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+lightbox: true
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+## Objetivo y datos
+
+¿Se pueden representar siete variables numéricas correlacionadas de distintos países mediante solo dos dimensiones sin perder la mayor parte de la variabilidad? El fichero académico `women_track_records.csv` contiene 55 países, un identificador (`COUNTRY`) y siete variables numéricas (X1–X7). El ejercicio no facilita un diccionario de datos ni unidades de medida, por lo que las conclusiones se refieren a perfiles relativos, no a clasificaciones deportivas ni a estadísticas nacionales actuales.
+
+Se elimina una fila con un valor ausente y quedan 54 perfiles completos. Cada variable se centra y divide por su desviación típica muestral para que las diferencias de unidades no dominen el análisis. Todas las correlaciones por pares son positivas (0,498–0,884); X1 y X2 presentan la mayor correlación.
+
+## Dos implementaciones
+
+Para la matriz estandarizada $Z$, se calcula $R=Z^\top Z/(n-1)$ y sus autovectores. Las coordenadas de las componentes principales son $ZV_k$, donde $V_k$ contiene los primeros $k$ autovectores. Comparo este cálculo con scikit-learn, teniendo en cuenta que el signo de los autovectores es arbitrario.
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.decomposition import PCA
+raw = pd.read_csv("women_track_records.csv").dropna()
+x = raw.select_dtypes(include="number")
+z = (x - x.mean()) / x.std(ddof=1)
+values, vectors = np.linalg.eigh(z.cov())
+order = np.argsort(values)[::-1]
+values, vectors = values[order], vectors[:, order]
+manual = z.to_numpy() @ vectors[:, :2]
+pca = PCA(n_components=2).fit(z)
+scores = pca.transform(z)
+signs = np.sign((manual * scores).sum(axis=0))
+assert np.allclose(manual, scores * signs)
+```
+
+Los autovalores cuantifican cuánta varianza estandarizada recoge cada eje. Un primer autovalor grande indica que varios indicadores originales tienden a variar conjuntamente, no que exista un factor causal. Comparar las coordenadas de las dos implementaciones comprueba el cálculo numérico, no el significado de las variables.
+
+## Resultados
+
+| Componente | Varianza explicada | Acumulada |
+|---|---:|---:|
+| CP1 | 72,46 % | 72,46 % |
+| CP2 | 8,53 % | 80,99 % |
+| CP3 | 6,33 % | 87,32 % |
+| CP4 | 5,23 % | 92,55 % |
+| CP5 | 3,82 % | 96,36 % |
+| CP6 | 2,00 % | 98,36 % |
+| CP7 | 1,64 % | 100 % |
+
+![Varianza explicada a partir de los resultados numéricos guardados.](explained-variance.png){width=620px}
+
+![Coordenadas bidimensionales originales de los países.](scores.png){width=760px}
+
+El primer eje presenta coeficientes positivos y de magnitud similar para las siete variables: Samoa Occidental e Islas Cook se sitúan en el extremo alto y Checoslovaquia en el bajo. El segundo eje contrapone X1–X3 a X4–X7, especialmente X5. Dinamarca tiene una CP2 muy negativa y CP1 próxima a cero, lo que indica un perfil relativo poco habitual, no una puntuación global alta o baja. Los países se concentran visualmente cerca del centro, pero no se distinguen grupos discretos claros. Checoslovaquia presenta un valor X6 situado 4,86 desviaciones típicas por debajo de la media, lo que aconseja un análisis de sensibilidad en lugar de eliminarlo automáticamente.
+
+Para interpretar los ejes, primero recuperaría las definiciones originales de X1–X7 y determinaría si valores mayores indican mejor o peor rendimiento. Hasta entonces, el gráfico sirve para mostrar semejanzas entre perfiles, pero no debe leerse como una clasificación de países.
+
+## Conclusiones y limitaciones
+
+Dos componentes conservan aproximadamente el 81 % de la variabilidad estandarizada y las implementaciones manual y de biblioteca coinciden salvo el signo. Esto permite una representación compacta para comparar perfiles, visualizar los datos o realizar posteriormente un análisis de conglomerados. No demuestra la existencia de factores causales latentes ni que el 81 % sea una medida de precisión predictiva. El valor ausente, el dato atípico y la falta de definiciones limitan la interpretación; una mejora sería recuperar el diccionario y comparar un ACP robusto o dejando fuera una observación cada vez. Se mantienen los nombres históricos originales de países.
+
+*Fuente: trabajo de Python del máster. El CSV original no está incluido; los resultados se conservan del PDF y el código documenta el método, no una nueva ejecución.*
+
+## Materiales de reproducción
+
+[Código Python](reproduce-pca.py) · [Instrucciones y datos necesarios](reproduction.txt).
+
+El código implementa la descomposición espectral y el ACP con scikit-learn, comprueba su concordancia salvo el signo y guarda un gráfico de coordenadas. Se necesitan el CSV y el diccionario original para verificar los resultados comunicados.
+
+
+*Las figuras y los archivos descargables se conservan en su idioma original.*

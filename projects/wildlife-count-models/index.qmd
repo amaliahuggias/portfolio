@@ -1,7 +1,6 @@
 ---
 title: Wildlife Count Modelling with GLM and GLMM
-description: Poisson and negative binomial models for repeated salamander counts at
-  mining-affected and unaffected streams.
+description: Poisson and negative binomial models for repeated salamander counts at mining-affected and unaffected streams.
 author: Amalia Huggias Henche
 categories:
 - Statistics
@@ -17,7 +16,13 @@ format:
     code-fold: true
 execute:
   enabled: false
+lightbox: true
+lang: en
 ---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
+:::
 
 ## Research question
 
@@ -27,7 +32,7 @@ Are observed salamander counts lower at mining-affected streams, and does accoun
 
 All 644 records were retained: 23 sites (12 unaffected, 11 affected), four visits and seven species/life-stage categories. The exposure is defined at site level, so 644 records are not 644 independent exposures. Counts of zero are retained; they are valid observations, not missing data. The analysis models observed counts rather than true abundance because detection probability and observation effort are not separately estimated.
 
-![Observed counts by species and mining condition, original analysis.](counts.png)
+![Observed counts by species and mining condition, original analysis.](counts.png){width=760px}
 
 ## Model development
 
@@ -52,15 +57,19 @@ AIC(m0, m1, m2)
 | Poisson GLMM | 1958.66 | Yes |
 | Negative binomial GLMM (NB2) | 1676.96 | Yes |
 
-![Comparison of model fit using reported AIC.](cover.png)
+![Comparison of model fit using reported AIC.](model-aic-comparison.png){width=620px}
 
 DHARMa residual simulation identifies substantial overdispersion in the baseline Poisson GLM (dispersion 3.8345, p < 2.2e−16). For NB2, dispersion is 0.96044 (p = 0.936), residual uniformity p = 0.5656 and zero-inflation test p = 0.348. These checks do not prove the assumptions, but support the NB2 specification over Poisson for these observations. No extra zero-inflation component is added solely because zeros are frequent.
+
+The first comparison asks whether observations from the same site should share a random effect; the second asks whether the conditional variance is adequately described by Poisson. The AIC falls by 86.80 when adding the site effect and by another 281.70 when moving to NB2. Together with the residual diagnostics, these comparisons show why a simple Poisson model is inadequate here. A lower AIC is relative evidence about model fit, not a measure of prediction accuracy.
 
 ## Estimated association
 
 The NB2 mining coefficient is −2.264. Exponentiating gives an adjusted count ratio of 0.104 (95% Wald CI 0.060–0.181), equivalent to an estimated 89.6% lower conditional mean count in affected sites, holding species, visit and random-intercept value fixed. A separate mixed logistic model of `count > 0` gives an odds ratio of 0.067 for mining; this concerns odds of observed detection, not a probability ratio or occupancy estimate.
 
-![Original conditional mean predictions; intervals describe the mean, not future individual counts.](predictions.png)
+![Original conditional mean predictions; intervals describe the mean, not future individual counts.](predictions.png){width=760px}
+
+The estimated count ratio is easier to interpret than the log coefficient: a hypothetical expected count of 10 at an unaffected site corresponds to about 1.04 at an affected site with the same model covariates and random-effect value. This is an illustration of the fitted multiplicative association, not a prediction for a particular site.
 
 ## Conclusions and application
 
@@ -69,3 +78,7 @@ The observed counts at mining-affected sites are substantially lower after adjus
 ## Reproducibility
 
 [Download original analysis code (R)](analysis.R). Data are available through the R package. [Dataset documentation](https://glmmtmb.github.io/glmmTMB/reference/Salamanders.html). The published page reports the saved analysis; source code is provided separately and is not executed during website rendering.
+
+### Execution guide
+
+[Data, dependencies and run instructions](reproduction.txt). The dataset is bundled with `glmmTMB`; no separate private dataset is required. The accompanying R workflow is derived from the original coursework, with reported results retained on this page.

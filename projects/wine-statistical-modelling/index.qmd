@@ -1,8 +1,10 @@
 ---
 title: Statistical Modelling of Wine Composition
-description: Multiple linear regression, multicollinearity, transformations and model
-  diagnostics on North Macedonian wines.
-author: Amalia Huggias Henche
+description: Multiple linear regression, multicollinearity, transformations and model diagnostics on North Macedonian wines.
+author:
+- Alicia Baena Martínez
+- Clara Ruo García Segovia
+- Amalia Huggias Henche
 categories:
 - Statistics
 - R
@@ -16,13 +18,19 @@ format:
     code-fold: true
 execute:
   enabled: false
+lightbox: true
+lang: en
 ---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
+:::
 
 ## Research question and authorship
 
 Can measured chemical properties explain alcohol content in red and white wines? This group project examines the relationship between alcohol by volume and laboratory measurements, with an emphasis on careful specification and diagnostics rather than claiming a validated industrial predictor.
 
-**Group coursework:** Alicia Baena Martínez, Clara Ruo García Segovia and Amalia Huggias Henche (MSc Applied Statistics, October 2026). The results below are joint work; individual contributions were not specified in the supplied report.
+**Group coursework:** Alicia Baena Martínez, Clara Ruo García Segovia and Amalia Huggias Henche (MSc Applied Statistics, October 2026). The results below are joint work; individual contributions were not specified in the original report.
 
 ## Data and exploratory analysis
 
@@ -30,7 +38,7 @@ The North Macedonian Red and White Wine Dataset (Cveta Martinovska, Kaggle) comb
 
 The original boxplots indicate higher typical alcohol, sugar-free extracts and volatile acidity for red wines, and higher total/free sulphur for whites. Sugar is strongly right-skewed (skewness 5.739). Correlations of density with total extract (0.93) and sugar (0.89), and of sugar with total extract (0.88), suggest that some measurements encode overlapping chemistry. No class balancing is needed simply because the response is continuous and the two types have different sample sizes.
 
-![Selected correlations from the reported exploratory analysis.](cover.png)
+![Selected correlations from the reported exploratory analysis.](selected-correlations.png){width=620px}
 
 ## Regression strategy
 
@@ -43,6 +51,8 @@ The study starts with a multiple linear regression and removes total extract fro
 | Extract without sugar | 6.75 | 6.54 |
 
 Log transformations reduce inflation for density and sugar, but the sugar-free extract still warrants caution. The values above are from the actual VIF table, rather than slightly different values quoted in the surrounding narrative.
+
+The high correlations are not only a numerical problem: related laboratory measurements may describe overlapping aspects of wine composition. Removing one of these variables helps avoid unstable interpretations of individual coefficients. Logging the positive density and sugar variables changes the functional form as well as the collinearity diagnostics. The goal is a model that can be interpreted and checked, not simply one with the largest in-sample R².
 
 ## Model selection and diagnostics
 
@@ -69,3 +79,9 @@ Density, sugar and sugar-free extract are central to explaining alcohol variatio
 ## Source
 
 [North Macedonian Red and White Wine Dataset](https://www.kaggle.com/datasets/cvetamartinovska/north-macedonian-red-and-white-wine-dataset). Original group report, October 2026. Only a portfolio summary of the joint results is presented; the report and raw data are not redistributed. The code illustrates the reported formula, not a newly fitted model.
+
+## Reproduction materials
+
+[Reconstructed R model](reproduce-wine.R) · [Data and execution instructions](reproduction.txt).
+
+This portfolio extension implements the documented final formula and basic diagnostics. It is not the original group code or an independently verified rerun; published group results remain attributed to all three authors.

@@ -1,0 +1,81 @@
+---
+title: Muestreo en poblaciones de difícil acceso
+description: Revisión crítica del muestreo dirigido por los encuestados y comprobación de estimaciones ponderadas publicadas
+  en Nairobi.
+author: Amalia Huggias Henche
+categories:
+- Estadística
+- Muestreo
+- Políticas públicas
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+lightbox: true
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+## Pregunta y contexto
+
+¿Cómo puede una encuesta llegar a jóvenes adultos que podrían quedar fuera del muestreo convencional en hogares o centros educativos? ¿Cómo cambia la estimación de prevalencias al reclutar a través de redes sociales? Este proyecto es una revisión metodológica y una replicación parcial de Jennings Mayo-Wilson et al. (2020), no un trabajo de campo propio.
+
+El estudio reclutó a residentes kenianos de 18 a 22 años en Korogocho y Kawangware, Nairobi, en abril de 2017. La muestra analítica incluyó 350 participantes, 175 por asentamiento, tras las exclusiones. Se seleccionaron intencionadamente 20 participantes iniciales (semillas), se sustituyeron tres que no consiguieron reclutar y cada encuestado podía invitar a un máximo de tres contactos elegibles mediante cupones numerados. Se alcanzaron seis oleadas de reclutamiento y el objetivo en ocho días; se devolvieron 327 de los 365 cupones.
+
+## Estrategia de estimación
+
+Los participantes con más contactos elegibles tienen mayor probabilidad de ser reclutados. El estimador de Volz–Heckathorn (RDS-II) aproxima las probabilidades relativas de inclusión mediante el tamaño declarado de la red $d_i$:
+
+$$\widehat P_{RDS-II}=\frac{\sum_i y_i/d_i}{\sum_i 1/d_i}.$$
+
+Es un estimador de razón de tipo Hájek, no un estimador de Horvitz–Thompson exactamente insesgado respecto al diseño. El estudio original obtuvo los pesos con RDSAT y analizó las prevalencias en STATA. En mi trabajo comprobé determinadas estimaciones publicadas utilizando los microdatos públicos y los pesos suministrados (`sampling_weights`). Seis de los 356 registros no contenían datos de la encuesta, por lo que quedaron 350; se excluyó una respuesta del denominador correspondiente al nivel educativo.
+
+```r
+# For a binary indicator and supplied sampling weights:
+valid <- !is.na(y) & !is.na(w)
+mean(y[valid])
+sum(w[valid] * y[valid]) / sum(w[valid])
+```
+
+La ponderación inversa al tamaño de la red se entiende comparando dos participantes hipotéticos con 5 y 20 contactos elegibles: según la aproximación RDS-II, el primero recibe un peso sin normalizar cuatro veces mayor que el segundo. Así se intenta compensar la desigualdad de oportunidades de reclutamiento, siempre que las condiciones de la red y del reclutamiento se aproximen al modelo. En este trabajo utilizo los pesos publicados y no los recalculo mediante el ejemplo.
+
+## Resultados
+
+| Característica | Sin ponderar | Ponderado | Publicado (redondeado) |
+|---|---:|---:|---:|
+| Educación primaria | 49,28 % | 52,09 % | 52 % |
+| Educación secundaria o superior | 49,86 % | 47,14 % | 47 % |
+| Desempleo en los últimos siete días | 63,71 % | 68,17 % | 68 % |
+
+![Estimaciones ponderadas y sin ponderar del trabajo original.](weighted-estimates.png){width=620px}
+
+Las tres estimaciones ponderadas coinciden con la publicación después de redondear. En particular, el ajuste aumenta la estimación del desempleo en 4,46 puntos porcentuales. Esto cambia la interpretación de la desventaja laboral en la muestra, pero no demuestra que la estimación ponderada esté más cerca del verdadero valor poblacional. Los pesos publicados suman aproximadamente 350, pero no se reproducen exactamente normalizando la inversa de `NetworkSize`. Se verifican las estimaciones publicadas, no se reconstruye todo el algoritmo de ponderación.
+
+La ponderación modifica los resultados en distintas direcciones: la educación primaria aumenta 2,81 puntos porcentuales, la secundaria o superior disminuye 2,72 y el desempleo aumenta 4,46. En una encuesta destinada a orientar políticas de empleo o apoyo educativo, estas diferencias merecen comunicarse junto con las estimaciones sin ponderar y la incertidumbre del diseño.
+
+## Conclusiones y limitaciones
+
+El reclutamiento por redes permitió alcanzar el tamaño objetivo rápidamente y llegar a personas fuera de las instituciones formales. Sin embargo, pueden quedar excluidas las personas aisladas, declararse incorrectamente el tamaño de la red (alrededor del 9 % no pudo cuantificarlo) y producirse reclutamiento selectivo; además, las mujeres se incorporaron más lentamente en uno de los asentamientos. El estudio evitó registros duplicados, alejándose del muestreo teórico con reemplazamiento. Para usar estos resultados en políticas públicas habría que estudiar cobertura, patrones de reclutamiento, sensibilidad a la ponderación e incertidumbre antes de asignar recursos en función de las prevalencias. No se reproducen datos individuales sensibles.
+
+## Fuentes
+
+- Jennings Mayo-Wilson et al. (2020), *PLOS ONE*, 15(4), e0231248: [Artículo](https://doi.org/10.1371/journal.pone.0231248).
+- Jennings Mayo-Wilson (2019), [RDS Dataset Kenya, v1](https://doi.org/10.17632/xdk2frn44k.1).
+
+*Fuente: trabajo del máster, diciembre de 2026. Solo se incluyen resultados agregados.*
+
+## Materiales de reproducción
+
+[CSV con estimaciones agregadas](reported-estimates.csv) · [Código R de comprobación](check-rds-estimates.R) · [Instrucciones](reproduction.txt).
+
+Estos archivos verifican los cambios y redondeos publicados en el artículo. La estimación completa a nivel individual requiere los datos originales y la codificación de variables; no se reconstruyen de manera independiente los pesos publicados.
+
+
+*Las figuras y los archivos descargables se conservan en su idioma original.*

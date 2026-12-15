@@ -1,119 +1,50 @@
-
 ---
-title: "About me"
-subtitle: "Academic background, professional experience and technical skills"
+title: About me
+subtitle: Education, experience and interests
 toc: true
+lang: en
 ---
 
-## Professional profile
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN]{.language-current lang=en}  /  [ES](about-es.qmd){lang=es hreflang=es .language-other}
+:::
 
-I am a Mathematics graduate and a Master's student in
-Applied Statistics, with professional experience in
-artificial intelligence, automation and data-driven
-solutions.
+## My academic journey
 
-My background combines mathematical foundations,
-statistical modelling and software development, with
-a particular interest in solving real-world problems
-through data analysis.
+I enjoy the mathematical side of statistics, but I am also interested in what happens when a method is applied to real data: which assumptions matter, how much uncertainty remains, and how the results can be explained.
 
-## Education
+I completed my degree in Mathematics at the University of Seville (2022–2026). My bachelor's thesis focused on the mathematical foundations of diffusion models and their application to synthetic tabular data. I am now pursuing an MSc in Applied Statistics at the University of Granada (2026–2027), with a master's thesis focused on age-period-cohort models and their applications in insurance.
 
-### MSc in Applied Statistics
+## Learning through professional experience
 
-**University of Granada | 2026–2027**
+Between February and August 2026, I completed an internship at NTT DATA Spain, working within an IT architecture team for a banking client. It gave me the opportunity to approach technical problems in a business environment, collaborate with colleagues and learn how data, automation and artificial intelligence can support day-to-day processes.
 
-Main areas of study:
+Presenting weekly progress reports to project managers was also an important part of the experience. It helped me understand the value of communicating results clearly, explaining decisions and working towards shared objectives.
 
-- Generalized Linear Models
-- Multivariate Statistical Analysis
-- Statistical Inference
-- Sampling Methods
-- Statistical Computing
-- Predictive Modelling
+## Teaching and volunteering
 
-**Master's thesis:** Age-period-cohort models with
-applications in insurance.
+Since 2021, I have been tutoring mathematics to secondary and upper-secondary school students. Teaching has helped me develop patience, adaptability and the ability to explain complex ideas in different ways, depending on each student's needs.
 
-### BSc in Mathematics
+During 2024–2025, I volunteered with Fundación Persán, providing educational support to people at risk of social exclusion. I have also volunteered to help young migrants learn Spanish in preparation for entering secondary school. Teaching Spanish and mathematics to different students has made me pay attention to how I explain an idea, rather than assuming that one explanation works for everyone.
 
-**University of Seville | 2022–2026**
+## International experiences
 
-Academic background in mathematics, statistical
-modelling, numerical methods and computational techniques.
+My international experiences have been an important part of my personal development:
 
-**Bachelor's thesis:** Diffusion models applied to
-tabular data (TabDDPM).
+- **2017–2019:** European intercultural exchange project involving Spain, Germany and Poland, with educational and cultural activities.
+- **2019:** One-month academic stay at Polam Hall School in Darlington, England, to practise and improve my English.
+- **Germany:** Participation in several bilateral exchanges, developing language skills, independence and intercultural understanding.
 
-## Professional experience
+**Languages:** Spanish (native), English (B2) and German (B2).
 
-### NTT DATA Spain
+## How I work
 
-**Internship | February – August 2026**
+When I work on a problem, I like to understand the reasoning behind each step. I try to organise my work and communicate progress clearly, while being open to other ways of approaching a problem.
 
-IT Architecture, Artificial Intelligence and Automation.
+In a statistical analysis, that means checking whether the data and assumptions support the conclusions and being able to explain why I chose a particular method.
 
-- Data processing and transformation using Python.
-- Development of RAG architectures.
-- Vector databases and embeddings.
-- Model Context Protocol (MCP) integration.
-- Workflow automation.
-- Dashboard development and data visualization.
-- API integration and data extraction.
-- Backend development with Spring Boot.
+## Looking ahead
 
-## Technical skills
+I would like to build my career in applied statistics and data analysis, with a particular interest in finance and insurance. My current focus is to gain experience applying statistical methods to real projects.
 
-### Statistical methods
-
-- Regression analysis
-- Generalized linear models
-- Multivariate analysis
-- Statistical inference
-- Analysis of variance
-- Predictive model evaluation
-
-### Programming languages
-
-- R
-- Python
-- MATLAB
-- Java
-
-### Data Science and Artificial Intelligence
-
-- NumPy
-- Pandas
-- Scikit-learn
-- Machine Learning
-- Deep Learning
-- RAG and MCP
-- ETL
-
-### Business Intelligence and tools
-
-- Power BI
-- Power Query
-- Excel
-- Quarto
-- Git
-- Elasticsearch
-- Postman
-
-## Languages
-
-| Language | Level |
-|----------|-------|
-| Spanish  | Native |
-| English  | B2 |
-| German   | B2 |
-
-## Certifications and additional training
-
-- Advanced Excel — Santander Open Academy
-- Advanced Power BI — Santander Open Academy
-- Spring Boot 4 and Spring Framework — Udemy
-
-## Curriculum Vitae
-
-[Download my CV (PDF)](documents/CV.pdf){.btn .btn-primary}
+[Explore my projects](projects.qmd){.btn .btn-primary .home-action} [Download CV](documents/cv.pdf){.btn .btn-outline-primary .home-action}

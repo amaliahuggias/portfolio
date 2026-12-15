@@ -1,7 +1,6 @@
 ---
 title: Survey Sampling for Hard-to-Reach Populations
-description: Critical assessment of respondent-driven sampling and verification of
-  published weighted estimates in Nairobi.
+description: Critical assessment of respondent-driven sampling and verification of published weighted estimates in Nairobi.
 author: Amalia Huggias Henche
 categories:
 - Statistics
@@ -15,7 +14,13 @@ format:
     code-fold: true
 execute:
   enabled: false
+lightbox: true
+lang: en
 ---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
+:::
 
 ## Question and context
 
@@ -38,6 +43,8 @@ mean(y[valid])
 sum(w[valid] * y[valid]) / sum(w[valid])
 ```
 
+The reason for using inverse network size is easiest to see by comparing two hypothetical participants with 5 and 20 eligible contacts: under the RDS-II approximation, the first receives four times the unnormalized weight of the second. This compensates for unequal opportunities to be recruited, assuming the network and recruitment conditions are sufficiently close to the model. In this study I use the published weights, rather than recalculating them from this illustration.
+
 ## Results
 
 | Characteristic | Unweighted | Weighted | Published (rounded) |
@@ -46,9 +53,11 @@ sum(w[valid] * y[valid]) / sum(w[valid])
 | Secondary education or higher | 49.86% | 47.14% | 47% |
 | Unemployed in last seven days | 63.71% | 68.17% | 68% |
 
-![Unweighted and weighted estimates reported in the coursework.](cover.png)
+![Unweighted and weighted estimates reported in the coursework.](weighted-estimates.png){width=620px}
 
-All three weighted estimates agree with the publication after rounding. In particular, adjustment increases the unemployment estimate by 4.46 percentage points. This changes the substantive picture of employment disadvantage in the sample; it does not prove that the weighted estimate is closer to the unknown population value. The supplied weights sum to approximately 350 but are not exactly reproduced by normalizing the inverse of `NetworkSize`. This is a verification of reported estimates, not a reconstruction of the entire weighting algorithm.
+All three weighted estimates agree with the publication after rounding. In particular, adjustment increases the unemployment estimate by 4.46 percentage points. This changes the substantive picture of employment disadvantage in the sample; it does not prove that the weighted estimate is closer to the unknown population value. The published weights sum to approximately 350 but are not exactly reproduced by normalizing the inverse of `NetworkSize`. This is a verification of reported estimates, not a reconstruction of the entire weighting algorithm.
+
+The three estimates reveal that the weighting changes the picture in different directions: primary education increases by 2.81 percentage points, secondary education or higher falls by 2.72 points, and unemployment increases by 4.46 points. For a survey intended to guide employment or educational support, these are differences worth reporting alongside the unweighted figures and the uncertainty of the sampling procedure.
 
 ## Conclusions and limitations
 
@@ -60,3 +69,9 @@ Network recruitment was operationally effective in reaching the target quickly a
 - Jennings Mayo-Wilson (2019), [RDS Dataset Kenya, v1](https://doi.org/10.17632/xdk2frn44k.1).
 
 *Source: MSc coursework, December 2026. Only aggregate results are included.*
+
+## Reproduction materials
+
+[Reported aggregate CSV](reported-estimates.csv) · [R verification script](check-rds-estimates.R) · [Instructions](reproduction.txt).
+
+These files verify the reported changes and rounding against the article. Full individual-level estimation requires the source dataset and variable coding; the published weights are not independently reconstructed.

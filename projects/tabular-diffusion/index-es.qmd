@@ -1,0 +1,243 @@
+---
+title: Modelos generativos para datos tabulares
+description: Trabajo de Fin de Grado sobre los fundamentos matemáticos de la difusión y la replicación experimental de TabDDPM
+  con datos sanitarios y financieros.
+image: cover.png
+categories:
+- Aprendizaje profundo
+- Estadística
+- IA generativa
+- Python
+author: Amalia Huggias Henche
+toc: true
+lightbox: true
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+**Trabajo de Fin de Grado en Matemáticas · Universidad de Sevilla · 2026**  
+Tutor: Prof. Miguel Ángel Gutiérrez Naranjo
+
+[Descargar memoria completa (PDF, español)](thesis.pdf){.btn .btn-primary}
+
+## Planteamiento de la investigación
+
+¿Se pueden utilizar datos tabulares sintéticos para entrenar modelos predictivos cuyo rendimiento sea similar al de los entrenados con datos reales? Este TFG aborda la pregunta desde dos perspectivas complementarias: los fundamentos matemáticos de la difusión probabilística y la replicación experimental de TabDDPM, una arquitectura diseñada para tablas heterogéneas.
+
+A diferencia de las imágenes, las tablas combinan variables con distintas escalas, distribuciones y tipos de medida. Un modelo debe generar valores válidos para cada variable y preservar relaciones útiles entre ellas. Esto resulta especialmente relevante en el análisis sanitario y financiero, donde el acceso a observaciones sensibles puede estar restringido y las clases minoritarias poco representadas.
+
+:::: {.expertise-grid}
+
+::: {.expertise-card}
+### 98,04 % de utilidad predictiva de referencia
+
+Medida agregada calculada en el TFG a partir de los resultados macro F1 de referencia con múltiples semillas. No es una tasa de acierto ni una evaluación local multisemilla verificada independientemente.
+:::
+
+::: {.expertise-card}
+### 2 conjuntos de datos de referencia
+
+Diabetes y Churn2, que representan datos numéricos y mixtos, respectivamente.
+:::
+
+::: {.expertise-card}
+### 26.500 registros sintéticos
+
+500 registros clínicos y 26.000 de clientes generados en los experimentos de replicación.
+:::
+
+::: {.expertise-card}
+### 30.000 iteraciones de entrenamiento
+
+Por conjunto de datos, con la implementación de referencia ejecutada en CPU.
+:::
+
+::::
+
+## Mi aportación
+
+Estudié la construcción matemática de los modelos probabilísticos de difusión con eliminación de ruido (DDPM), incluidas las distribuciones de transición, el objetivo variacional y el procedimiento de muestreo inverso. A continuación investigué cómo TabDDPM adapta estas ideas a variables numéricas y categóricas y realicé una replicación independiente utilizando la implementación de referencia de sus autores. Mi aportación consiste en el análisis matemático, el entrenamiento y muestreo en CPU y la interpretación de la evaluación, no en la invención de una arquitectura nueva. Los registros de entrenamiento archivados y una evaluación local de CatBoost aportan evidencia directa de la ejecución. Una revisión posterior del archivo identificó las tablas multisemilla como archivos originales de referencia sin modificaciones; se distinguen de los resultados locales más adelante.
+
+## Fundamentos matemáticos
+
+### Difusión directa: de las observaciones al ruido
+
+Un modelo de difusión define una secuencia de transformaciones aleatorias que destruye gradualmente la información de una observación. Para datos continuos, sea $x_0$ una observación original y $\beta_t\in(0,1)$ una pauta de ruido preestablecida. La transición directa es:
+
+$$
+q(x_t\mid x_{t-1})=\mathcal N\bigl(x_t;\sqrt{1-\beta_t}\,x_{t-1},\beta_t I\bigr).
+$$
+
+Si escribimos $\alpha_t=1-\beta_t$ y $\bar\alpha_t=\prod_{s=1}^t\alpha_s$, la distribución marginal tiene una expresión cerrada. Esto permite muestrear directamente una observación perturbada en un instante determinado:
+
+$$
+x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon,\qquad \varepsilon\sim\mathcal N(0,I).
+$$
+
+A medida que disminuye el coeficiente acumulado de señal, la observación se aproxima al ruido. Esta construcción permite generar ejemplos de entrenamiento con diferentes niveles de ruido sin simular todas las transiciones anteriores.
+
+![Esquema de los procesos de difusión directa e inversa. Las nubes de puntos son ilustrativas, no registros experimentales generados.](diffusion-process.png){fig-alt="Cuatro etapas de una nube de puntos que se convierte en ruido y una flecha inversa que representa la generación aprendida." width=620px}
+
+### Difusión inversa: aprender a generar observaciones
+
+El proceso inverso aprende una transición parametrizada $p_\theta(x_{t-1}\mid x_t)$ que elimina progresivamente el ruido. Entrenar una red neuronal para predecir el ruido añadido permite estimar estas transiciones. Una vez entrenado, el modelo parte de ruido aleatorio y muestrea repetidamente las transiciones inversas para generar una observación nueva.
+
+En la memoria desarrollo la cota inferior de la evidencia (ELBO) mediante inferencia variacional, la factorización de Markov y la divergencia de Kullback–Leibler. El objetivo resultante conecta el modelo generativo probabilístico con un problema de optimización tratable. Para el bloque continuo, la pérdida simplificada de predicción del ruido es:
+
+$$
+\mathcal L_{\mathrm{cont}}=\mathbb E_{t,x_0,\varepsilon}\left[\|\varepsilon-\varepsilon_\theta(x_t,t)\|^2\right].
+$$
+
+Esto explica por qué puede entrenarse la red mediante un objetivo de error cuadrático aunque su finalidad sea generar muestras de una distribución compleja.
+
+## TabDDPM: adaptar la difusión a datos tabulares
+
+Un proceso de difusión gaussiana estándar no respeta directamente el soporte discreto de las variables categóricas. TabDDPM resuelve esta cuestión utilizando dos procesos de ruido complementarios dentro de una red de eliminación de ruido compartida.
+
+| Tipo de variable | Preprocesamiento | Perturbación directa | Objetivo de aprendizaje |
+|---|---|---|---|
+| Numérica | Transformación cuantil gaussiana | Ruido gaussiano | Predecir el ruido añadido |
+| Categórica | Representación one-hot | Difusión multinomial | Estimar probabilidades de la categoría original |
+
+Para una variable continua con función de distribución $F$, la transformación $\Phi^{-1}(F(x))$ lleva su distribución marginal a una normal estándar bajo las condiciones teóricas expuestas en la memoria. En la práctica, la transformación cuantil empírica aproxima esta aplicación. Para una variable categórica de $K$ niveles, la transición es:
+
+$$
+q(x_t\mid x_{t-1})=\operatorname{Cat}\left(x_t;(1-\beta_t)x_{t-1}+\frac{\beta_t}{K}\mathbf 1\right).
+$$
+
+Esta transición mezcla la categoría actual con una distribución uniforme sobre sus niveles posibles, en lugar de añadir ruido continuo a un código categórico. La transición inversa categórica se construye a partir de la posterior de la cadena directa y una estimación aprendida de las probabilidades originales de las categorías.
+
+La red recibe ambos bloques de variables perturbadas y el instante. Como se desarrolla en el capítulo 6, la función objetivo combina el error de predicción de ruido continuo y una pérdida variacional categórica basada en la divergencia KL (promediada entre variables categóricas). El condicionamiento conjunto es importante: el modelo aprende del registro completo, no únicamente de distribuciones marginales ajustadas por separado.
+
+## Diseño experimental
+
+La replicación utiliza la implementación oficial de TabDDPM y el marco de evaluación de eficiencia de aprendizaje automático (MLE, *Machine Learning Efficiency*). Los dos conjuntos de referencia presentan estructuras diferentes:
+
+| Propiedad | Diabetes | Churn2 |
+|---|---:|---:|
+| Aplicación | Clasificación clínica | Abandono de clientes |
+| Predictores numéricos | 8 | 7 |
+| Predictores categóricos | 0 | 4 |
+| Registros generados | 500 | 26.000 |
+| Iteraciones de entrenamiento | 30.000 | 30.000 |
+
+La evaluación mantiene separados los datos reales de prueba del entrenamiento. Los clasificadores posteriores se entrenan por separado con datos reales y sintéticos y se evalúan en el mismo conjunto real de prueba. Macro F1 da igual peso a cada clase promediando sus puntuaciones F1, lo que resulta útil cuando las frecuencias de las clases difieren.
+
+![Protocolo de evaluación: los entrenamientos con datos reales y sintéticos se evalúan sobre el mismo conjunto real de prueba.](evaluation-protocol.png){fig-alt="Los datos reales de entrenamiento se usan para entrenar clasificadores de referencia y un modelo de difusión; los datos sintéticos entrenan otros clasificadores. Todos se evalúan con datos reales reservados." width=620px}
+
+La memoria describe una batería más amplia de clasificadores; en las tablas 8.1 y 8.3 aparecen cinco. Por ello, el portfolio presenta esos cinco sin añadir un resultado de XGBoost inexistente. Las puntuaciones son medias multisemilla de referencia recogidas en el TFG. Los seis JSON de evaluación archivados coinciden con el commit original tras normalizar los saltos de línea.
+
+## Comportamiento del entrenamiento
+
+### Diabetes: datos numéricos
+
+Los ocho predictores se trataron como continuos. La pérdida multinomial permaneció en cero, como era de esperar con esa configuración. La pérdida total registrada disminuyó de 0,8258 en el paso 500 a 0,4442 en el paso 30.000. En el TFG consta un tiempo de cómputo de 6 minutos y 44 segundos para el cálculo comunicado de este experimento.
+
+![Pérdida de entrenamiento de Diabetes — figura 8.1 del TFG original.](diabetes-loss.png){width=620px}
+
+### Churn2: datos mixtos
+
+Los siete predictores numéricos y cuatro categóricos activan ambos componentes de pérdida. La pérdida total disminuyó de 1,4833 en el paso 500 a 0,9284 en el paso 30.000, con componentes finales gaussiana y multinomial de 0,3438 y 0,5846. El entrenamiento en CPU duró 18 horas, 23 minutos y 55 segundos, según la memoria.
+
+![Pérdidas de entrenamiento de Churn2 y componentes gaussiana y multinomial — figura 8.6 del TFG.](churn-loss.png){width=760px}
+
+Las curvas ilustran los distintos componentes activos de la pérdida. Sus magnitudes absolutas no permiten ordenar los conjuntos de datos, pues las estructuras de variables y los objetivos difieren. La disminución de la pérdida es evidencia de progreso en la optimización, pero no demuestra por sí sola convergencia a la distribución conjunta verdadera.
+
+## Resultados predictivos de referencia
+
+![Macro F1 en el conjunto real reservado de prueba para los cinco clasificadores.](classifier-comparison.png){fig-alt="Comparación de macro F1 de cinco clasificadores entrenados con datos reales y sintéticos en Diabetes y Churn2." width=760px}
+
+| Clasificador | Diabetes real | Diabetes sintético | Churn2 real | Churn2 sintético |
+|---|---:|---:|---:|---:|
+| Árbol de decisión | 0,6623 | 0,6540 | 0,6913 | 0,6845 |
+| Modelo lineal | 0,7036 | 0,6399 | 0,5719 | 0,6163 |
+| MLP | 0,7544 | 0,7538 | 0,7412 | 0,7500 |
+| Random Forest | 0,7626 | 0,7603 | 0,7353 | 0,7373 |
+| CatBoost | 0,7849 | 0,7398 | 0,7403 | 0,7548 |
+
+Fuente: tablas 8.1 y 8.3 de la memoria, páginas impresas 68 y 71, contrastadas con los JSON originales de evaluación sin modificar. Son resultados de referencia, no ejecuciones locales multisemilla verificadas de forma independiente.
+
+### Interpretación
+
+**Diabetes.** Las puntuaciones MLP y Random Forest cambian solo 0,0006 y 0,0023, respectivamente, al entrenar con datos sintéticos en lugar de reales. El modelo lineal presenta la mayor disminución (0,0637). La utilidad predictiva es elevada en conjunto, pero no se conserva por igual para todos los clasificadores. Random Forest es el mejor clasificador entrenado con datos sintéticos en este experimento (0,7603), mientras que CatBoost es el mejor con datos reales (0,7849).
+
+**Churn2.** Cuatro de los cinco clasificadores entrenados con datos sintéticos obtienen puntuaciones de prueba superiores a sus equivalentes entrenados con datos reales. CatBoost alcanza 0,7548 frente a 0,7403 con datos reales. Es alentador para el caso de variables mixtas, pero las diferencias no demuestran mejoras estadísticamente significativas ni una ventaja general de los datos sintéticos sin estimaciones de variabilidad y más experimentos independientes.
+
+### Utilidad agregada y comparación con el artículo de referencia
+
+Para cada conjunto, la memoria resume las diferencias absolutas de macro F1 de prueba entre los cinco clasificadores:
+
+$$
+d=\frac{1}{5}\sum_{j=1}^5|F_{1,j}^{\mathrm{real}}-F_{1,j}^{\mathrm{synthetic}}|,\qquad U=100(1-d).
+$$
+
+| Conjunto | Diferencia absoluta media | Utilidad |
+|---|---:|---:|
+| Diabetes | 0,0240 | 97,60 % |
+| Churn2 | 0,0153 | 98,47 % |
+| Global (igual peso por conjunto) | 0,01965 | 98,04 % |
+
+La puntuación agregada mide descriptivamente la concordancia predictiva, no la exactitud, la probabilidad de clasificación correcta ni directamente la fidelidad distribucional. La discrepancia global es de unos 1,97 puntos porcentuales de macro F1 de media.
+
+La memoria compara el CatBoost entrenado con datos sintéticos con los valores redondeados del artículo (0,740 y 0,755). Como los archivos multisemilla archivados son resultados originales de referencia sin cambios, esa comparación no valida de forma independiente la replicación local. Para Churn2 se dispone de un resultado local separado, descrito a continuación.
+
+## Evidencias de la replicación local
+
+El árbol de trabajo Git archivado identifica el repositorio oficial TabDDPM en el commit `b476257dd460b778ba09eb97f7a51d6490fa17f8`. Al compararlo se identifican tres archivos modificados: las dos configuraciones experimentales y `tab_ddpm/utils.py`. Este último añade una conversión de índices de corte a tensores enteros en `sliced_logsumexp`. Ambas configuraciones seleccionan CPU; el directorio de salida de Churn2 se denominaba `exp/gbsg/ddpm_cb_best`, pero la configuración y los metadatos identifican explícitamente Churn2. Los registros locales de ambos entrenamientos contienen 300 puntos de control, uno cada 100 iteraciones, y coinciden con los scripts de representación originales en los puntos cada 500 pasos.
+
+| Configuración | Diabetes | Churn2 |
+|---|---:|---:|
+| Entrenamiento / validación / prueba reales | 491 / 123 / 154 | 6.400 / 1.600 / 2.000 |
+| Tamaños de capas ocultas MLP | 128, 512 | 512, 1024, 1024, 1024, 1024, 512 |
+| Pasos de difusión | 1.000 | 100 |
+| Pasos de optimización | 30.000 | 30.000 |
+| Tamaño de lote | 4.096 | 4.096 |
+| Tasa de aprendizaje | 0,00001151 | 0,00080571 |
+| Normalización numérica | Cuantil | Cuantil |
+| Dispositivo | CPU | CPU |
+
+Los pasos de difusión y de optimización son distintos: los primeros controlan el proceso de ruido y los segundos cuentan actualizaciones de parámetros. Las configuraciones, la modificación exacta de código y los registros están disponibles en los materiales de reproducción.
+
+### Evaluación local de una ejecución de CatBoost (Churn2)
+
+El archivo local contiene `results_catboost.json` de un clasificador entrenado con 26.000 registros sintéticos de Churn2 y evaluado con 2.000 registros reales de prueba. Su macro F1 es **0,7449**, su exactitud 85,45 % y ROC AUC 0,8577. Es un resultado de una sola ejecución, distinto de la media multisemilla de referencia de 0,7548.
+
+![F1 por clase del CatBoost local sobre los datos reales de prueba de Churn2.](local-churn-catboost.png){width=620px}
+
+La clase minoritaria (407 de los 2.000 registros de prueba) presenta sensibilidad de 0,4889 y F1 de 0,5776; la mayoritaria, sensibilidad de 0,9479 y F1 de 0,9121. La exactitud global oculta así una detección más débil de la clase minoritaria. Esta distinción es importante en retención de clientes y análisis de riesgos, donde omitir un evento minoritario puede ser costoso. La ejecución aislada no demuestra equivalencia estadística con la media de referencia y el archivo no contiene una evaluación local multisemilla independiente de Diabetes.
+
+## Aplicaciones prácticas
+
+- **Sanidad:** los datos sintéticos de entrenamiento pueden facilitar experimentos metodológicos cuando el acceso a registros clínicos es limitado. El capítulo 7 revisa una aplicación publicada sobre cáncer de pulmón; es un estudio de literatura, no un experimento clínico propio.
+- **Análisis financiero:** Churn2 ilustra cómo modelizar conjuntamente atributos heterogéneos de clientes para una clasificación posterior. Motiva futuras pruebas de retención, riesgo de crédito y seguros; estas últimas tareas no se evaluaron en el TFG.
+- **Investigación y desarrollo:** la formulación matemática ayuda a explicar el comportamiento de la arquitectura en lugar de tratar la IA generativa como una caja negra.
+
+## Limitaciones y líneas futuras
+
+La concordancia predictiva por sí sola no demuestra que la distribución generada reproduzca todas las marginales, dependencias o subgrupos poco frecuentes. Tampoco demuestra anonimato, cumplimiento normativo ni privacidad diferencial. Una evaluación más amplia examinaría distribuciones marginales y conjuntas, comportamiento de clases minoritarias, variabilidad entre semillas, ataques a la privacidad y métodos de entrenamiento formalmente privados. La memoria también identifica la difusión latente híbrida y el condicionamiento multimodal como líneas futuras.
+
+## Reproducibilidad y referencias
+
+La memoria contiene las demostraciones matemáticas, las tablas experimentales y los gráficos de entrenamiento. La arquitectura y el procedimiento de entrenamiento de referencia corresponden a Kotelnikov et al. ([repositorio oficial](https://github.com/yandex-research/tab-ddpm), licencia MIT).
+
+[Descargar materiales de replicación (ZIP)](replication-materials.zip){.btn .btn-primary}
+
+El paquete seleccionado contiene las configuraciones locales originales para CPU, los registros de entrenamiento y scripts de representación, la modificación exacta de compatibilidad, la evaluación local de CatBoost, los JSON de referencia identificados por separado, la licencia y lista de dependencias originales y una guía propuesta para repetir las ejecuciones en directorios aislados. Excluye datos, pesos de modelos, cachés e implementaciones de comparación no relacionadas. No se conoce el entorno histórico completo y la guía no se ha probado de principio a fin.
+
+Los materiales complementarios reproducen **los cálculos agregados de referencia y el gráfico comparativo de las tablas de la memoria**, no el entrenamiento del modelo de difusión:
+
+- [Resultados macro F1 de referencia (CSV)](macro-f1-results.csv)
+- [Código de resumen y gráfico (Python)](summarise-results.py)
+- [Memoria completa (PDF, español, 89 páginas)](thesis.pdf)
+
+Referencias seleccionadas de la memoria:
+
+- Ho, J., Jain, A. & Abbeel, P. (2020). *Denoising Diffusion Probabilistic Models*. NeurIPS.
+- Kotelnikov, A., Baranchuk, D., Rubachev, I. & Babenko, A. (2023). *TabDDPM: Modelling Tabular Data with Diffusion Models*. ICML.
+- Tanwar, M. et al. (2025). *AI-Driven Synthetic Data for Better Lung Cancer Prediction with TabDDPM and CTGAN*. ICAAIC. DOI: 10.1109/ICAAIC64647.2025.11330602.
+
+
+*Las figuras y los archivos descargables se conservan en su idioma original.*

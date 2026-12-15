@@ -1,7 +1,7 @@
 ---
 title: Principal Component Analysis in Python
-description: Dimensionality reduction of country-level numeric profiles using NumPy
-  and scikit-learn, with a manual implementation check.
+description: Dimensionality reduction of country-level numeric profiles using NumPy and scikit-learn, with a manual implementation
+  check.
 author: Amalia Huggias Henche
 categories:
 - Python
@@ -16,7 +16,13 @@ format:
     code-fold: true
 execute:
   enabled: false
+lightbox: true
+lang: en
 ---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
+:::
 
 ## Objective and data
 
@@ -45,6 +51,8 @@ signs = np.sign((manual * scores).sum(axis=0))
 assert np.allclose(manual, scores * signs)
 ```
 
+The eigenvalues quantify how much of the standardized variance is captured along each axis. A large first eigenvalue indicates that several original indicators tend to vary together; it does not identify a causal factor. Comparing scores from both implementations checks the numerical calculation rather than the substantive meaning of the variables.
+
 ## Results
 
 | Component | Explained variance | Cumulative |
@@ -57,14 +65,22 @@ assert np.allclose(manual, scores * signs)
 | PC6 | 2.00% | 98.36% |
 | PC7 | 1.64% | 100% |
 
-![Explained variance based on the saved numerical results.](cover.png)
+![Explained variance based on the saved numerical results.](explained-variance.png){width=620px}
 
-![Original two-dimensional country scores.](scores.png)
+![Original two-dimensional country scores.](scores.png){width=760px}
 
 The first axis has positive and similarly sized coefficients across all seven variables: Western Samoa and Cook Islands lie toward the high end, while Czechoslovakia lies toward the low end. The second axis contrasts X1–X3 with X4–X7, especially X5. Denmark has a notably negative PC2 and near-zero PC1, indicating an unusual relative profile, not simply a high or low overall score. Countries cluster visually near the centre, but there are no clear discrete groups. Czechoslovakia has an X6 value 4.86 standard deviations below the mean, warranting a sensitivity analysis rather than automatic deletion.
+
+For interpretation, I would first recover the original definitions of X1–X7 and establish whether larger values indicate better or worse performance. Until then, the scores plot is useful for showing similarities among profiles but should not be read as a ranking of countries.
 
 ## Conclusions and limitations
 
 Two components retain roughly 81% of standardized variation and the manual and library implementations agree up to sign. This supports a compact representation for exploratory comparison, visualization or a later clustering model. It does not establish latent causal factors, nor is 81% a measure of predictive accuracy. The missing data, outlier and unknown variable definitions limit substantive interpretation; an improved project would obtain the data dictionary and compare robust or leave-one-out PCA. Original historical country labels are preserved.
 
-*Source: MSc Python coursework. The original CSV is not included in the materials received; results are preserved from the PDF and the code above documents the method, not a fresh execution.*
+*Source: MSc Python coursework. The original CSV is not included in this archive; results are preserved from the PDF and the code above documents the method, not a fresh execution.*
+
+## Reproduction materials
+
+[Python script](reproduce-pca.py) · [Instructions and data requirements](reproduction.txt).
+
+The script implements both eigendecomposition and scikit-learn PCA, checks their agreement up to component signs, and saves a scores plot. The original CSV and variable dictionary are still needed to verify the reported results.

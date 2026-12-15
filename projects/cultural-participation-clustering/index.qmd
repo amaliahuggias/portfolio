@@ -1,7 +1,7 @@
 ---
 title: 'Regional Cultural Participation: Clustering and Proximity Analysis'
-description: An extended analysis of 18 Spanish territorial units using 12 cultural
-  indicators, k-means, Ward clustering and metric/non-metric MDS.
+description: An extended analysis of 18 Spanish territorial units using 12 cultural indicators, k-means, Ward clustering and
+  metric/non-metric MDS.
 author: Amalia Huggias Henche
 categories:
 - Statistics
@@ -17,11 +17,17 @@ format:
     code-fold: true
 execute:
   enabled: false
+lightbox: true
+lang: en
 ---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
+:::
 
 ## Objective and provenance
 
-Can Spanish territorial units with similar cultural and leisure participation profiles be identified, and which activities distinguish the resulting groups? This portfolio extension builds on the supplied R exercises (`examen.R`, `practica_t7.R`) and cultural dataset. Unlike the exploratory classroom scripts, the results on this page were recalculated from the complete supplied workbook using Python and a fixed seed; an equivalent R workflow is supplied separately. The original course scripts did not provide a complete interpreted project. The survey year, original data source, sampling uncertainty and denominators are not documented in the supplied workbook, so this is not a current official regional ranking.
+Can Spanish territorial units with similar cultural and leisure participation profiles be identified, and which activities distinguish the resulting groups? This portfolio extension builds on the supplied R exercises (`examen.R`, `practica_t7.R`) and cultural dataset. Unlike the exploratory classroom scripts, the results on this page were recalculated from the complete original workbook using Python and a fixed seed; an equivalent R workflow is supplied separately. The original course scripts did not provide a complete interpreted project. The survey year, original data source, sampling uncertainty and denominators are not documented in the original workbook, so this is not a current official regional ranking.
 
 ## Dataset and preprocessing
 
@@ -40,7 +46,7 @@ K-means minimizes within-group squared distances; Ward's hierarchical method mer
 
 Among k = 2–5, k = 3 has the highest silhouette. The difference from k = 2 is only 0.002, and both mean silhouettes are low: the groups have weak separation. Three groups are retained for descriptive comparison, not because the data establish three natural populations. The adjusted Rand index comparing k-means and Ward at this k is 0.763 (1 indicates identical partitions); the index comparing standardized and unscaled k-means is 0.343. Cophenetic correlations for Ward, average and complete linkage are 0.561, 0.684 and 0.598, respectively; these assess preservation of original distances, not classification accuracy.
 
-![Ward dendrogram calculated from the standardized workbook.](dendrogram.png)
+![Ward dendrogram calculated from the standardized workbook.](dendrogram.png){width=760px}
 
 ## Regional profiles
 
@@ -67,23 +73,25 @@ Groups are ordered by mean fairs attendance (highest first); numerical labels ha
 | Amusement parks | 20.6 | 17.9 | 11.3 |
 | Water parks | 19.8 | 14.8 | 11.0 |
 
-![Standardized group profiles; zero means the equally weighted regional average.](cover.png)
+![Standardized group profiles; zero means the equally weighted regional average.](cluster-profiles.png){width=760px}
 
 - **Group 1 (7 units):** relatively high on fairs (56.0%) and water parks (19.8%); relatively low on radio (71.7%) and books at home (90.8%) compared with the equally weighted regional means. These are descriptive contrasts, not individual-level behaviours.
 - **Group 2 (8 units):** relatively high on classical concerts (10.9%) and music purchases (7.3%); relatively low on mobile internet (79.9%) and water parks (14.8%) compared with the equally weighted regional means. These are descriptive contrasts, not individual-level behaviours.
 - **Group 3 (3 units):** relatively high on cinema (45.2%) and books at home (94.6%); relatively low on sports events (23.6%) and amusement parks (11.3%) compared with the equally weighted regional means. These are descriptive contrasts, not individual-level behaviours.
 
+The greatest contrast between groups 1 and 3 is fairs attendance (26.7 percentage points), whereas group 3 has higher cinema attendance by 7.3 points. Group 2 has the highest mean classical-concert attendance. These contrasts are useful for comparing activity profiles, but the differences are descriptive and have no survey-based confidence intervals.
+
 ## Proximity analysis
 
 Classical metric multidimensional scaling double-centres squared Euclidean distances and retains the two largest positive eigenvalues. The resulting plane retains 50.8% of positive eigenvalue mass. Since distances are Euclidean distances on standardized indicators, the solution is equivalent to PCA scores up to sign/rotation. The two-dimensional picture is a lossy display of the 12-dimensional clustering, not a substitute for the original distances.
 
-![Metric MDS of territories, coloured by k-means group.](mds.png)
+![Metric MDS of territories, coloured by k-means group.](mds.png){width=760px}
 
 ### Non-metric MDS (additional sensitivity analysis)
 
 Unlike classical MDS, non-metric MDS tries to preserve the ordering of dissimilarities rather than their exact numerical values. A new analysis of the same workbook using 20 random initializations, two dimensions and normalized Stress-1 gave stress 0.161. Spearman correlation between original distances and fitted distances is 0.878. The scatterplot below shows the remaining distortions. This is a new extension of the classroom proximity-analysis work, not an original reported result. The two-dimensional solution remains an exploratory summary, not evidence that the clusters are separated.
 
-![Original versus fitted distances from non-metric MDS.](nmds-shepard.png)
+![Original versus fitted distances from non-metric MDS.](nmds-shepard.png){width=760px}
 
 ## Conclusions and limitations
 
@@ -92,3 +100,7 @@ The workbook shows contrasting participation profiles rather than a single unive
 ## Reproducibility
 
 [Python analysis script](analysis.py) reproduces the reported clustering with the original workbook. [Equivalent R workflow](analysis.R) demonstrates the original R-based approach with standardized variables and metric and non-metric MDS; R and Python initializations may yield different local optima. The workbook is not redistributed because its source and redistribution rights are not specified. Results shown here are a new extension, not outputs claimed to have been present in the submitted exercise.
+
+### Execution guide
+
+[Reproduction instructions](reproduction.txt) · Original coursework references: [practice](coursework-practica_t7.R) and [exam script](coursework-examen.R). The original scripts may refer to other inputs or unfinished objects; use the documented Python/R extension for the published analysis.

@@ -1,0 +1,109 @@
+---
+title: 'Participación cultural regional: conglomerados y análisis de proximidades'
+description: Análisis de 18 unidades territoriales españolas con 12 indicadores culturales, k-means, Ward y escalamiento multidimensional
+  métrico y no métrico.
+author: Amalia Huggias Henche
+categories:
+- Estadística
+- Conglomerados
+- Análisis multivariante
+- R
+- Políticas públicas
+image: cover.png
+format:
+  html:
+    toc: true
+    code-copy: true
+    code-fold: true
+execute:
+  enabled: false
+lightbox: true
+lang: es
+---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
+:::
+
+## Objetivo y procedencia
+
+¿Pueden identificarse unidades territoriales españolas con perfiles similares de participación cultural y ocio? ¿Qué actividades diferencian los grupos resultantes? Esta ampliación del portfolio parte de los ejercicios de R (`examen.R`, `practica_t7.R`) y de los datos culturales originales. A diferencia de los ejercicios exploratorios de clase, los resultados de esta página se han recalculado a partir del Excel completo en Python con semilla fija; se facilita un procedimiento equivalente en R. Los scripts originales no constituían un proyecto interpretado completo. El Excel no documenta el año de la encuesta, la fuente, la incertidumbre muestral ni los denominadores, de modo que no se trata de una clasificación territorial oficial actual.
+
+## Datos y preprocesamiento
+
+El Excel contiene 18 filas (17 comunidades autónomas y una fila conjunta de Ceuta y Melilla) y 12 indicadores numéricos porcentuales sobre lectura, internet móvil, música, radio, cine, deporte y ocio. No hay valores numéricos ausentes. Un segundo fichero de texto contiene solo ocho de esos indicadores; se utiliza el Excel completo. Todas las unidades reciben el mismo peso independientemente de su población. Estandarizar las columnas evita que indicadores con mayor varianza, como la asistencia a ferias, dominen las distancias euclídeas al cuadrado. Es una decisión de modelización; se comparan los resultados sin estandarizar como análisis de sensibilidad.
+
+## Selección del número de conglomerados
+
+K-means minimiza las distancias cuadráticas intragrupo; Ward fusiona jerárquicamente los grupos para minimizar el aumento de la suma de cuadrados intragrupo. La silueta compara la cohesión de cada grupo con su separación del grupo alternativo más próximo (cuanto mayor, mejor). Se comunica la variabilidad explicada junto a la silueta porque aumenta necesariamente con k y no puede determinar por sí sola cuántos grupos seleccionar.
+
+| k | Silueta media | Variabilidad entre grupos |
+|---:|---:|---:|
+| 2 | 0,162 | 22,1 % |
+| 3 | 0,164 | 37,8 % |
+| 4 | 0,148 | 46,4 % |
+| 5 | 0,128 | 52,6 % |
+
+Entre k = 2–5, k = 3 presenta la mayor silueta. La diferencia respecto a k = 2 es solo 0,002 y ambas siluetas son bajas: la separación es débil. Se conservan tres grupos para compararlos descriptivamente, no porque los datos establezcan tres poblaciones naturales. El índice de Rand ajustado entre k-means y Ward para este k es 0,763 (1 corresponde a particiones idénticas); al comparar k-means estandarizado y sin estandarizar, es 0,343. Las correlaciones cofenéticas para Ward, enlace medio y completo son 0,561, 0,684 y 0,598, respectivamente; evalúan la conservación de las distancias originales, no la precisión de clasificación.
+
+![Dendrograma de Ward calculado sobre los datos estandarizados del Excel.](dendrogram.png){width=760px}
+
+## Perfiles regionales
+
+Los grupos se ordenan según la asistencia media a ferias (de mayor a menor); sus etiquetas numéricas no tienen significado intrínseco.
+
+| Grupo | Unidades territoriales |
+|---|---|
+| 1 | Andalucía, Asturias (Principado de), Baleares (Illes), Cataluña, Comunitat Valenciana, Extremadura, Ceuta y Melilla |
+| 2 | Aragón, Castilla y León, Castilla-La Mancha, Galicia, Madrid (Comunidad de), Murcia (Región de), Navarra (Comunidad Foral de), País Vasco |
+| 3 | Canarias, Cantabria, Rioja (La) |
+
+| Indicador (%) | Grupo 1 | Grupo 2 | Grupo 3 |
+|---|---:|---:|---:|
+| Libros en el hogar | 90,8 | 93,5 | 94,6 |
+| Internet móvil | 84,5 | 79,9 | 84,7 |
+| Conciertos clásicos | 8,0 | 10,9 | 7,5 |
+| Conciertos de música actual | 30,3 | 33,7 | 29,4 |
+| Compra de música | 5,2 | 7,3 | 5,4 |
+| Radio | 71,7 | 79,0 | 79,4 |
+| Cine | 37,9 | 39,4 | 45,2 |
+| Eventos deportivos | 33,8 | 32,1 | 23,6 |
+| Ferias | 56,0 | 44,4 | 29,3 |
+| Ferias y festivales del libro | 20,9 | 21,2 | 14,8 |
+| Parques de atracciones | 20,6 | 17,9 | 11,3 |
+| Parques acuáticos | 19,8 | 14,8 | 11,0 |
+
+![Perfiles estandarizados de los grupos; cero representa la media de las unidades territoriales con igual peso.](cluster-profiles.png){width=760px}
+
+- **Grupo 1 (7 unidades):** valores relativamente altos en ferias (56,0 %) y parques acuáticos (19,8 %); bajos en radio (71,7 %) y libros en el hogar (90,8 %) respecto a las medias territoriales con igual peso. Son contrastes descriptivos, no comportamientos individuales.
+- **Grupo 2 (8 unidades):** valores relativamente altos en conciertos clásicos (10,9 %) y compra de música (7,3 %); bajos en internet móvil (79,9 %) y parques acuáticos (14,8 %). Son contrastes descriptivos.
+- **Grupo 3 (3 unidades):** valores relativamente altos en cine (45,2 %) y libros en el hogar (94,6 %); bajos en eventos deportivos (23,6 %) y parques de atracciones (11,3 %). No describen relaciones individuales.
+
+La mayor diferencia entre los grupos 1 y 3 se da en asistencia a ferias (26,7 puntos porcentuales); en cambio, el grupo 3 supera al 1 en asistencia al cine en 7,3 puntos. El grupo 2 tiene la media más alta en conciertos clásicos. Estos contrastes ayudan a comparar perfiles de actividad, pero son descriptivos y no disponen de intervalos de confianza derivados de la encuesta.
+
+## Análisis de proximidades
+
+El escalamiento multidimensional métrico clásico realiza un doble centrado de las distancias euclídeas al cuadrado y conserva los dos mayores autovalores positivos. El plano retiene el 50,8 % de la suma de autovalores positivos. Al tratarse de distancias euclídeas entre indicadores estandarizados, la solución equivale a las coordenadas del ACP salvo signo o rotación. La representación bidimensional pierde información de los 12 indicadores y no sustituye las distancias originales.
+
+![Escalamiento multidimensional métrico de las unidades, coloreadas por conglomerado k-means.](mds.png){width=760px}
+
+### Escalamiento no métrico (análisis de sensibilidad adicional)
+
+A diferencia del métrico clásico, el escalamiento no métrico intenta preservar el orden de las disimilitudes, no sus valores exactos. Un nuevo análisis del mismo Excel con 20 inicializaciones aleatorias, dos dimensiones y Stress-1 normalizado obtuvo un estrés de 0,161. La correlación de Spearman entre las distancias originales y ajustadas es 0,878. El gráfico muestra las distorsiones restantes. Se trata de una ampliación del ejercicio de proximidades, no de un resultado original del mismo. La solución bidimensional sigue siendo exploratoria y no demuestra que los conglomerados estén separados.
+
+![Distancias originales frente a ajustadas mediante escalamiento no métrico.](nmds-shepard.png){width=760px}
+
+## Conclusiones y limitaciones
+
+El Excel muestra perfiles de participación diferentes, no una escala cultural universal de menor a mayor. Las tablas identifican actividades concretas que distinguen a los grupos y permiten formular preguntas sobre el acceso a infraestructuras culturales y de ocio. Sin embargo, el reducido número de unidades, la sensibilidad a la estandarización y el diseño de encuesta desconocido limitan la generalización. Los grupos no son categorías causales y los porcentajes regionales no permiten establecer relaciones individuales. Antes de tomar decisiones de asignación de recursos convendría recuperar el año de la encuesta, los pesos poblacionales y los errores muestrales, estudiar la estabilidad de los grupos e incorporar covariables demográficas y geográficas.
+
+## Reproducibilidad
+
+El [código Python](analysis.py) reproduce el clustering comunicado con el Excel original. El [procedimiento equivalente en R](analysis.R) desarrolla el enfoque original con variables estandarizadas y escalamiento métrico y no métrico; las inicializaciones en R y Python pueden alcanzar óptimos locales diferentes. No se redistribuye el Excel porque no se especifican su fuente ni sus permisos. Estos resultados son una ampliación posterior, no se atribuyen al ejercicio entregado.
+
+### Guía de ejecución
+
+[Instrucciones](reproduction.txt) · Referencias de los ejercicios originales: [práctica](coursework-practica_t7.R) y [examen](coursework-examen.R). Los scripts originales pueden referirse a otros datos u objetos sin completar; para el análisis publicado, utilícese la ampliación documentada en Python/R.
+
+
+*Las figuras y los archivos descargables se conservan en su idioma original.*

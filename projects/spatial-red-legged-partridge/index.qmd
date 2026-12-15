@@ -1,7 +1,6 @@
 ---
 title: Spatial Analysis of Red-Legged Partridge Records
-description: GBIF occurrence data, geospatial quality control, 25 km grids and Moran’s
-  I in mainland Spain.
+description: GBIF occurrence data, geospatial quality control, 25 km grids and Moran’s I in mainland Spain.
 author: Amalia Huggias Henche
 categories:
 - R
@@ -16,11 +15,19 @@ format:
     code-fold: true
 execute:
   enabled: false
+lightbox: true
+lang: en
 ---
+
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
+:::
 
 ## Objective
 
-Identify how reported occurrences of red-legged partridge (*Alectoris rufa*) vary across mainland Spain during January–March 2023 and assess whether neighbouring cells tend to have similar recording intensity. The workflow demonstrates reproducible spatial data preparation, mapping and exploratory inference in R, with export for QGIS.
+I wanted to examine where records of red-legged partridge (*Alectoris rufa*) concentrate in mainland Spain during January–March 2023, and whether neighbouring areas show similar recording intensity. I used R to prepare and aggregate the geographical data and to test spatial autocorrelation, with outputs designed for further exploration in QGIS.
+
+The key distinction is between where birds are **recorded** and where they actually occur. GBIF contains observations contributed by different sources rather than the results of a uniform survey across Spain. The analysis therefore focuses on patterns of recorded occurrences.
 
 ## Data quality and workflow
 
@@ -34,13 +41,23 @@ The saved GBIF query returned 6,353 records. Quality control checked coordinates
 
 Coordinates are projected from WGS84 to ETRS89 / LAEA Europe (EPSG:3035) for meaningful area calculations. A 25 × 25 km grid is clipped to the mainland boundary. Counts are normalized by actual cell area to obtain records per 100 km²; cells below 500 km² are excluded from the density map and spatial test to avoid unstable border ratios.
 
-![Original aggregated occurrence map.](cover.png)
+![Number of reported occurrences per 25 km grid cell (original Spanish figure).](occurrence-map.png){width=650px}
 
-![Original area-normalized recording intensity map. Grey cells are excluded by area, not absence.](density.png)
+![Records per 100 km²; grey cells cover less than 500 km² (original Spanish figure).](density.png){width=650px}
+
+The first map counts records in each cell. The second divides those counts by the actual area within mainland Spain. A complete cell covers 625 km², so 250 records in such a cell would correspond to 40 records per 100 km². A clipped coastal cell has less area; treating it as a complete square would distort the comparison. The grey cells in the second map are excluded because they are too small, not because birds are absent.
+
+This transformation addresses differences in cell area, but it does not adjust for the number of people observing birds or the time spent searching.
 
 ## Spatial autocorrelation
 
 A queen neighbourhood includes cells sharing a side or vertex, with row-standardized weights. Moran’s $I$ compares centred values in neighbouring cells; the analysis uses $z=\log(1+\text{records per 100 km}^2)$ to limit extreme values while preserving zeros.
+
+Moran’s statistic measures whether values in neighbouring cells tend to deviate from the overall mean in the same direction. If $w_{ij}$ is the spatial weight between cells $i$ and $j$, the statistic is
+
+$$I=\frac{n}{\sum_{i,j}w_{ij}}\frac{\sum_{i,j}w_{ij}(z_i-\bar z)(z_j-\bar z)}{\sum_i(z_i-\bar z)^2}.$$
+
+In the scatterplot, the horizontal axis represents the cell value and the vertical axis its weighted spatial lag. A positive slope indicates that cells with relatively high recording intensity tend to be near other high-intensity cells, and low-intensity cells near other low-intensity cells.
 
 ```r
 library(spdep)
@@ -51,14 +68,18 @@ moran.mc(analisis$z, w, nsim = 999,
          alternative = "two.sided", zero.policy = TRUE)
 ```
 
-The observed Moran’s I is 0.35713 with rank 1,000 among 999 permutations plus the observed value. The printed extremely small p-value is not supported by the simulation resolution. Using the usual plus-one convention, the upper-tail estimate is 0.001 (0.002 if doubled for equal tails). This supports positive spatial association under exchangeability, not the exact printed p-value. No isolated cells were reported.
+The observed Moran’s I is 0.35713 with rank 1,000 among 999 permutations plus the observed value. None of the 999 simulated values exceeded the observed statistic. With the usual plus-one convention, the upper-tail Monte Carlo estimate is 0.001 (0.002 if doubled for equal tails). This supports positive spatial association under exchangeability. With only 999 permutations, the simulation does not justify quoting an arbitrarily small p-value. No isolated cells were reported.
 
-![Original Moran scatterplot.](moran.png)
+![Moran scatterplot of transformed recording intensity and its spatial lag (original Spanish figure).](moran.png){width=650px}
 
 ## Conclusions and limitations
 
-The maps show concentrations in parts of central Spain, the western interior and Andalusia, with some southwestern cells approaching 250 records. Northern and other areas have many low-count cells. The pattern persists after area normalization, and nearby cells tend to have similar recording intensity. However, opportunistic sampling, unequal source coverage, unknown positional precision and unrecorded effort can generate this pattern. Zero records do not imply absence, and high recording intensity is not population density. A systematic survey should record effort, habitat and detection histories, and repeat the spatial analysis at alternative grid sizes and neighbourhood definitions.
+The maps show concentrations in parts of central Spain, the western interior and Andalusia, with some southwestern cells approaching 250 records. Northern and other areas have many low-count cells. The pattern persists after area normalization, and nearby cells tend to have similar recording intensity. However, opportunistic sampling, unequal source coverage, unknown positional precision and unrecorded effort can generate this pattern. Zero records do not imply absence, and high recording intensity is not population density. The result can help identify areas for follow-up fieldwork, but it cannot justify declaring an area a population hotspot without independent sampling. In particular, the concentration of records in a single source (85.7% of cleaned records) is worth investigating before interpreting geographic differences as ecological patterns. A systematic survey should record effort, habitat and detection histories, and repeat the spatial analysis at alternative grid sizes and neighbourhood definitions.
 
 ## Reproducibility and attribution
 
-[Original R workflow](analysis.R) covers acquisition, filtering, mapping, spatial testing and aggregate GeoPackage/CSV export for QGIS. Export files and the original GBIF snapshot were not supplied; rerunning the query can change results. The aggregate figures come from the supplied rendered analysis, not a new download. [GBIF species search](https://www.gbif.org/species/search?q=Alectoris%20rufa) · [rgbif documentation](https://docs.ropensci.org/rgbif/) · [Natural Earth](https://www.naturalearthdata.com/). Raw coordinates are not distributed. Before public release, obtain a GBIF download DOI and confirm dataset-level attribution and license conditions, particularly for CC BY-NC records.
+[Original R workflow](analysis.R) covers acquisition, filtering, mapping, spatial testing and aggregate GeoPackage/CSV export for QGIS. The original GBIF snapshot and exported GIS files are not included in this archive; a new query may return different records. The figures come from the original analysis. [GBIF species search](https://www.gbif.org/species/search?q=Alectoris%20rufa) · [rgbif documentation](https://docs.ropensci.org/rgbif/) · [Natural Earth](https://www.naturalearthdata.com/). Raw coordinates are not distributed. Exact historical replication and complete dataset-level attribution require the original GBIF download DOI and license information. These are not available in the archive; the maps should not be publicly released until attribution and reuse conditions are confirmed.
+
+### Execution guide
+
+[Data acquisition, dependencies and execution instructions](reproduction.txt). The live query is a repeatable workflow rather than a fixed historical dataset; the original snapshot and dataset-level attribution are still needed for exact reproduction.

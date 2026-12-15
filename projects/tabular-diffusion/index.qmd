@@ -1,53 +1,154 @@
 ---
-title: "Generative Models for Tabular Data"
-description: "Mathematical foundations of diffusion models and empirical replication of TabDDPM for synthetic tabular data."
-image: churn-loss.png
-categories: [Deep Learning, Statistics, Generative AI, Python]
-author: "Amalia Huggias Henche"
+title: Generative Models for Tabular Data
+description: Bachelor's thesis on the mathematics of diffusion models and an empirical replication of TabDDPM for healthcare
+  and financial datasets.
+image: cover.png
+categories:
+- Deep Learning
+- Statistics
+- Generative AI
+- Python
+author: Amalia Huggias Henche
 toc: true
+lightbox: true
+lang: en
 ---
 
-## Project overview
+::: {.language-switch role="navigation" aria-label="Language / Idioma"}
+[EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
+:::
 
-Bachelor's thesis in Mathematics, University of Seville (2026). Supervised by Miguel Ángel Gutiérrez Naranjo.
+**Bachelor's thesis in Mathematics · University of Seville · 2026**  
+Supervisor: Prof. Miguel Ángel Gutiérrez Naranjo
 
-This research studies how diffusion models can generate synthetic tabular data containing both continuous and categorical variables, with potential applications in healthcare and financial analytics.
+[Download full thesis (PDF, Spanish)](thesis.pdf){.btn .btn-primary}
 
-## Mathematical methodology
+## Research overview
 
-- Markov chains, multivariate Gaussian distributions and stochastic processes.
-- Kullback–Leibler divergence, variational inference and the evidence lower bound (ELBO).
-- Forward and reverse diffusion processes and neural network training.
-- TabDDPM: Gaussian diffusion for numerical features and multinomial diffusion for categorical features.
+Can synthetic tabular data be used to train predictive models that perform similarly to models trained on real observations? This thesis explores that question from two complementary perspectives: the mathematical foundations of probabilistic diffusion and an empirical replication of TabDDPM, a diffusion architecture designed for heterogeneous tables.
 
-![Conceptual illustration of forward Gaussian diffusion, generated for this portfolio; not an experimental result from the thesis.](cover.png)
+Unlike images, tables combine variables with different scales, distributions and measurement types. A model must generate valid values for each feature while retaining useful relationships across features. This is especially relevant to healthcare and financial analytics, where access to sensitive observations may be restricted and minority classes may be poorly represented.
 
-## Empirical replication
+:::: {.expertise-grid}
 
-The thesis reports an independent replication experiment using the Machine Learning Efficiency (MLE) framework on the Diabetes and Churn2 datasets. It also reviews a published biomedical application involving lung cancer; that application is not an original experiment of this project.
+::: {.expertise-card}
+### 98.04% reference predictive utility
 
-| Reported metric | Value |
-|---|---:|
-| Overall predictive utility | 98.04% |
-| Average deviation from real-data model performance | 1.97% |
-| Discrepancy relative to the reference study | 0.0002 |
+Aggregate score calculated in the thesis from the reference multi-seed macro F1 results. Not classification accuracy or an independently verified local multi-seed score.
+:::
 
-These figures are reported in the thesis abstract. They describe the replication experiment, not universal model accuracy or a formal privacy guarantee.
+::: {.expertise-card}
+### 2 benchmark datasets
 
-## Experimental results
+Diabetes and Churn2, representing numerical and mixed-type tabular data respectively.
+:::
 
-I used the official TabDDPM implementation to replicate the training, sampling and evaluation pipeline. Each dataset was trained for 30,000 iterations on CPU. Five classifiers were reported in the results tables, evaluated on held-out real data using macro F1-score.
+::: {.expertise-card}
+### 26,500 synthetic records
 
-| Dataset | Synthetic records | Reported utility score |
+500 clinical records and 26,000 customer records generated in the replication experiments.
+:::
+
+::: {.expertise-card}
+### 30,000 training iterations
+
+Per dataset, using the reference implementation on CPU.
+:::
+
+::::
+
+## My contribution
+
+I studied the mathematical construction of denoising diffusion probabilistic models (DDPMs), including their transition distributions, variational objective and reverse sampling procedure. I then investigated how TabDDPM adapts these ideas to mixed numerical and categorical features, and carried out an independent replication using the authors' reference implementation. The contribution is mathematical analysis, CPU-based training and sampling, and interpretation of evaluation results, rather than the invention of a new diffusion architecture. The archived training logs and one local CatBoost evaluation provide direct evidence of execution. A later archive audit identified the multi-seed tables as unchanged upstream reference files; these are distinguished from local outputs below.
+
+## Mathematical foundations
+
+### Forward diffusion: from observations to noise
+
+A diffusion model defines a sequence of random transformations that gradually destroys the information in an observation. For continuous data, let $x_0$ denote an original observation and $\beta_t\in(0,1)$ a prescribed noise schedule. The forward transition is
+
+$$
+q(x_t\mid x_{t-1})=\mathcal N\bigl(x_t;\sqrt{1-\beta_t}\,x_{t-1},\beta_t I\bigr).
+$$
+
+Writing $\alpha_t=1-\beta_t$ and $\bar\alpha_t=\prod_{s=1}^t\alpha_s$, the marginal distribution has a closed form. This allows a noisy observation to be sampled directly at a chosen timestep:
+
+$$
+x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon,\qquad \varepsilon\sim\mathcal N(0,I).
+$$
+
+As the cumulative signal coefficient becomes small, the observation approaches noise. This construction is useful because training examples at different noise levels can be generated without simulating every preceding transition.
+
+![Conceptual forward and reverse diffusion processes. The point clouds are schematic, not generated experimental records.](diffusion-process.png){fig-alt="Four stages of a point cloud becoming noise, with a reverse arrow indicating learned generation." width=620px}
+
+### Reverse diffusion: learning to generate observations
+
+The reverse process learns a parameterised transition $p_\theta(x_{t-1}\mid x_t)$ that progressively removes noise. Training a neural network to predict the injected noise provides a practical way to estimate these transitions. Once trained, the model starts from random noise and repeatedly samples reverse transitions to produce a new observation.
+
+The thesis develops the evidence lower bound (ELBO) using variational inference, the Markov factorisation and Kullback–Leibler divergence. The resulting objective connects a probabilistic generative model to a tractable optimisation problem. For the continuous block, the simplified noise-prediction loss is
+
+$$
+\mathcal L_{\mathrm{cont}}=\mathbb E_{t,x_0,\varepsilon}\left[\|\varepsilon-\varepsilon_\theta(x_t,t)\|^2\right].
+$$
+
+This explains why the network can be trained with a squared-error objective even though its ultimate purpose is to generate samples from a complex distribution.
+
+## TabDDPM: adapting diffusion to tables
+
+A standard Gaussian diffusion process does not directly respect the discrete support of categorical features. TabDDPM addresses this by using two complementary noise processes within a shared denoising network.
+
+| Feature type | Preprocessing | Forward corruption | Learning target |
+|---|---|---|---|
+| Numerical | Gaussian quantile transformation | Gaussian noise | Predict injected noise |
+| Categorical | One-hot representation | Multinomial diffusion | Estimate original category probabilities |
+
+For a continuous variable with distribution function $F$, the transformation $\Phi^{-1}(F(x))$ maps its marginal distribution to a standard Gaussian under the theoretical conditions described in the thesis. In practice, the empirical quantile transformation approximates this mapping. For a categorical variable with $K$ levels, the transition is
+
+$$
+q(x_t\mid x_{t-1})=\operatorname{Cat}\left(x_t;(1-\beta_t)x_{t-1}+\frac{\beta_t}{K}\mathbf 1\right).
+$$
+
+This transition mixes the current category with a uniform distribution over its possible levels, rather than adding continuous noise to a category code. The categorical reverse transition is built using the posterior of the forward chain and a learned estimate of the original category probabilities.
+
+The network receives both noisy feature blocks and the timestep. As developed in Chapter 6, the objective combines continuous noise-prediction error and a categorical variational loss based on KL divergence (with categorical losses averaged across features). Joint conditioning is important: the model learns from the whole record, not from separately fitted marginal distributions alone.
+
+## Experimental design
+
+The replication uses the official TabDDPM implementation and the Machine Learning Efficiency (MLE) evaluation framework. The two benchmark datasets have contrasting structures:
+
+| Property | Diabetes | Churn2 |
 |---|---:|---:|
-| Diabetes | 500 | 97.60% |
-| Churn2 | 26,000 | 98.47% |
+| Application | Clinical classification | Customer churn |
+| Numerical predictors | 8 | 7 |
+| Categorical predictors | 0 | 4 |
+| Generated records | 500 | 26,000 |
+| Training iterations | 30,000 | 30,000 |
 
-![Diabetes training loss — original thesis, Figure 8.1.](diabetes-loss.png)
+The evaluation isolates real test data from training. Downstream classifiers are trained separately on real and synthetic training data, then evaluated on the same real test set. Macro F1 gives each class equal weight by averaging its F1-score, which is useful when class frequencies differ.
 
-![Churn2 training loss and Gaussian and multinomial components — original thesis, Figure 8.6.](churn-loss.png)
+![Evaluation protocol: real and synthetic training branches share a held-out real test set.](evaluation-protocol.png){fig-alt="Real training data trains baseline classifiers and a diffusion model; synthetic data trains a second set of classifiers. Both are evaluated on a held-out real test set." width=620px}
 
-### Test-set macro F1-score
+The thesis describes a broader classifier battery; five classifiers are actually reported in Tables 8.1 and 8.3. The portfolio therefore presents those five and does not invent an XGBoost result. Scores are multi-seed reference averages reported in the thesis. All six archived evaluation JSON files match the checked-out upstream Git commit after line-ending normalization.
+
+## Training behaviour
+
+### Diabetes: numerical data
+
+The eight predictors were treated as continuous. The multinomial loss remained zero, as expected from the configuration. The recorded total loss decreased from 0.8258 at step 500 to 0.4442 at step 30,000. The original thesis reports a computation time of 6 minutes and 44 seconds for the reported computation in this experiment.
+
+![Diabetes training loss — original thesis, Figure 8.1.](diabetes-loss.png){width=620px}
+
+### Churn2: mixed-type data
+
+The seven numerical and four categorical predictors activate both loss components. The total loss decreased from 1.4833 at step 500 to 0.9284 at step 30,000, with final Gaussian and multinomial components of 0.3438 and 0.5846. Training on CPU took 18 hours, 23 minutes and 55 seconds, as reported in the thesis.
+
+![Churn2 training loss, Gaussian and multinomial components — original thesis, Figure 8.6.](churn-loss.png){width=760px}
+
+The two curves illustrate the different active loss components. Their absolute magnitudes should not be used to rank the datasets, because their feature structures and objectives differ. Decreasing training loss is evidence of optimisation progress, not by itself proof of convergence to the true joint distribution.
+
+## Reference predictive results
+
+![Macro F1 on the held-out real test set for all five classifiers.](classifier-comparison.png){fig-alt="Paired real-trained and synthetic-trained macro F1 scores for five classifiers in Diabetes and Churn2." width=760px}
 
 | Classifier | Diabetes real | Diabetes synthetic | Churn2 real | Churn2 synthetic |
 |---|---:|---:|---:|---:|
@@ -57,14 +158,83 @@ I used the official TabDDPM implementation to replicate the training, sampling a
 | Random Forest | 0.7626 | 0.7603 | 0.7353 | 0.7373 |
 | CatBoost | 0.7849 | 0.7398 | 0.7403 | 0.7548 |
 
-Source: thesis Tables 8.1–8.4 and Section 8.3. The utility score is defined in the thesis as one minus the mean absolute difference in test macro F1, expressed as a percentage; it is not classification accuracy.
+Source: thesis Tables 8.1 and 8.3, printed pages 68 and 71; cross-checked against the unchanged upstream evaluation JSON files. These are reference benchmark results, not independently verified local multi-seed runs.
 
-## Research implications
+### What the results tell us
 
-The results suggest that synthetic data can retain predictive utility in the studied settings. Formal differential privacy guarantees and broader validation remain avenues for future research.
+**Diabetes.** The MLP and Random Forest scores change by only 0.0006 and 0.0023 respectively when trained on synthetic rather than real data. The linear model shows the largest decline (0.0637). Therefore, predictive utility is high overall but not equally preserved for every classifier. Random Forest is the best synthetic-trained classifier in this experiment (0.7603), while CatBoost is best on real training data (0.7849).
 
-## Full thesis
+**Churn2.** Four of the five synthetic-trained classifiers obtain higher test scores than their real-trained counterparts. CatBoost reaches 0.7548, compared with 0.7403 for real-trained CatBoost. This is encouraging for the mixed-type setting, but the differences do not establish statistically significant improvements or a general advantage of synthetic data without variability estimates and further independent experiments.
 
-[Download full thesis (PDF, Spanish)](thesis.pdf){.btn .btn-primary}
+### Aggregate utility and comparison with the reference paper
 
-The full 89-page document includes the mathematical derivations, experimental results and bibliography. The original replication scripts are not included in this portfolio package.
+For each dataset, the thesis summarises the absolute differences in test macro F1 across the five classifiers as
+
+$$
+d=\frac{1}{5}\sum_{j=1}^5|F_{1,j}^{\mathrm{real}}-F_{1,j}^{\mathrm{synthetic}}|,\qquad U=100(1-d).
+$$
+
+| Dataset | Mean absolute difference | Utility score |
+|---|---:|---:|
+| Diabetes | 0.0240 | 97.60% |
+| Churn2 | 0.0153 | 98.47% |
+| Overall (equal dataset weights) | 0.01965 | 98.04% |
+
+The aggregate score is a descriptive measure of predictive agreement, not accuracy, a probability of correct classification or a direct estimate of distributional fidelity. The overall discrepancy is about 1.97 percentage points of macro F1 on average.
+
+The thesis compares the synthetic-trained CatBoost results with the rounded paper values (0.740 and 0.755). Since the archived multi-seed files are unchanged upstream reference outputs, this comparison cannot independently validate the local replication. A separate local output is available for Churn2, as documented next.
+
+## Local replication evidence
+
+The archived Git working tree identifies the official TabDDPM repository at commit `b476257dd460b778ba09eb97f7a51d6490fa17f8`. Comparison with that commit identifies three modified tracked files: the two experimental configurations and `tab_ddpm/utils.py`. The latter adds a conversion of slice indices to integer tensors in `sliced_logsumexp`. Both configurations select CPU execution; the Churn2 output directory was named `exp/gbsg/ddpm_cb_best`, but the configuration and dataset metadata explicitly identify Churn2. Both local training logs contain 300 checkpoints, recorded every 100 iterations, and match the original plotting scripts at their 500-step checkpoints.
+
+| Configuration | Diabetes | Churn2 |
+|---|---:|---:|
+| Real train / validation / test | 491 / 123 / 154 | 6,400 / 1,600 / 2,000 |
+| MLP hidden widths | 128, 512 | 512, 1024, 1024, 1024, 1024, 512 |
+| Diffusion timesteps | 1,000 | 100 |
+| Optimizer training steps | 30,000 | 30,000 |
+| Batch size | 4,096 | 4,096 |
+| Learning rate | 0.00001151 | 0.00080571 |
+| Numerical normalization | Quantile | Quantile |
+| Device | CPU | CPU |
+
+Diffusion timesteps and optimizer steps are distinct: the former control the noise process, while the latter count parameter updates. The configuration snapshots, exact code patch and logs are available in the reproducibility bundle.
+
+### Saved single-run CatBoost evaluation (Churn2)
+
+The local archive contains `results_catboost.json` for a classifier trained on 26,000 synthetic Churn2 records and evaluated on 2,000 real test records. Its macro F1 is **0.7449**, accuracy is 85.45%, and ROC AUC is 0.8577. This is a separate single-run result, not the reference multi-seed mean of 0.7548.
+
+![Local CatBoost class-level F1 scores on the real Churn2 test set.](local-churn-catboost.png){width=620px}
+
+The minority class (407 of 2,000 test records) has recall 0.4889 and F1 0.5776; the majority class has recall 0.9479 and F1 0.9121. The accuracy alone therefore obscures weaker detection of the minority class. This distinction matters in customer retention and risk analytics, where missing a minority event may be costly. The single run does not establish statistical equivalence to the reference mean, and no independent local multi-seed evaluation is available for Diabetes in the supplied archive.
+
+## Practical implications
+
+- **Healthcare:** synthetic training data may support methodological experiments when access to clinical records is limited. Chapter 7 reviews a published lung cancer application; it is a literature case study, not a clinical experiment that I conducted.
+- **Financial analytics:** the Churn2 experiment illustrates how heterogeneous customer attributes can be modelled jointly for a downstream classification task. It motivates further testing for customer retention, credit risk and insurance applications; those latter tasks were not tested in this thesis.
+- **Research and development:** the mathematical formulation helps explain the behaviour of the architecture instead of treating generative AI as a black box.
+
+## Limitations and future work
+
+Predictive agreement alone cannot establish that the generated distribution reproduces every marginal, dependence structure or rare subgroup. It also cannot establish anonymity, regulatory compliance or differential privacy. A broader assessment would examine marginal and joint distributions, minority-class behaviour, variability across seeds, privacy attacks and formally private training methods. The thesis also identifies hybrid latent diffusion and multimodal conditioning as future research directions.
+
+## Reproducibility and references
+
+The original report contains the mathematical derivations, experimental tables and training plots. The reference architecture and training pipeline are those of Kotelnikov et al. ([official repository](https://github.com/yandex-research/tab-ddpm), MIT license).
+
+[Download replication materials (ZIP)](replication-materials.zip){.btn .btn-primary}
+
+The curated bundle contains the original local CPU configurations, training logs and plotting scripts, the exact compatibility patch, the saved single-run CatBoost result, separately identified reference JSON files, the upstream license and dependency list, and a proposed rerun guide with isolated output directories. It excludes datasets, checkpoints, caches and unrelated baseline implementations. The complete historical environment is not known and the rerun guide has not been tested end-to-end.
+
+The supplementary files below reproduce the **reference summary calculations and comparison chart from the thesis tables**, not the diffusion model training:
+
+- [Macro F1 reference results (CSV)](macro-f1-results.csv)
+- [Summary and chart code (Python)](summarise-results.py)
+- [Full thesis (PDF, Spanish, 89 pages)](thesis.pdf)
+
+Selected references from the thesis:
+
+- Ho, J., Jain, A. & Abbeel, P. (2020). *Denoising Diffusion Probabilistic Models*. NeurIPS.
+- Kotelnikov, A., Baranchuk, D., Rubachev, I. & Babenko, A. (2023). *TabDDPM: Modelling Tabular Data with Diffusion Models*. ICML.
+- Tanwar, M. et al. (2025). *AI-Driven Synthetic Data for Better Lung Cancer Prediction with TabDDPM and CTGAN*. ICAAIC. DOI: 10.1109/ICAAIC64647.2025.11330602.
