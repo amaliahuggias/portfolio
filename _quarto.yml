@@ -2,6 +2,7 @@ project:
   type: website
   resources:
   - documents/cv.pdf
+  - documents/cv-en.pdf
 website:
   title: Amalia Huggias Henche
   navbar:
@@ -14,7 +15,7 @@ website:
       text: About me
     - href: projects.qmd
       text: Projects
-    - href: documents/cv.pdf
+    - href: documents/cv-en.pdf
       text: CV
     right:
     - icon: github
@@ -34,17 +35,36 @@ format:
     code-copy: true
     smooth-scroll: true
     include-after-body:
-      text: "<script>\n(function () {\n  function localize() {\n    const es = document.documentElement.lang.toLowerCase().startsWith('es');\n\
-        \    const header = document.querySelector('#quarto-header');\n    if (!header) return;\n    const brand = header.querySelector('.navbar-brand');\n\
-        \    const nav = header.querySelectorAll('.navbar-nav a.nav-link');\n    if (es && brand) {\n      const home = new\
-        \ URL(brand.getAttribute('href'), document.baseURI);\n      const base = new URL('./', home);\n      const names =\
-        \ {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};\n\
-        \      brand.href = new URL('index-es.html', base).href;\n      nav.forEach(function (a) {\n        const span = a.querySelector('.menu-text');\n\
-        \        const val = span && names[span.textContent.trim()];\n        if (!val) return;\n        span.textContent\
-        \ = val[0]; a.href = new URL(val[1], base).href;\n        const current = new URL(a.href).pathname === location.pathname;\n\
-        \        a.classList.toggle('active', current);\n        if (current) a.setAttribute('aria-current','page'); else\
-        \ a.removeAttribute('aria-current');\n      });\n    }\n    const switcher = document.querySelector('main .language-switch');\n\
-        \    const tools = header.querySelector('.quarto-navbar-tools');\n    if (switcher && tools) tools.appendChild(switcher);\n\
-        \  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();\n\
-        })();\n</script>"
+      text: |
+        <script>
+        (function () {
+          function localize() {
+            const es = document.documentElement.lang.toLowerCase().startsWith('es');
+            const header = document.querySelector('#quarto-header');
+            if (!header) return;
+            const brand = header.querySelector('.navbar-brand');
+            const nav = header.querySelectorAll('.navbar-nav a.nav-link');
+            if (es && brand) {
+              const home = new URL(brand.getAttribute('href'), document.baseURI);
+              const base = new URL('./', home);
+              const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html'],
+                             'CV':['CV','documents/cv.pdf']};
+              brand.href = new URL('index-es.html', base).href;
+              nav.forEach(function (a) {
+                const span = a.querySelector('.menu-text');
+                const val = span && names[span.textContent.trim()];
+                if (!val) return;
+                span.textContent = val[0]; a.href = new URL(val[1], base).href;
+                const current = new URL(a.href).pathname === location.pathname;
+                a.classList.toggle('active', current);
+                if (current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+              });
+            }
+            const switcher = document.querySelector('main .language-switch');
+            const tools = header.querySelector('.quarto-navbar-tools');
+            if (switcher && tools) tools.appendChild(switcher);
+          }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',localize); else localize();
+        })();
+        </script>
 lang: en

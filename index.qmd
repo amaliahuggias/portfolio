@@ -23,7 +23,7 @@ I am interested in statistical modelling, especially in finance and insurance. A
 Seville, Spain
 
 
-[Explore my projects](projects.qmd){.btn .btn-primary .home-action} [Download CV](documents/cv.pdf){.btn .btn-outline-primary .home-action}
+[Explore my projects](projects.qmd){.btn .btn-primary .home-action} [Download CV](documents/cv-en.pdf){.btn .btn-outline-primary .home-action}
 :::
 
 ::::
