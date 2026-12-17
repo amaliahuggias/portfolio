@@ -144,7 +144,7 @@ window.Quarto = {
 <span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../documents/cv.pdf"> 
+    <a class="nav-link" href="../../documents/cv-en.pdf"> 
 <span class="menu-text">CV</span></a>
   </li>  
 </ul>
@@ -1054,7 +1054,8 @@ d=\frac{1}{5}\sum_{j=1}^5|F_{1,j}^{\mathrm{real}}-F_{1,j}^{\mathrm{synthetic}}|,
     if (es && brand) {
       const home = new URL(brand.getAttribute('href'), document.baseURI);
       const base = new URL('./', home);
-      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html'],
+                     'CV':['CV','documents/cv.pdf']};
       brand.href = new URL('index-es.html', base).href;
       nav.forEach(function (a) {
         const span = a.querySelector('.menu-text');

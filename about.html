@@ -110,7 +110,7 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./documents/cv.pdf"> 
+    <a class="nav-link" href="./documents/cv-en.pdf"> 
 <span class="menu-text">CV</span></a>
   </li>  
 </ul>
@@ -209,7 +209,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="looking-ahead" class="level2">
 <h2 class="anchored" data-anchor-id="looking-ahead">Looking ahead</h2>
 <p>I would like to build my career in applied statistics and data analysis, with a particular interest in finance and insurance. My current focus is to gain experience applying statistical methods to real projects.</p>
-<p><a href="./projects.html" class="btn btn-primary home-action">Explore my projects</a> <a href="documents/cv.pdf" class="btn btn-outline-primary home-action">Download CV</a></p>
+<p><a href="./projects.html" class="btn btn-primary home-action">Explore my projects</a> <a href="documents/cv-en.pdf" class="btn btn-outline-primary home-action">Download CV</a></p>
 
 
 </section>
@@ -640,7 +640,8 @@ ul.task-list li input[type="checkbox"] {
     if (es && brand) {
       const home = new URL(brand.getAttribute('href'), document.baseURI);
       const base = new URL('./', home);
-      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html']};
+      const names = {'Home':['Inicio','index-es.html'], 'About me':['Sobre mí','about-es.html'], 'Projects':['Proyectos','projects-es.html'],
+                     'CV':['CV','documents/cv.pdf']};
       brand.href = new URL('index-es.html', base).href;
       nav.forEach(function (a) {
         const span = a.querySelector('.menu-text');
