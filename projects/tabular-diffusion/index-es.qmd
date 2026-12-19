@@ -1,61 +1,50 @@
 ---
-title: Modelos generativos para datos tabulares
-description: Trabajo de Fin de Grado sobre los fundamentos matemáticos de la difusión y la replicación experimental de TabDDPM
-  con datos sanitarios y financieros.
+title: Datos sintéticos con TabDDPM
 image: cover.png
-categories:
-- Aprendizaje profundo
-- Estadística
-- IA generativa
-- Python
 author: Amalia Huggias Henche
 toc: true
 lightbox: true
 lang: es
+description-meta: Entrené TabDDPM en CPU con dos conjuntos de datos. En Churn2, una
+  ejecución local de CatBoost obtuvo un macro F1 de 0,7449 sobre datos reales.
+toc-depth: 2
 ---
 
 ::: {.language-switch role="navigation" aria-label="Language / Idioma"}
 [EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
 :::
 
-**Trabajo de Fin de Grado en Matemáticas · Universidad de Sevilla · 2026**  
-Tutor: Prof. Miguel Ángel Gutiérrez Naranjo
+[TFG de Matemáticas · Python]{.work-tag}
 
-[Descargar memoria completa (PDF, español)](thesis.pdf){.btn .btn-primary}
+[¿Qué capacidad predictiva conserva un modelo entrenado con datos sintéticos?]{.work-question}
 
-## Planteamiento de la investigación
+En mi TFG de Matemáticas en la Universidad de Sevilla estudié la difusión en tablas numéricas y mixtas. Entrené el generador y evalué un clasificador con datos reales de prueba. En Churn2 obtuve un macro F1 de **0,7449** en una ejecución local de CatBoost. La media de referencia de sus autores es 0,7548.
 
-¿Se pueden utilizar datos tabulares sintéticos para entrenar modelos predictivos cuyo rendimiento sea similar al de los entrenados con datos reales? Este TFG aborda la pregunta desde dos perspectivas complementarias: los fundamentos matemáticos de la difusión probabilística y la replicación experimental de TabDDPM, una arquitectura diseñada para tablas heterogéneas.
+:::: {.work-facts}
 
-A diferencia de las imágenes, las tablas combinan variables con distintas escalas, distribuciones y tipos de medida. Un modelo debe generar valores válidos para cada variable y preservar relaciones útiles entre ellas. Esto resulta especialmente relevante en el análisis sanitario y financiero, donde el acceso a observaciones sensibles puede estar restringido y las clases minoritarias poco representadas.
+::: {.work-fact}
+**2**
 
-:::: {.expertise-grid}
-
-::: {.expertise-card}
-### 98,04 % de utilidad predictiva de referencia
-
-Medida agregada calculada en el TFG a partir de los resultados macro F1 de referencia con múltiples semillas. No es una tasa de acierto ni una evaluación local multisemilla verificada independientemente.
+conjuntos de datos
 :::
 
-::: {.expertise-card}
-### 2 conjuntos de datos de referencia
+::: {.work-fact}
+**26.500**
 
-Diabetes y Churn2, que representan datos numéricos y mixtos, respectivamente.
+registros sintéticos
 :::
 
-::: {.expertise-card}
-### 26.500 registros sintéticos
+::: {.work-fact}
+**30.000**
 
-500 registros clínicos y 26.000 de clientes generados en los experimentos de replicación.
-:::
-
-::: {.expertise-card}
-### 30.000 iteraciones de entrenamiento
-
-Por conjunto de datos, con la implementación de referencia ejecutada en CPU.
+iteraciones por conjunto
 :::
 
 ::::
+
+Universidad de Sevilla · 2026 · Tutor, Miguel Ángel Gutiérrez Naranjo
+
+[Ir a resultados ↓](#results){.btn .btn-primary .home-action} [Memoria · PDF](thesis.pdf){.btn .btn-outline-primary .home-action}
 
 ## Mi aportación
 
@@ -184,7 +173,7 @@ La puntuación agregada mide descriptivamente la concordancia predictiva, no la 
 
 La memoria compara el CatBoost entrenado con datos sintéticos con los valores redondeados del artículo (0,740 y 0,755). Como los archivos multisemilla archivados son resultados originales de referencia sin cambios, esa comparación no valida de forma independiente la replicación local. Para Churn2 se dispone de un resultado local separado, descrito a continuación.
 
-## Evidencias de la replicación local
+## Evidencias de la replicación local {#results}
 
 El árbol de trabajo Git archivado identifica el repositorio oficial TabDDPM en el commit `b476257dd460b778ba09eb97f7a51d6490fa17f8`. Al compararlo se identifican tres archivos modificados: las dos configuraciones experimentales y `tab_ddpm/utils.py`. Este último añade una conversión de índices de corte a tensores enteros en `sliced_logsumexp`. Ambas configuraciones seleccionan CPU; el directorio de salida de Churn2 se denominaba `exp/gbsg/ddpm_cb_best`, pero la configuración y los metadatos identifican explícitamente Churn2. Los registros locales de ambos entrenamientos contienen 300 puntos de control, uno cada 100 iteraciones, y coinciden con los scripts de representación originales en los puntos cada 500 pasos.
 
@@ -241,3 +230,7 @@ Referencias seleccionadas de la memoria:
 
 
 *Las figuras y los archivos descargables se conservan en su idioma original.*
+
+---
+
+[← Volver a proyectos](../../projects-es.qmd){.work-link}

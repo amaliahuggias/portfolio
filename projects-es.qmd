@@ -1,85 +1,6 @@
 ---
 title: Proyectos
-subtitle: Estadística aplicada, ciencia de datos y análisis de problemas reales
-toc: true
-toc-title: Áreas de especialización
-listing:
-- id: business-projects
-  contents:
-  - projects/football-financial-analytics/index-es.qmd
-  - projects/flight-data-polars/index-es.qmd
-  type: grid
-  grid-columns: 2
-  categories: false
-  sort-ui: false
-  filter-ui: false
-  fields:
-  - image
-  - title
-  - description
-  - categories
-  page-size: 12
-- id: ai-projects
-  contents:
-  - projects/tabular-diffusion/index-es.qmd
-  type: grid
-  grid-columns: 2
-  categories: false
-  sort-ui: false
-  filter-ui: false
-  fields:
-  - image
-  - title
-  - description
-  - categories
-  page-size: 12
-- id: statistical-projects
-  contents:
-  - projects/wildlife-count-models/index-es.qmd
-  - projects/survival-analysis/index-es.qmd
-  - projects/wine-statistical-modelling/index-es.qmd
-  type: grid
-  grid-columns: 3
-  categories: false
-  sort-ui: false
-  filter-ui: false
-  fields:
-  - image
-  - title
-  - description
-  - categories
-  page-size: 12
-- id: multivariate-projects
-  contents:
-  - projects/cultural-participation-clustering/index-es.qmd
-  - projects/pca-country-profiles/index-es.qmd
-  type: grid
-  grid-columns: 2
-  categories: false
-  sort-ui: false
-  filter-ui: false
-  fields:
-  - image
-  - title
-  - description
-  - categories
-  page-size: 12
-- id: survey-spatial-projects
-  contents:
-  - projects/agricultural-survey-estimation/index-es.qmd
-  - projects/respondent-driven-sampling/index-es.qmd
-  - projects/spatial-red-legged-partridge/index-es.qmd
-  type: grid
-  grid-columns: 3
-  categories: false
-  sort-ui: false
-  filter-ui: false
-  fields:
-  - image
-  - title
-  - description
-  - categories
-  page-size: 12
+toc: false
 lang: es
 ---
 
@@ -87,39 +8,62 @@ lang: es
 [EN](projects.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
 :::
 
-Una selección de trabajos de investigación y proyectos aplicados, desde la modelización estadística hasta la inteligencia empresarial y la inteligencia artificial. En cada proyecto explico la pregunta de análisis, la metodología, los resultados y las limitaciones.
+:::: {.work-grid}
 
-## Análisis empresarial y financiero
+::: {.work-card}
+[![](projects/football-financial-analytics/chart-es.svg){fig-alt="Cifra de negocios por temporada · Clubes ficticios"}](projects/football-financial-analytics/index-es.qmd)
 
-Rendimiento financiero, indicadores estratégicos y análisis de datos operativos.
+[Cifra de negocios por temporada · Clubes ficticios]{.chart-key}
 
-::: {#business-projects}
+[Caso LALIGA · Power BI y DAX]{.work-tag}
+
+### [Finanzas de dos clubes de fútbol](projects/football-financial-analytics/index-es.qmd)
+
+En el caso ficticio de LALIGA, el club 5 pasó de facturar 56,42 a 117,20 M€. Su resultado operativo sin traspasos siguió en negativo las cinco temporadas.
+
+[Ver análisis →](projects/football-financial-analytics/index-es.qmd){.work-link aria-label="Finanzas de dos clubes de fútbol"}
 :::
 
-## Aprendizaje automático e IA
+::: {.work-card}
+[![](projects/tabular-diffusion/chart-es.svg){fig-alt="Ejecución local y media de referencia · Datos sintéticos"}](projects/tabular-diffusion/index-es.qmd)
 
-Modelos generativos e investigación matemática.
+[Ejecución local y media de referencia · Datos sintéticos]{.chart-key}
 
-::: {#ai-projects}
+[TFG de Matemáticas · Python]{.work-tag}
+
+### [Datos sintéticos con TabDDPM](projects/tabular-diffusion/index-es.qmd)
+
+Entrené TabDDPM en CPU con dos conjuntos de datos. En Churn2, una ejecución local de CatBoost obtuvo un macro F1 de 0,7449 sobre datos reales.
+
+[Ver análisis →](projects/tabular-diffusion/index-es.qmd){.work-link aria-label="Datos sintéticos con TabDDPM"}
 :::
 
-## Modelización estadística
+::: {.work-card}
+[![](projects/survival-analysis/chart-es.svg){fig-alt="Supervivencia estimada por Kaplan–Meier"}](projects/survival-analysis/index-es.qmd)
 
-Regresión, modelos de recuento, diagnóstico y análisis de supervivencia.
+[Supervivencia estimada por Kaplan–Meier]{.chart-key}
 
-::: {#statistical-projects}
+[Estadística aplicada · R]{.work-tag}
+
+### [Supervivencia con seguimiento incompleto](projects/survival-analysis/index-es.qmd)
+
+En el ejercicio histórico de AZT y placebo, la diferencia estimada al año fue de 40,28 puntos porcentuales. La precisión disminuye a medida que quedan menos personas en seguimiento.
+
+[Ver análisis →](projects/survival-analysis/index-es.qmd){.work-link aria-label="Supervivencia con seguimiento incompleto"}
 :::
 
-## Análisis multivariante
+::: {.work-card}
+[![](projects/flight-data-polars/chart-es.svg){fig-alt="Tiempo de cálculo en el equipo original"}](projects/flight-data-polars/index-es.qmd)
 
-Reducción de dimensionalidad, conglomerados y análisis de proximidades.
+[Tiempo de cálculo en el equipo original]{.chart-key}
 
-::: {#multivariate-projects}
+[Análisis de datos · Python]{.work-tag}
+
+### [Retrasos aéreos con Pandas y Polars](projects/flight-data-polars/index-es.qmd)
+
+F9 tuvo la mayor proporción de retrasos, pero EV acumuló muchas más llegadas tardías. Comparé también el tiempo necesario para obtener los mismos indicadores en Python.
+
+[Ver análisis →](projects/flight-data-polars/index-es.qmd){.work-link aria-label="Retrasos aéreos con Pandas y Polars"}
 :::
 
-## Muestreo y estadística espacial
-
-Estimación poblacional, metodología de encuestas y patrones espaciales.
-
-::: {#survey-spatial-projects}
-:::
+::::

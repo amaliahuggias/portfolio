@@ -1,14 +1,6 @@
 ---
-title: Análisis de retrasos aéreos con Pandas y Polars
-description: Limpieza, indicadores por aerolínea y comparación de rendimiento eager/lazy con datos de vuelos de Nueva York
-  de 2013.
+title: Retrasos aéreos con Pandas y Polars
 author: Amalia Huggias Henche
-categories:
-- Python
-- Análisis de datos
-- ETL
-- Polars
-- Pandas
 image: cover.png
 format:
   html:
@@ -19,15 +11,47 @@ execute:
   enabled: false
 lightbox: true
 lang: es
+description-meta: F9 tuvo la mayor proporción de retrasos, pero EV acumuló muchas
+  más llegadas tardías. Comparé también el tiempo necesario para obtener los mismos
+  indicadores en Python.
+toc-depth: 2
 ---
 
 ::: {.language-switch role="navigation" aria-label="Language / Idioma"}
 [EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
 :::
 
-## Pregunta de negocio
+[Análisis de datos · Python]{.work-tag}
 
-¿Cómo varían los retrasos de llegada según la aerolínea? ¿Puede calcularse la misma información de manera más eficiente con Polars? Este estudio utiliza `nycflights13::flights`, una base con 336.776 salidas desde Nueva York en 2013 y 19 variables.
+[¿Qué aerolínea conviene priorizar si se quiere reducir el número de retrasos?]{.work-question}
+
+En las salidas desde Nueva York de 2013, **F9 registró la tasa más alta** (37,30 %). EV tuvo una tasa inferior (31,36 %), pero operó muchos más vuelos. Para decidir dónde actuar comparé tasas y volúmenes. Después medí el coste de obtener esos indicadores con Pandas y Polars.
+
+:::: {.work-facts}
+
+::: {.work-fact}
+**336.776**
+
+vuelos de Nueva York
+:::
+
+::: {.work-fact}
+**327.346**
+
+con dato de llegada
+:::
+
+::: {.work-fact}
+**23,71 %**
+
+con más de 15 min de retraso entre los observados
+:::
+
+::::
+
+
+
+[Ir a resultados ↓](#results){.btn .btn-primary .home-action} [Código en Python](analysis.py){.btn .btn-outline-primary .home-action}
 
 ## Preparación de datos e indicadores
 
@@ -51,7 +75,13 @@ eager = summarize(pl.read_csv("flights.csv"))
 lazy = summarize(pl.scan_csv("flights.csv")).collect()
 ```
 
-## Resultados operativos
+## Ampliación del portfolio · ¿Cómo influyen los 9.430 registros incompletos?
+
+Si el objetivo operativo es contar llegadas con más de 15 minutos de retraso, mantengo el **23,71 %** entre vuelos con información. Para supervisar el servicio completo también mostraría la cobertura del dato de llegada (97,20 %).
+
+Sobre las 336.776 filas, los retrasos confirmados representan el **23,05 %**. Si para una prueba de sensibilidad se contara además cada llegada sin dato como incidencia, el indicador subiría al **25,85 %**. Este segundo escenario mezcla retrasos y registros incompletos. Antes de comparar aerolíneas revisaría por separado cancelaciones y desvíos.
+
+## Resultados operativos {#results}
 
 ![Porcentaje de vuelos retrasados por aerolínea, según los agregados originales.](carrier-delay-share.png){width=760px}
 
@@ -100,7 +130,13 @@ Datos: [nycflights13](https://cran.r-project.org/package=nycflights13). En R, `w
 
 ### Guía de ejecución
 
+Ejecuta `Rscript export-flights.R` y después `python analysis.py` en la misma carpeta. El script de R ampliado para esta web muestra los recuentos por aerolínea antes de exportar el CSV. Comprueba primero que los vuelos válidos y los retrasos coincidan entre ambos lenguajes y compara después los tiempos de Python.
+
 [Exportación de datos (R)](export-flights.R) · [Entorno e instrucciones](reproduction.txt). La comparación debe repetirse en el equipo del lector en lugar de dar por garantizados los tiempos históricos.
 
 
 *Las figuras y los archivos descargables se conservan en su idioma original.*
+
+---
+
+[← Volver a proyectos](../../projects-es.qmd){.work-link}

@@ -1,16 +1,6 @@
 ---
-title: Football Financial Analytics
-subtitle: Financial sustainability, revenue risk and strategic decision-making
-description: 'A LALIGA practical case: financial risk, revenue concentration and cost flexibility across two fictional football
-  clubs, supported by a scalable Power BI dashboard.'
+title: Football club finances
 image: cover.png
-categories:
-- Sports Analytics
-- Business Intelligence
-- Financial Analytics
-- Power BI
-- DAX
-- ETL
 author: Amalia Huggias Henche
 toc: true
 format:
@@ -25,27 +15,47 @@ resources:
 - technical-annex.docx
 lightbox: true
 lang: en
+description-meta: In this fictional LALIGA case, Club 5 grew revenue from €56.42m
+  to €117.20m. Operating profit before player transfers remained negative in all five
+  seasons.
+toc-depth: 2
 ---
 
 ::: {.language-switch role="navigation" aria-label="Language / Idioma"}
 [EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
 :::
 
-## Executive summary
+[LALIGA case · Power BI and DAX]{.work-tag}
 
-This practical case, based on a brief provided by LALIGA, investigates how sporting performance, revenue concentration and cost structures relate to the financial results of two fictional football clubs over five seasons (2019/20–2023/24). Club 5 remains in the first division and expands its business, whereas Club 7 is relegated in 2020/21 and 2023/24.
+[Can a club double its revenue and still depend on player sales?]{.work-question}
 
-The objective is not only to build a dashboard, but also to translate financial information into actionable recommendations for a club monitoring office. I developed a reusable data preparation workflow, defined financial indicators, compared the clubs' performance and proposed an annual monitoring process.
+I built a Power BI dashboard for two fictional clubs in a LALIGA case spanning 2019/20 to 2023/24. Club 5 grew while EBIT before transfers stayed negative. At Club 7, costs fell much less than revenue after the second relegation.
 
-::: {.callout-note}
-## Main findings
+:::: {.work-facts}
 
-- **Club 5:** net turnover more than doubled, from €56.42m to €117.20m. Nevertheless, EBIT excluding transfers was negative in all five seasons, and cumulative net income was close to break-even (−€0.33m).
-- **Club 7:** turnover fell by 69.0% after its second relegation, while squad expenditure decreased by only 33.2%. Four consecutive seasons of losses led to cumulative net income of −€42.48m.
-- **Strategic implication:** the clubs face different risks. Club 5 needs to turn revenue growth into recurring profitability; Club 7 needs a cost base that can withstand changes in sporting category.
+::: {.work-fact}
+**5**
+
+seasons
 :::
 
-The dataset is fictional. This is an independent practical case, not an assessment of real clubs or a claim of employment by LALIGA. Unless otherwise stated, amounts are expressed in millions of euros (€m). Original dashboard screenshots show amounts based on a source expressed in thousands of euros.
+::: {.work-fact}
+**−69%**
+
+Club 7 revenue after its second relegation
+:::
+
+::: {.work-fact}
+**−33.2%**
+
+squad costs over the same period
+:::
+
+::::
+
+All amounts in the analysis and charts are in millions of euros (€m). The original Power BI dashboard uses thousands of euros, so the Spanish label “117,2 mil” corresponds to €117.2 million.
+
+[See results ↓](#results){.btn .btn-primary .home-action} [Presentation · PPTX](presentation.pptx){.btn .btn-outline-primary .home-action}
 
 ## Data preparation and quality assurance
 
@@ -56,7 +66,7 @@ The analytical workflow was developed using Excel, Power Query (M) and Power BI 
 1. **Data dictionary:** classify financial items by economic grouping and whether they are details or totals. Measures select the reported subtotal where applicable or aggregate the relevant details, avoiding double counting.
 2. **Separate queries:** isolate financial data and sporting categories; unpivot seasonal columns into a long format.
 3. **Standardize:** harmonize season labels (including suffixes in 2019/20 and 2020/21), and convert amounts to decimal numbers after unpivoting using Spanish locale settings.
-4. **Integrate:** join the financial and sporting tables by club and season, then join the dictionary by financial item. Left joins retain financial rows even when a match is unavailable.
+4. **Integrate:** join the financial and sporting tables by club and season, then join the dictionary by financial item.
 5. **Calculate:** create DAX measures and a rolling filter for the five most recent financial seasons, based on the season's starting year.
 
 | Quality issue | Treatment and rationale |
@@ -88,7 +98,7 @@ I selected ten core indicators to answer three business questions: how does the 
 
 Complementary indicators include the EBITDA margin before transfers (EBITDA / INCN), cumulative net income and compound annual growth (CAGR). CAGR is calculated across four year-to-year intervals, not five. The average ratios reported below are arithmetic means of the five annual ratios, not ratios of aggregate amounts.
 
-## Revenue growth and exposure to relegation
+## Revenue growth and exposure to relegation {#results}
 
 ![Net turnover of both clubs. Shaded seasons indicate Club 7's second-division participation. Chart recalculated from the original financial workbook.](turnover-comparison.png){width=620px}
 
@@ -106,7 +116,7 @@ Turnover grew by 107.7% across the period (20.1% compound annual growth). The st
 
 Commercial income increased from €5.62m to €11.12m, advertising from €2.42m to €4.08m, and membership and season-ticket income reached €10.47m in the final season. These sources grew but did not remove the concentration risk: broadcasting still represented 75.4% of final-season turnover (and approximately 75.4% on average across the five years).
 
-![Original Power BI revenue breakdown for Club 5.](club5-revenue.png){width=760px}
+![Power BI revenue breakdown for Club 5.](club5-revenue-web-en.png){width=760px}
 
 ### Club 7: category-sensitive turnover
 
@@ -114,7 +124,7 @@ The first relegation coincided with an 83.0% reduction in turnover, from €71.1
 
 Between 2022/23 and 2023/24, broadcasting income dropped from €37.44m to €7.75m, accounting for approximately 77.1% of the total decline in turnover. Broadcasting's share fell to 44.8%. **A lower dependence ratio does not necessarily mean better diversification:** here the numerator collapsed rather than other sources replacing it sufficiently.
 
-![Original Power BI revenue breakdown for Club 7.](club7-revenue.png){width=760px}
+![Power BI revenue breakdown for Club 7.](club7-revenue-web-en.png){width=760px}
 
 Relegation support amounted to €22.57m in 2020/21 and €11.68m in 2023/24. These amounts belong to other income, not INCN. The final-season support represented around 83% of other income; even with it, EBITDA before transfers was −€15.13m. Support payments cushion the shock, but they do not establish a sustainable operating model.
 
@@ -124,17 +134,17 @@ Relegation support amounted to €22.57m in 2020/21 and €11.68m in 2023/24. Th
 
 Club 5's squad expenditure increased from €43.80m to €67.42m (53.9%), but turnover grew faster. Its squad expenditure-to-turnover ratio therefore improved from 77.6% to 57.5%. The average ratio was 72.9%. However, other operating expenses more than doubled (from €15.17m to €31.83m), as did non-sporting personnel expenses (from €3.86m to €8.25m). These commitments deserve attention, especially if broadcasting income falls in a future season.
 
-![Original Power BI expense breakdown for Club 5. Expenses are shown with their accounting signs.](club5-expenses.png){width=760px}
+![Power BI expense breakdown for Club 5. Expenses are shown with their accounting signs.](club5-expenses-web-en.png){width=760px}
 
 Club 7 reduced squad expenditure from €38.91m to €26.01m after the second relegation (−33.2%), while turnover fell by 69.0%. The final-season squad expenditure alone equalled 150.1% of turnover, before considering amortization and other costs. Non-sporting personnel expenses remained around €6.5m in the last two seasons despite the revenue shock. The club showed an ability to cut squad costs, but insufficient flexibility to match the pace of revenue contraction.
 
-![Original Power BI expense breakdown for Club 7.](club7-expenses.png){width=760px}
+![Power BI expense breakdown for Club 7.](club7-expenses-web-en.png){width=760px}
 
 The approximate CPD ratio averages 74.4% for Club 5 and 115.3% for Club 7. It is a broader measure of sporting cost pressure that includes player amortization and net transfer results in its definition. It should be read alongside the simpler squad expenditure ratio, especially because transfer results can be volatile.
 
 ## Profitability: separating the business from player transfers
 
-![Analytical EBIT with and without net player-transfer results. Both panels use the same vertical scale.](transfer-profitability.png){width=760px}
+![Analytical EBIT with and without net player-transfer results. Both panels use the same vertical scale.](transfer-profitability-en.png){width=760px}
 
 Neither club achieved positive EBIT excluding transfers in any of the five seasons. This means that EBITDA before transfers was insufficient to cover total amortization under the analytical definition used in this case, even in seasons when EBITDA itself was positive.
 
@@ -214,3 +224,9 @@ This is a descriptive comparative case using two fictional clubs and five season
 The dashboard contains three report pages (economic evolution, profitability and transfers, and strategic comparison). It can be opened in Power BI Desktop; refreshing the source may require updating its local file connection. The original case brief, raw workbook and private presentation notes are not included in this page's downloads.
 
 *Source: fictional financial workbook supplied for the LALIGA practical case, original Power BI presentation and technical annex, and the author's economic analysis notes. Comparative charts have been recalculated from the workbook for this portfolio adaptation.*
+
+*The Power BI charts retain the original figures. The total lines are teal for Club 5 and orange for Club 7. Each bar colour represents the same category across both clubs. The downloadable files are provided in their original format.*
+
+---
+
+[← Back to projects](../../projects.qmd){.work-link}

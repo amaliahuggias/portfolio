@@ -1,61 +1,50 @@
 ---
-title: Generative Models for Tabular Data
-description: Bachelor's thesis on the mathematics of diffusion models and an empirical replication of TabDDPM for healthcare
-  and financial datasets.
+title: Synthetic data with TabDDPM
 image: cover.png
-categories:
-- Deep Learning
-- Statistics
-- Generative AI
-- Python
 author: Amalia Huggias Henche
 toc: true
 lightbox: true
 lang: en
+description-meta: I trained TabDDPM on two datasets using a CPU. On Churn2, one local
+  CatBoost run achieved a macro F1 of 0.7449 on real test data.
+toc-depth: 2
 ---
 
 ::: {.language-switch role="navigation" aria-label="Language / Idioma"}
 [EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
 :::
 
-**Bachelor's thesis in Mathematics · University of Seville · 2026**  
-Supervisor: Prof. Miguel Ángel Gutiérrez Naranjo
+[Mathematics thesis · Python]{.work-tag}
 
-[Download full thesis (PDF, Spanish)](thesis.pdf){.btn .btn-primary}
+[How well does a model trained on synthetic data perform on real observations?]{.work-question}
 
-## Research overview
+For my Mathematics thesis at the University of Seville I studied diffusion on numerical and mixed tables. I trained the generator and evaluated a classifier on real test data. On Churn2, **one local CatBoost run achieved a macro F1 of 0.7449**. The authors’ reference mean is 0.7548.
 
-Can synthetic tabular data be used to train predictive models that perform similarly to models trained on real observations? This thesis explores that question from two complementary perspectives: the mathematical foundations of probabilistic diffusion and an empirical replication of TabDDPM, a diffusion architecture designed for heterogeneous tables.
+:::: {.work-facts}
 
-Unlike images, tables combine variables with different scales, distributions and measurement types. A model must generate valid values for each feature while retaining useful relationships across features. This is especially relevant to healthcare and financial analytics, where access to sensitive observations may be restricted and minority classes may be poorly represented.
+::: {.work-fact}
+**2**
 
-:::: {.expertise-grid}
-
-::: {.expertise-card}
-### 98.04% reference predictive utility
-
-Aggregate score calculated in the thesis from the reference multi-seed macro F1 results. Not classification accuracy or an independently verified local multi-seed score.
+datasets
 :::
 
-::: {.expertise-card}
-### 2 benchmark datasets
+::: {.work-fact}
+**26,500**
 
-Diabetes and Churn2, representing numerical and mixed-type tabular data respectively.
+synthetic records
 :::
 
-::: {.expertise-card}
-### 26,500 synthetic records
+::: {.work-fact}
+**30,000**
 
-500 clinical records and 26,000 customer records generated in the replication experiments.
-:::
-
-::: {.expertise-card}
-### 30,000 training iterations
-
-Per dataset, using the reference implementation on CPU.
+iterations per dataset
 :::
 
 ::::
+
+University of Seville · 2026 · Supervisor, Miguel Ángel Gutiérrez Naranjo
+
+[See results ↓](#results){.btn .btn-primary .home-action} [Thesis · PDF](thesis.pdf){.btn .btn-outline-primary .home-action}
 
 ## My contribution
 
@@ -184,7 +173,7 @@ The aggregate score is a descriptive measure of predictive agreement, not accura
 
 The thesis compares the synthetic-trained CatBoost results with the rounded paper values (0.740 and 0.755). Since the archived multi-seed files are unchanged upstream reference outputs, this comparison cannot independently validate the local replication. A separate local output is available for Churn2, as documented next.
 
-## Local replication evidence
+## Local replication evidence {#results}
 
 The archived Git working tree identifies the official TabDDPM repository at commit `b476257dd460b778ba09eb97f7a51d6490fa17f8`. Comparison with that commit identifies three modified tracked files: the two experimental configurations and `tab_ddpm/utils.py`. The latter adds a conversion of slice indices to integer tensors in `sliced_logsumexp`. Both configurations select CPU execution; the Churn2 output directory was named `exp/gbsg/ddpm_cb_best`, but the configuration and dataset metadata explicitly identify Churn2. Both local training logs contain 300 checkpoints, recorded every 100 iterations, and match the original plotting scripts at their 500-step checkpoints.
 
@@ -238,3 +227,7 @@ Selected references from the thesis:
 - Ho, J., Jain, A. & Abbeel, P. (2020). *Denoising Diffusion Probabilistic Models*. NeurIPS.
 - Kotelnikov, A., Baranchuk, D., Rubachev, I. & Babenko, A. (2023). *TabDDPM: Modelling Tabular Data with Diffusion Models*. ICML.
 - Tanwar, M. et al. (2025). *AI-Driven Synthetic Data for Better Lung Cancer Prediction with TabDDPM and CTGAN*. ICAAIC. DOI: 10.1109/ICAAIC64647.2025.11330602.
+
+---
+
+[← Back to projects](../../projects.qmd){.work-link}

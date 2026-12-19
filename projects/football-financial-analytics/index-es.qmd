@@ -1,16 +1,6 @@
 ---
-title: Análisis económico-financiero de clubes de fútbol
-subtitle: Sostenibilidad financiera, riesgo de ingresos y toma de decisiones estratégicas
-description: 'Caso práctico de LALIGA: riesgo financiero, concentración de ingresos y flexibilidad de costes de dos clubes
-  ficticios, con un dashboard escalable en Power BI.'
+title: Finanzas de dos clubes de fútbol
 image: cover.png
-categories:
-- Análisis deportivo
-- Business Intelligence
-- Análisis financiero
-- Power BI
-- DAX
-- ETL
 author: Amalia Huggias Henche
 toc: true
 format:
@@ -25,27 +15,46 @@ resources:
 - technical-annex.docx
 lightbox: true
 lang: es
+description-meta: En el caso ficticio de LALIGA, el club 5 pasó de facturar 56,42
+  a 117,20 M€. Su resultado operativo sin traspasos siguió en negativo las cinco temporadas.
+toc-depth: 2
 ---
 
 ::: {.language-switch role="navigation" aria-label="Language / Idioma"}
 [EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
 :::
 
-## Resumen ejecutivo
+[Caso LALIGA · Power BI y DAX]{.work-tag}
 
-Este caso práctico, planteado por LALIGA, estudia cómo el rendimiento deportivo, la concentración de ingresos y la estructura de costes se relacionan con los resultados financieros de dos clubes ficticios durante cinco temporadas (2019/20–2023/24). El club 5 se mantiene en Primera División y amplía su negocio, mientras que el club 7 desciende en 2020/21 y 2023/24.
+[¿Basta con duplicar la facturación para dejar de depender de los traspasos?]{.work-question}
 
-El objetivo no era únicamente elaborar un dashboard, sino convertir la información financiera en recomendaciones para una oficina de seguimiento de clubes. Desarrollé un proceso reutilizable de preparación de datos, definí indicadores financieros, comparé la evolución de los clubes y propuse un procedimiento de seguimiento anual.
+Preparé un panel en Power BI para comparar dos clubes ficticios del caso de LALIGA entre 2019/20 y 2023/24. El club 5 creció sin lograr un EBIT positivo antes de traspasos. En el club 7, los costes bajaron mucho menos que la facturación tras el segundo descenso.
 
-::: {.callout-note}
-## Principales hallazgos
+:::: {.work-facts}
 
-- **Club 5:** el importe neto de la cifra de negocios (INCN) aumentó de 56,42 a 117,20 M€, más del doble. Sin embargo, el EBIT sin traspasos fue negativo durante las cinco temporadas y el resultado neto acumulado quedó cerca del equilibrio (−0,33 M€).
-- **Club 7:** el INCN cayó un 69,0 % tras el segundo descenso, mientras que el gasto de plantilla se redujo solo un 33,2 %. Cuatro temporadas consecutivas de pérdidas dieron lugar a un resultado neto acumulado de −42,48 M€.
-- **Implicación estratégica:** los riesgos son diferentes. El club 5 necesita transformar el crecimiento de ingresos en rentabilidad recurrente; el club 7 necesita una estructura de costes capaz de resistir los cambios de categoría.
+::: {.work-fact}
+**5**
+
+temporadas
 :::
 
-Los datos son ficticios. Es un caso práctico independiente, no una evaluación de clubes reales ni una afirmación de haber trabajado para LALIGA. Salvo indicación contraria, los importes se expresan en millones de euros (M€). Las capturas originales del dashboard proceden de una fuente expresada en miles de euros.
+::: {.work-fact}
+**−69 %**
+
+ingresos del club 7 tras el segundo descenso
+:::
+
+::: {.work-fact}
+**−33,2 %**
+
+gasto de plantilla en el mismo periodo
+:::
+
+::::
+
+Los importes del análisis se expresan en millones de euros (M€). En las capturas de Power BI, el dato de origen está en miles de euros, por lo que la etiqueta «117,2 mil» equivale a 117,2 M€.
+
+[Ir a resultados ↓](#results){.btn .btn-primary .home-action} [Presentación · PPTX](presentation.pptx){.btn .btn-outline-primary .home-action}
 
 ## Preparación y calidad de los datos
 
@@ -56,7 +65,7 @@ Desarrollé el proceso analítico con Excel, Power Query (M) y Power BI (DAX):
 1. **Diccionario de partidas:** clasificación según agrupación económica y tipo (detalle o total). Las medidas seleccionan el subtotal declarado cuando procede o suman los detalles, evitando duplicidades.
 2. **Consultas separadas:** aislar finanzas y categorías deportivas; transformar las columnas de temporadas en filas mediante Unpivot.
 3. **Estandarización:** homogeneizar etiquetas de temporadas (incluidos los sufijos de 2019/20 y 2020/21) y convertir los importes a decimal después de Unpivot, con configuración regional española.
-4. **Integración:** combinar las tablas financieras y deportivas por club y temporada; incorporar el diccionario por partida. Las uniones izquierdas conservan registros financieros incluso si no encuentran correspondencia.
+4. **Integración:** combinar las tablas financieras y deportivas por club y temporada; incorporar el diccionario por partida.
 5. **Cálculo:** crear medidas DAX y un filtro móvil para las cinco temporadas financieras más recientes a partir del año de inicio.
 
 | Incidencia | Tratamiento y justificación |
@@ -88,9 +97,9 @@ Seleccioné diez indicadores para responder a tres preguntas: ¿cómo genera ing
 
 Los indicadores complementarios incluyen el margen EBITDA antes de traspasos (EBITDA / INCN), resultado neto acumulado y tasa de crecimiento anual compuesto (TCAC). Esta última se calcula sobre cuatro intervalos interanuales, no cinco. Los ratios medios son medias aritméticas de los cinco ratios anuales, no cocientes de importes agregados.
 
-## Evolución de ingresos y exposición al descenso
+## Evolución de ingresos y exposición al descenso {#results}
 
-![INCN de ambos clubes. Las temporadas sombreadas indican la participación del club 7 en Segunda. Gráfico recalculado del Excel original.](turnover-comparison.png){width=620px}
+![INCN de ambos clubes. Las temporadas sombreadas indican la participación del club 7 en Segunda. Gráfico recalculado del Excel original.](turnover-comparison-es.png){width=620px}
 
 | Temporada | INCN club 5 (M€) | INCN club 7 (M€) | Categoría club 7 |
 |---|---:|---:|---|
@@ -106,7 +115,7 @@ El INCN creció un 107,7 % durante el periodo (TCAC del 20,1 %). El mayor increm
 
 La comercialización aumentó de 5,62 a 11,12 M€, la publicidad de 2,42 a 4,08 M€ y los ingresos de socios y abonados alcanzaron 10,47 M€ en la última temporada. Estas fuentes crecieron, pero no eliminaron el riesgo de concentración: los ingresos audiovisuales aún representaban el 75,4 % del INCN del último ejercicio (y aproximadamente el 75,4 % de media en los cinco años).
 
-![Desglose original de ingresos del club 5 en Power BI.](club5-revenue.png){width=760px}
+![Desglose de ingresos del club 5 en Power BI.](club5-revenue-web.png){width=760px}
 
 ### Club 7: facturación sensible a la categoría
 
@@ -114,27 +123,27 @@ El primer descenso coincidió con una caída del 83,0 % del INCN, de 71,10 a 12,
 
 Entre 2022/23 y 2023/24 los ingresos audiovisuales bajaron de 37,44 a 7,75 M€, lo que explica aritméticamente aproximadamente el 77,1 % de la caída total del INCN. Su peso se redujo al 44,8 %. **Un ratio de dependencia menor no implica necesariamente mayor diversificación:** en este caso se hundió el numerador, sin que otras fuentes compensaran suficientemente la caída.
 
-![Desglose original de ingresos del club 7 en Power BI.](club7-revenue.png){width=760px}
+![Desglose de ingresos del club 7 en Power BI.](club7-revenue-web.png){width=760px}
 
 Las ayudas al descenso ascendieron a 22,57 M€ en 2020/21 y 11,68 M€ en 2023/24. Se clasifican en otros ingresos, no en el INCN. La última ayuda representó alrededor del 83 % de otros ingresos; aun con ella, el EBITDA antes de traspasos fue −15,13 M€. Las ayudas amortiguan el impacto, pero no establecen un modelo operativo sostenible.
 
 ## Estructura de costes y flexibilidad financiera
 
-![Gasto de plantilla sobre INCN. La referencia del 100 % indica igualdad entre gasto e INCN, no un umbral regulatorio.](squad-cost-pressure.png){width=620px}
+![Gasto de plantilla sobre INCN. La referencia del 100 % indica igualdad entre gasto e INCN, no un umbral regulatorio.](squad-cost-pressure-es.png){width=620px}
 
 El gasto de plantilla del club 5 aumentó de 43,80 a 67,42 M€ (53,9 %), pero el INCN creció más deprisa. Su ratio de plantilla sobre INCN mejoró del 77,6 % al 57,5 %, con media del 72,9 %. Sin embargo, los otros gastos de explotación se duplicaron holgadamente (de 15,17 a 31,83 M€), al igual que los gastos de personal no deportivo (de 3,86 a 8,25 M€). Estos compromisos merecen atención, especialmente si caen los ingresos audiovisuales en una temporada futura.
 
-![Desglose original de gastos del club 5 en Power BI. Los gastos conservan su signo contable.](club5-expenses.png){width=760px}
+![Desglose de gastos del club 5 en Power BI. Los gastos conservan su signo contable.](club5-expenses-web.png){width=760px}
 
 El club 7 redujo el gasto de plantilla de 38,91 a 26,01 M€ tras el segundo descenso (−33,2 %), mientras su INCN caía un 69,0 %. Solo la plantilla equivalía al 150,1 % del INCN de la última temporada, antes de considerar amortizaciones y otros costes. Los gastos de personal no deportivo se mantuvieron en torno a 6,5 M€ en las dos últimas temporadas pese al impacto en ingresos. El club mostró capacidad para reducir el gasto deportivo, pero una flexibilidad insuficiente para seguir el ritmo de la contracción de ingresos.
 
-![Desglose original de gastos del club 7 en Power BI.](club7-expenses.png){width=760px}
+![Desglose de gastos del club 7 en Power BI.](club7-expenses-web.png){width=760px}
 
 El ratio CPD aproximado es del 74,4 % de media para el club 5 y del 115,3 % para el club 7. Es una medida más amplia de presión de costes deportivos que incluye la amortización de jugadores y el resultado neto de traspasos. Debe interpretarse junto al ratio sencillo de plantilla sobre INCN, especialmente por la volatilidad de los traspasos.
 
 ## Rentabilidad: separar el negocio de los traspasos
 
-![EBIT analítico con y sin resultado neto de traspasos. Ambos paneles comparten escala vertical.](transfer-profitability.png){width=760px}
+![EBIT analítico con y sin resultado neto de traspasos. Ambos paneles comparten escala vertical.](transfer-profitability-es.png){width=760px}
 
 Ningún club consiguió un EBIT positivo sin traspasos en ninguna de las cinco temporadas. Bajo la definición analítica del caso, el EBITDA antes de traspasos fue insuficiente para cubrir las amortizaciones totales, incluso en temporadas de EBITDA positivo.
 
@@ -152,7 +161,7 @@ El EBIT normalizado se define específicamente para el análisis. No coincide co
 
 ## Resultado neto y comparación de la última temporada
 
-![Resultado neto de las cinco temporadas, recalculado a partir del Excel.](net-income-comparison.png){width=620px}
+![Resultado neto de las cinco temporadas, recalculado a partir del Excel.](net-income-comparison-es.png){width=620px}
 
 El club 5 obtuvo beneficio neto en tres temporadas, con pérdidas acumuladas de solo 0,33 M€. El club 7 encadenó cuatro pérdidas tras 2019/20, acumulando 42,48 M€. Su pérdida neta disminuyó en 2023/24 pese a empeorar el EBITDA antes de traspasos, lo que ilustra por qué el resultado neto por sí solo no basta para valorar el negocio subyacente.
 
@@ -216,4 +225,8 @@ El dashboard contiene tres páginas (evolución económica, rentabilidad y trasp
 *Fuente: Excel financiero ficticio facilitado para el caso práctico de LALIGA, presentación original de Power BI, anexo técnico y apuntes de análisis económico de la autora. Los gráficos comparativos se han recalculado del Excel para esta adaptación al portfolio.*
 
 
-*Las figuras y los archivos descargables se conservan en su idioma original.*
+*Las capturas de Power BI conservan los datos originales. Los tonos de verde petróleo identifican al club 5 y los de naranja al club 7. Los archivos descargables se mantienen en su formato original.*
+
+---
+
+[← Volver a proyectos](../../projects-es.qmd){.work-link}

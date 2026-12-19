@@ -11,40 +11,30 @@ lang: en
 
 ## My academic journey
 
-I enjoy the mathematical side of statistics, but I am also interested in what happens when a method is applied to real data: which assumptions matter, how much uncertainty remains, and how the results can be explained.
+After graduating from secondary school with honours (*Matrícula de Honor* in the Spanish Bachillerato), I decided to study Mathematics at the University of Seville (2022–2026). During my degree, I discovered how much I enjoyed statistics and its applications, which led me to focus on data analysis and data science.
 
-I completed my degree in Mathematics at the University of Seville (2022–2026). My bachelor's thesis focused on the mathematical foundations of diffusion models and their application to synthetic tabular data. I am now pursuing an MSc in Applied Statistics at the University of Granada (2026–2027), with a master's thesis focused on age-period-cohort models and their applications in insurance.
+For my bachelor's thesis, I studied the mathematics behind diffusion models, an active area of research in generative AI. I explored how these models can generate synthetic tabular data. You can read about my approach and findings in the [Projects section](projects.qmd).
 
-## Learning through professional experience
+I am currently studying for an MSc in Applied Statistics at the University of Granada (2026–2027), where I am building on my training in statistical modelling and data analysis. My master's thesis will focus on age–period–cohort models and their applications in insurance, epidemiology, demography and social statistics.
 
-Between February and August 2026, I completed an internship at NTT DATA Spain, working within an IT architecture team for a banking client. It gave me the opportunity to approach technical problems in a business environment, collaborate with colleagues and learn how data, automation and artificial intelligence can support day-to-day processes.
+## Professional experience
 
-Presenting weekly progress reports to project managers was also an important part of the experience. It helped me understand the value of communicating results clearly, explaining decisions and working towards shared objectives.
+From February to August 2026, I interned at NTT DATA Spain as part of an IT architecture team working with a banking client. Our projects involved generative AI, process automation and data analysis.
+
+Together with a fellow intern, I helped develop a Model Context Protocol (MCP) server tailored to the way each team handles incident tickets. We also worked on a dashboard that brought together data from an API, making it easier to track and interpret the information.
+
+The internship gave me a first-hand understanding of how technical teams work together to solve problems in a business setting. One of the things I valued most was presenting our progress to the project leads each week. I learnt to explain our results clearly, justify technical decisions and adapt my explanations to people with different professional backgrounds.
 
 ## Teaching and volunteering
 
-Since 2021, I have been tutoring mathematics to secondary and upper-secondary school students. Teaching has helped me develop patience, adaptability and the ability to explain complex ideas in different ways, depending on each student's needs.
+Since 2021, I have tutored secondary school students in mathematics, including students in the final two years of the Spanish Bachillerato. Tutoring has helped me become more patient and adapt my explanations to make complex ideas easier for each student to understand.
 
-During 2024–2025, I volunteered with Fundación Persán, providing educational support to people at risk of social exclusion. I have also volunteered to help young migrants learn Spanish in preparation for entering secondary school. Teaching Spanish and mathematics to different students has made me pay attention to how I explain an idea, rather than assuming that one explanation works for everyone.
+During the 2024–2025 academic year, I volunteered with Fundación Persán, providing educational support to people at risk of social exclusion. I have also taught Spanish to young immigrants preparing to start secondary school. I have always liked giving some of my time to help others. Volunteering has given me a way to do that through my love of teaching.
 
 ## International experiences
 
-My international experiences have been an important part of my personal development:
-
-- **2017–2019:** European intercultural exchange project involving Spain, Germany and Poland, with educational and cultural activities.
-- **2019:** One-month academic stay at Polam Hall School in Darlington, England, to practise and improve my English.
-- **Germany:** Participation in several bilateral exchanges, developing language skills, independence and intercultural understanding.
+Taking part in international exchanges from a young age sparked my interest in languages and other cultures. From 2017 to 2019, I took part in a European cultural exchange project involving Spain, Germany and Poland. I also went on several exchange visits to Germany. In 2019, I spent a month studying at Polam Hall School in Darlington, England, to improve my English.
 
 **Languages:** Spanish (native), English (B2) and German (B2).
-
-## How I work
-
-When I work on a problem, I like to understand the reasoning behind each step. I try to organise my work and communicate progress clearly, while being open to other ways of approaching a problem.
-
-In a statistical analysis, that means checking whether the data and assumptions support the conclusions and being able to explain why I chose a particular method.
-
-## Looking ahead
-
-I would like to build my career in applied statistics and data analysis, with a particular interest in finance and insurance. My current focus is to gain experience applying statistical methods to real projects.
 
 [Explore my projects](projects.qmd){.btn .btn-primary .home-action} [Download CV](documents/cv-en.pdf){.btn .btn-outline-primary .home-action}

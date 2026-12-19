@@ -1,14 +1,6 @@
 ---
-title: Flight Delay Analytics with Pandas and Polars
-description: Data cleaning, carrier-level performance indicators and a controlled eager/lazy processing benchmark on 2013
-  NYC flights.
+title: Flight delays with Pandas and Polars
 author: Amalia Huggias Henche
-categories:
-- Python
-- Data Analytics
-- ETL
-- Polars
-- Pandas
 image: cover.png
 format:
   html:
@@ -19,15 +11,46 @@ execute:
   enabled: false
 lightbox: true
 lang: en
+description-meta: F9 had the highest delay rate, but EV accounted for many more late
+  arrivals. I also compared how quickly Python libraries produced the same indicators.
+toc-depth: 2
 ---
 
 ::: {.language-switch role="navigation" aria-label="Language / Idioma"}
 [EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
 :::
 
-## Business question
+[Data analysis · Python]{.work-tag}
 
-How do arrival-delay patterns differ by airline, and can a tabular data pipeline compute equivalent results more efficiently using Polars? This case study uses `nycflights13::flights`, a dataset of 336,776 departures from New York City in 2013 with 19 variables.
+[Which carrier should an operations team prioritise to reduce the number of delays?]{.work-question}
+
+Among flights leaving New York in 2013, **F9 had the highest delay rate** (37.30%). EV had a lower rate (31.36%) but many more flights. I compared rates and volumes, then timed the same calculations in Pandas and Polars.
+
+:::: {.work-facts}
+
+::: {.work-fact}
+**336,776**
+
+New York flights
+:::
+
+::: {.work-fact}
+**327,346**
+
+with arrival data
+:::
+
+::: {.work-fact}
+**23.71%**
+
+over 15 min late among recorded arrivals
+:::
+
+::::
+
+
+
+[See results ↓](#results){.btn .btn-primary .home-action} [Python script](analysis.py){.btn .btn-outline-primary .home-action}
 
 ## Data preparation and indicators
 
@@ -51,7 +74,13 @@ eager = summarize(pl.read_csv("flights.csv"))
 lazy = summarize(pl.scan_csv("flights.csv")).collect()
 ```
 
-## Operational findings
+## Portfolio extension · How do the 9,430 incomplete records affect the result?
+
+For arrivals more than 15 minutes late, I retain **23.71%** among flights with recorded arrival delays. For an operations dashboard I would also report data coverage (97.20%).
+
+Confirmed delays account for **23.05%** of all 336,776 rows. Counting every missing arrival delay as an incident in a sensitivity scenario raises that indicator to **25.85%**. This second scenario combines delays and missing records. I would examine cancellations and diversions separately before comparing carriers.
+
+## Operational findings {#results}
 
 ![Delay share by carrier (original reported aggregates).](carrier-delay-share.png){width=760px}
 
@@ -100,4 +129,10 @@ Dataset: [nycflights13](https://cran.r-project.org/package=nycflights13). In R, 
 
 ### Execution guide
 
+Run `Rscript export-flights.R` followed by `python analysis.py` in the same folder. The extended R script prints carrier counts before exporting the CSV. Check the valid flight and delay totals across languages before comparing Python timings.
+
 [Data export script (R)](export-flights.R) · [Environment and execution instructions](reproduction.txt). The benchmark should be rerun on the reader's machine rather than treating historical timings as guaranteed performance.
+
+---
+
+[← Back to projects](../../projects.qmd){.work-link}

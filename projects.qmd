@@ -1,85 +1,6 @@
 ---
 title: Projects
-subtitle: Applied statistics, data science and real-world analytics
-toc: true
-toc-title: Explore by area
-listing:
-- id: business-projects
-  contents:
-  - projects/football-financial-analytics/index.qmd
-  - projects/flight-data-polars/index.qmd
-  type: grid
-  grid-columns: 2
-  categories: false
-  sort-ui: false
-  filter-ui: false
-  fields:
-  - image
-  - title
-  - description
-  - categories
-  page-size: 12
-- id: ai-projects
-  contents:
-  - projects/tabular-diffusion/index.qmd
-  type: grid
-  grid-columns: 2
-  categories: false
-  sort-ui: false
-  filter-ui: false
-  fields:
-  - image
-  - title
-  - description
-  - categories
-  page-size: 12
-- id: statistical-projects
-  contents:
-  - projects/wildlife-count-models/index.qmd
-  - projects/survival-analysis/index.qmd
-  - projects/wine-statistical-modelling/index.qmd
-  type: grid
-  grid-columns: 3
-  categories: false
-  sort-ui: false
-  filter-ui: false
-  fields:
-  - image
-  - title
-  - description
-  - categories
-  page-size: 12
-- id: multivariate-projects
-  contents:
-  - projects/cultural-participation-clustering/index.qmd
-  - projects/pca-country-profiles/index.qmd
-  type: grid
-  grid-columns: 2
-  categories: false
-  sort-ui: false
-  filter-ui: false
-  fields:
-  - image
-  - title
-  - description
-  - categories
-  page-size: 12
-- id: survey-spatial-projects
-  contents:
-  - projects/agricultural-survey-estimation/index.qmd
-  - projects/respondent-driven-sampling/index.qmd
-  - projects/spatial-red-legged-partridge/index.qmd
-  type: grid
-  grid-columns: 3
-  categories: false
-  sort-ui: false
-  filter-ui: false
-  fields:
-  - image
-  - title
-  - description
-  - categories
-  page-size: 12
+toc: false
 lang: en
 ---
 
@@ -87,39 +8,62 @@ lang: en
 [EN]{.language-current lang=en}  /  [ES](projects-es.qmd){lang=es hreflang=es .language-other}
 :::
 
-A selection of academic research and applied projects, from statistical modelling to business intelligence and artificial intelligence. Each project explains the analytical question, methodology, results and limitations.
+:::: {.work-grid}
 
-## Business & Financial Analytics
+::: {.work-card}
+[![](projects/football-financial-analytics/chart-en.svg){fig-alt="Revenue by season · Fictional clubs"}](projects/football-financial-analytics/index.qmd)
 
-Financial performance, strategic indicators and operational data analysis.
+[Revenue by season · Fictional clubs]{.chart-key}
 
-::: {#business-projects}
+[LALIGA case · Power BI and DAX]{.work-tag}
+
+### [Football club finances](projects/football-financial-analytics/index.qmd)
+
+In this fictional LALIGA case, Club 5 grew revenue from €56.42m to €117.20m. Operating profit before player transfers remained negative in all five seasons.
+
+[Explore analysis →](projects/football-financial-analytics/index.qmd){.work-link aria-label="Football club finances"}
 :::
 
-## Machine Learning & AI
+::: {.work-card}
+[![](projects/tabular-diffusion/chart-en.svg){fig-alt="Local run and reference mean · Synthetic training data"}](projects/tabular-diffusion/index.qmd)
 
-Generative modelling and mathematical research.
+[Local run and reference mean · Synthetic training data]{.chart-key}
 
-::: {#ai-projects}
+[Mathematics thesis · Python]{.work-tag}
+
+### [Synthetic data with TabDDPM](projects/tabular-diffusion/index.qmd)
+
+I trained TabDDPM on two datasets using a CPU. On Churn2, one local CatBoost run achieved a macro F1 of 0.7449 on real test data.
+
+[Explore analysis →](projects/tabular-diffusion/index.qmd){.work-link aria-label="Synthetic data with TabDDPM"}
 :::
 
-## Statistical Modelling
+::: {.work-card}
+[![](projects/survival-analysis/chart-en.svg){fig-alt="Kaplan–Meier survival estimates"}](projects/survival-analysis/index.qmd)
 
-Regression, count models, model diagnostics and time-to-event analysis.
+[Kaplan–Meier survival estimates]{.chart-key}
 
-::: {#statistical-projects}
+[Applied statistics · R]{.work-tag}
+
+### [Survival with incomplete follow-up](projects/survival-analysis/index.qmd)
+
+In this historical AZT and placebo exercise, estimated survival differed by 40.28 percentage points at one year. Fewer people at risk make later estimates less precise.
+
+[Explore analysis →](projects/survival-analysis/index.qmd){.work-link aria-label="Survival with incomplete follow-up"}
 :::
 
-## Multivariate Analysis
+::: {.work-card}
+[![](projects/flight-data-polars/chart-en.svg){fig-alt="Computation time on the original machine"}](projects/flight-data-polars/index.qmd)
 
-Dimensionality reduction, clustering and proximity analysis.
+[Computation time on the original machine]{.chart-key}
 
-::: {#multivariate-projects}
+[Data analysis · Python]{.work-tag}
+
+### [Flight delays with Pandas and Polars](projects/flight-data-polars/index.qmd)
+
+F9 had the highest delay rate, but EV accounted for many more late arrivals. I also compared how quickly Python libraries produced the same indicators.
+
+[Explore analysis →](projects/flight-data-polars/index.qmd){.work-link aria-label="Flight delays with Pandas and Polars"}
 :::
 
-## Survey & Spatial Statistics
-
-Population estimation, survey methodology and spatial patterns.
-
-::: {#survey-spatial-projects}
-:::
+::::

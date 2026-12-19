@@ -19,7 +19,20 @@ def lazy_run():
     return polars_summary(pl.scan_csv("flights.csv")).collect()
 if __name__ == "__main__":
     expected=pandas_run()
+    # Absolute counts complement the carrier rates. Keep this outside timings.
+    raw = pd.read_csv("flights.csv", usecols=["carrier", "arr_delay"])
+    raw["late"] = raw.arr_delay.gt(15).fillna(False)
+    totals = raw.groupby("carrier").agg(valid=("arr_delay", "count"), late=("late", "sum"))
+    print(totals.sort_values("late", ascending=False))
+    print(totals.sum())
     for run in (eager_run,lazy_run):
         assert_frame_equal(expected,pd.DataFrame(run().to_dict(as_series=False)),check_dtype=False,rtol=1e-8,atol=1e-8)
     for run in (pandas_run,eager_run,lazy_run):
         print(run.__name__,median(repeat(run,number=1,repeat=5)))
+
+    # Coverage and service scenarios, outside the timed runs
+    delay = pd.read_csv("flights.csv", usecols=["arr_delay"])["arr_delay"]
+    late = delay.gt(15).fillna(False)
+    print("Coverage (%)", 100 * delay.notna().mean())
+    print("Confirmed late / all (%)", 100 * late.mean())
+    print("Late or missing / all (%)", 100 * (late | delay.isna()).mean())

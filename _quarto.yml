@@ -1,5 +1,20 @@
 project:
   type: website
+  render:
+    - about-es.qmd
+    - about.qmd
+    - index-es.qmd
+    - index.qmd
+    - projects/flight-data-polars/index-es.qmd
+    - projects/flight-data-polars/index.qmd
+    - projects/football-financial-analytics/index-es.qmd
+    - projects/football-financial-analytics/index.qmd
+    - projects/survival-analysis/index-es.qmd
+    - projects/survival-analysis/index.qmd
+    - projects/tabular-diffusion/index-es.qmd
+    - projects/tabular-diffusion/index.qmd
+    - projects-es.qmd
+    - projects.qmd
   resources:
   - documents/cv.pdf
   - documents/cv-en.pdf

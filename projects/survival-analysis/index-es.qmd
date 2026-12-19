@@ -1,13 +1,6 @@
 ---
-title: 'Análisis de supervivencia: comparación de tratamientos'
-description: Análisis del tiempo hasta un evento con Kaplan–Meier, censura, intervalos de Greenwood, contraste log-rank y
-  tiempo medio de supervivencia restringido.
+title: Supervivencia con seguimiento incompleto
 author: Amalia Huggias Henche
-categories:
-- Estadística
-- R
-- Supervivencia
-- Sanidad
 image: cover.png
 format:
   html:
@@ -18,25 +11,47 @@ execute:
   enabled: false
 lightbox: true
 lang: es
+description-meta: En el ejercicio histórico de AZT y placebo, la diferencia estimada
+  al año fue de 40,28 puntos porcentuales. La precisión disminuye a medida que quedan
+  menos personas en seguimiento.
+toc-depth: 2
 ---
 
 ::: {.language-switch role="navigation" aria-label="Language / Idioma"}
 [EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
 :::
 
-## Resumen
+[Estadística aplicada · R]{.work-tag}
 
-¿Cómo se compara el tiempo hasta un evento cuando no todas las personas lo experimentan durante el periodo de observación? Este caso académico histórico utiliza un ensayo de AZT frente a placebo para ilustrar el análisis no paramétrico de supervivencia, una metodología aplicable también a seguros, riesgo de crédito y retención de clientes.
+[¿Cómo comparar dos grupos cuando sus tiempos de seguimiento son distintos?]{.work-question}
 
-| Resultado principal | Estimación |
-|---|---:|
-| Participantes | 32 (16 por grupo) |
-| Fallecimientos observados / censuras por la derecha | 15 / 17 |
-| Supervivencia AZT a 12 meses | 77,78 % |
-| Supervivencia placebo a 12 meses | 37,50 % |
-| P-valor log-rank | 0,0201 |
+A los 12 meses, Kaplan–Meier estima una supervivencia del **77,78 % con AZT y del 37,50 % con placebo**. Para entender esos porcentajes hay que distinguir los fallecimientos observados de los casos cuyo seguimiento termina antes de conocer el desenlace. Este ejercicio histórico tiene fines estadísticos.
 
-Al año, la diferencia estimada es de 40,28 puntos porcentuales. El contraste log-rank aporta evidencia de curvas distintas en esta muestra histórica. Sin embargo, el reducido número de personas en riesgo al final del seguimiento hace que las estimaciones tardías sean inciertas. Es un caso estadístico, no una recomendación sobre el tratamiento actual del VIH.
+:::: {.work-facts}
+
+::: {.work-fact}
+**32**
+
+participantes
+:::
+
+::: {.work-fact}
+**15**
+
+eventos observados
+:::
+
+::: {.work-fact}
+**17**
+
+observaciones censuradas
+:::
+
+::::
+
+
+
+[Ir a resultados ↓](#results){.btn .btn-primary .home-action} [Código en R](reproduce-survival.R){.btn .btn-outline-primary .home-action}
 
 ## Preparación de datos y censura administrativa
 
@@ -88,7 +103,7 @@ $$\widehat{\mathrm{Var}}[\widehat{S}(t)]=\widehat{S}(t)^2\sum_{t_j\le t}\frac{d_
 
 Los intervalos de confianza puntuales al 95 % se calculan en escala logarítmica de supervivencia y se acotan superiormente en 1. Cuantifican la incertidumbre en cada instante, no la cobertura simultánea de toda la curva. Se supone independencia de las observaciones y censura no informativa dentro de cada grupo.
 
-## Resultados
+## Resultados {#results}
 
 ### Supervivencia global
 
@@ -155,6 +170,18 @@ A diferencia de la media de supervivencia no restringida, no necesita extrapolar
 
 En el primer año, el tiempo medio estimado con vida es aproximadamente 3,24 meses mayor en el grupo AZT. Es una comparación restringida y descriptiva, no una diferencia en esperanza de vida total. No se ha calculado un intervalo de confianza ni un contraste específico para el RMST en esta ampliación.
 
+### ¿Qué cambia al ampliar el horizonte?
+
+Comparé el área bajo cada curva de Kaplan–Meier hasta tres fechas de corte. Todas las cifras de tiempo están en meses. Calculé la diferencia antes de redondear.
+
+| Horizonte | AZT | Placebo | Diferencia | En riesgo al corte (AZT / placebo) |
+|---:|---:|---:|---:|---:|
+| 6 | 5,75 | 4,81 | 0,94 | 13 / 11 |
+| 12 | 10,81 | 7,56 | 3,24 | 8 / 4 |
+| 18 | 15,47 | 9,44 | 6,03 | 6 / 2 |
+
+A los 18 meses solo quedan dos personas en riesgo en el grupo placebo. Mantengo los 12 meses como horizonte principal. La diferencia acumulada aumenta porque se integra durante más tiempo la separación entre las curvas. Por sí sola, esa subida no demuestra que el efecto del tratamiento aumente.
+
 ## Aplicaciones en seguros y análisis de riesgos
 
 El mismo marco estadístico permite estudiar el tiempo hasta un siniestro, su resolución, la cancelación de una póliza o el impago. Por ejemplo, si una póliza sigue activa en la fecha del informe, su duración observada está censurada por la derecha y no debe registrarse como cancelación. Una curva de Kaplan–Meier estima la probabilidad de conservar una póliza durante un periodo; comparar curvas entre segmentos puede mostrar diferencias en patrones de retención.
@@ -170,11 +197,17 @@ En la práctica, los riesgos competitivos, los siniestros repetidos, la entrada 
 
 ## Reproducibilidad
 
+**Cómo seguir el script.** Guarda el CSV y el archivo R juntos y ejecuta `Rscript reproduce-survival.R` desde esa carpeta. Primero comprueba que los recuentos encajen de un mes al siguiente. Después compara las curvas, la tabla actuarial y los tiempos medios restringidos. El gráfico se guarda en `survival-comparison.pdf`.
+
 [Descargar datos agregados](risk-set-counts.csv) · [Descargar código R](reproduce-survival.R).
 
-El fichero agregado registra los números en riesgo, fallecimientos y censuras por tratamiento y mes observado, reconstruidos de la tabla original tras la censura administrativa. No contiene identificadores ni fechas originales de entrada y salida. El script calcula Kaplan–Meier, intervalos de Greenwood, tabla actuarial, log-rank y RMST a 12 meses con R base. Debe ejecutarse desde el directorio que contiene el CSV. Las figuras y resultados se recalcularon independientemente en Python con los mismos recuentos; el script R no se ha ejecutado en el entorno disponible.
+El fichero agregado registra los números en riesgo, fallecimientos y censuras por tratamiento y mes observado, reconstruidos de la tabla original tras la censura administrativa. No contiene identificadores ni fechas originales de entrada y salida. El script calcula Kaplan–Meier, intervalos de Greenwood, tabla actuarial, log-rank y RMST a 6, 12 y 18 meses con R base. Debe ejecutarse desde el directorio que contiene el CSV. Las figuras y resultados se recalcularon independientemente en Python con los mismos recuentos; el script R no se ha ejecutado en el entorno disponible.
 
 *Fuente: Amalia Huggias Henche, trabajo del Máster en Estadística Aplicada de la Universidad de Granada, 6 de diciembre de 2026. Ejercicio clínico histórico sin identificador externo del ensayo en el informe. El RMST, los materiales agregados y los gráficos actualizados son ampliaciones posteriores para el portfolio.*
 
 
 *Las figuras y los archivos descargables se conservan en su idioma original.*
+
+---
+
+[← Volver a proyectos](../../projects-es.qmd){.work-link}

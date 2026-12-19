@@ -16,9 +16,9 @@ lang: en
 :::
 
 ::: {.home-summary}
-I graduated in Mathematics at the University of Seville and am now studying for an MSc in Applied Statistics at the University of Granada.
+I hold a degree in Mathematics from the University of Seville and am now studying for an MSc in Applied Statistics at the University of Granada.
 
-I am interested in statistical modelling, especially in finance and insurance. At NTT DATA, I worked on AI and automation projects for a banking client. This site brings together my academic research and applied data analysis projects.
+I’m interested in applying statistics and data science to real-world problems, from exploring the data to building and interpreting models. During my internship at NTT DATA, I worked on AI and automation projects for a banking client. This site brings together my academic research and applied data analysis projects.
 
 Seville, Spain
 
@@ -33,7 +33,7 @@ Seville, Spain
 :::: {.featured-grid}
 
 ::: {.featured-card}
-[![](projects/football-financial-analytics/cover.png){fig-alt="Football financial analytics project cover"}](projects/football-financial-analytics/index.qmd)
+[![](projects/football-financial-analytics/chart-en.svg){fig-alt="Revenue by season for two fictional football clubs"}](projects/football-financial-analytics/index.qmd)
 
 ### [Football Financial Analytics](projects/football-financial-analytics/index.qmd)
 
@@ -43,7 +43,7 @@ A LALIGA practical case using fictional data to evaluate financial sustainabilit
 :::
 
 ::: {.featured-card}
-[![](projects/tabular-diffusion/cover.png){fig-alt="Tabular diffusion project cover"}](projects/tabular-diffusion/index.qmd)
+[![](projects/tabular-diffusion/chart-en.svg){fig-alt="CatBoost macro F1 on Churn2 for a local run and the reference mean"}](projects/tabular-diffusion/index.qmd)
 
 ### [Generative Models for Tabular Data](projects/tabular-diffusion/index.qmd)
 
@@ -54,7 +54,7 @@ My Mathematics bachelor's thesis on the theoretical foundations and empirical re
 
 ::::
 
-[View all projects](projects.qmd){.btn .btn-outline-primary .home-action}
+[Explore all four projects](projects.qmd){.btn .btn-outline-primary .home-action}
 
 ## Areas of expertise
 
@@ -90,11 +90,6 @@ Exploratory analysis, data cleaning, transformation, visualization, ETL, interac
 Predictive modelling, model evaluation, deep learning, diffusion models, RAG, embeddings, MCP and AI agents.
 :::
 
-::: {.expertise-card}
-### Spatial Statistics
-
-Geospatial data processing, cartography, geographic information systems and spatial autocorrelation.
-:::
 
 ::::
 
@@ -109,7 +104,6 @@ Geospatial data processing, cartography, geographic information systems and spat
 
 **Data & AI tools:** Elasticsearch, ETL, Big Data, RAG, MCP.
 
-**Geospatial tools:** QGIS, GBIF data.
 
 **Development & reproducibility:** Git, GitHub, Quarto, R Markdown, Postman, Selenium, n8n, Spring Boot, REST APIs.
 :::

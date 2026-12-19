@@ -1,13 +1,6 @@
 ---
-title: 'Survival Analysis: Comparing Treatment Outcomes'
-description: Time-to-event modelling with Kaplan–Meier curves, censoring, Greenwood uncertainty, log-rank inference and restricted
-  mean survival.
+title: Survival with incomplete follow-up
 author: Amalia Huggias Henche
-categories:
-- Statistics
-- R
-- Survival Analysis
-- Healthcare
 image: cover.png
 format:
   html:
@@ -18,25 +11,47 @@ execute:
   enabled: false
 lightbox: true
 lang: en
+description-meta: In this historical AZT and placebo exercise, estimated survival
+  differed by 40.28 percentage points at one year. Fewer people at risk make later
+  estimates less precise.
+toc-depth: 2
 ---
 
 ::: {.language-switch role="navigation" aria-label="Language / Idioma"}
 [EN]{.language-current lang=en}  /  [ES](index-es.qmd){lang=es hreflang=es .language-other}
 :::
 
-## Executive summary
+[Applied statistics · R]{.work-tag}
 
-How can we compare time to an event when not everyone experiences it during the observation period? This historical academic case study uses an AZT versus placebo trial to illustrate non-parametric survival analysis, a methodology also relevant to insurance, credit risk and customer retention.
+[How can we compare two groups when follow-up times differ?]{.work-question}
 
-| Key result | Estimate |
-|---|---:|
-| Participants | 32 (16 per group) |
-| Observed deaths / right-censored observations | 15 / 17 |
-| AZT survival at 12 months | 77.78% |
-| Placebo survival at 12 months | 37.50% |
-| Log-rank p-value | 0.0201 |
+At 12 months, Kaplan–Meier survival estimates were **77.78% for AZT and 37.50% for placebo**. Interpreting this difference requires separating observed deaths from participants whose follow-up ended before an event was recorded. This historical exercise illustrates statistical methods.
 
-At one year, estimated survival differs by 40.28 percentage points. The log-rank test provides evidence of different survival curves in this historical sample. However, the small risk sets towards the end of follow-up make late estimates uncertain. This is a statistical case study, not a recommendation about current HIV treatment.
+:::: {.work-facts}
+
+::: {.work-fact}
+**32**
+
+participants
+:::
+
+::: {.work-fact}
+**15**
+
+observed events
+:::
+
+::: {.work-fact}
+**17**
+
+censored observations
+:::
+
+::::
+
+
+
+[See results ↓](#results){.btn .btn-primary .home-action} [R script](reproduce-survival.R){.btn .btn-outline-primary .home-action}
 
 ## Data preparation and administrative censoring
 
@@ -88,7 +103,7 @@ $$\widehat{\mathrm{Var}}[\widehat{S}(t)]=\widehat{S}(t)^2\sum_{t_j\le t}\frac{d_
 
 Pointwise 95% confidence intervals are calculated on the log-survival scale and capped at 1. They quantify uncertainty at each time, not simultaneous coverage over the whole curve. The analysis assumes independent observations and non-informative censoring within each group.
 
-## Results
+## Results {#results}
 
 ### Overall survival
 
@@ -155,6 +170,18 @@ Unlike unrestricted mean survival, it does not require extrapolation beyond the 
 
 Within the first year, the estimated average time alive is approximately 3.24 months longer for the AZT group. This is a restricted, descriptive comparison, not a difference in overall life expectancy. No confidence interval or hypothesis test for RMST has been calculated in this extension.
 
+### How sensitive is the comparison to the time horizon?
+
+I integrated each Kaplan–Meier curve up to three cutoffs. All durations are in months. Differences use unrounded estimates.
+
+| Horizon | AZT | Placebo | Difference | At risk at cutoff (AZT / placebo) |
+|---:|---:|---:|---:|---:|
+| 6 | 5.75 | 4.81 | 0.94 | 13 / 11 |
+| 12 | 10.81 | 7.56 | 3.24 | 8 / 4 |
+| 18 | 15.47 | 9.44 | 6.03 | 6 / 2 |
+
+Only two placebo participants remain at risk at month 18. I retain 12 months as the primary horizon. The cumulative difference grows because the area between the curves accumulates over a longer interval. This alone does not establish an increasing treatment effect.
+
 ## Applications to insurance and risk analytics
 
 The same statistical framework can be used to study time until a claim, claim settlement, policy cancellation or credit default. For example, when a policy is still active at the reporting date, its observed tenure is right-censored rather than recorded as a cancellation. A Kaplan–Meier curve can estimate the probability of retaining a policy over a defined period; comparing curves across segments can reveal differences in retention patterns.
@@ -170,8 +197,14 @@ In practice, competing risks, repeated claims, delayed entry, covariate adjustme
 
 ## Reproducibility
 
+**Running the script.** Save the CSV and the R file together and run `Rscript reproduce-survival.R` there. Check the risk sets month by month, then compare the curves, life table and restricted means. The plot is saved as `survival-comparison.pdf`.
+
 [Download aggregate analysis data](risk-set-counts.csv) · [Download R script](reproduce-survival.R)
 
-The aggregate file records the number at risk, deaths and censorings by treatment and observed follow-up month, reconstructed from the original coursework table after administrative censoring. It contains no patient identifiers or original entry and exit dates. The script calculates Kaplan–Meier estimates, Greenwood intervals, the actuarial life table, log-rank test and 12-month RMST using base R. Run it from the directory containing the CSV. The figures and numeric results on this page were independently recalculated in Python from the same counts; the R script has not been executed in the available environment.
+The aggregate file records the number at risk, deaths and censorings by treatment and observed follow-up month, reconstructed from the original coursework table after administrative censoring. It contains no patient identifiers or original entry and exit dates. The script calculates Kaplan–Meier estimates, Greenwood intervals, the actuarial life table, log-rank test and RMST at 6, 12 and 18 months using base R. Run it from the directory containing the CSV. The figures and numeric results on this page were independently recalculated in Python from the same counts; the R script has not been executed in the available environment.
 
 *Source: Amalia Huggias Henche, MSc Applied Statistics coursework, University of Granada, 6 December 2026. Historical clinical exercise, with no external trial identifier supplied in the report. The RMST calculation, aggregate reproducibility materials and updated graphics are later portfolio extensions.*
+
+---
+
+[← Back to projects](../../projects.qmd){.work-link}

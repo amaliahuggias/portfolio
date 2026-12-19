@@ -18,7 +18,7 @@ lang: es
 ::: {.home-summary}
 Soy graduada en Matemáticas por la Universidad de Sevilla y actualmente curso el Máster en Estadística Aplicada de la Universidad de Granada.
 
-Me interesa la modelización estadística, especialmente en finanzas y seguros. Durante mis prácticas en NTT DATA trabajé en proyectos de inteligencia artificial y automatización para un cliente del sector bancario. En esta web reúno mis trabajos de investigación y proyectos de análisis de datos aplicados.
+Me interesa la aplicación de la estadística y la ciencia de datos a la resolución de problemas reales, desde la exploración de los datos hasta la construcción e interpretación de modelos. Durante mis prácticas en NTT DATA trabajé en proyectos de inteligencia artificial y automatización para un cliente del sector bancario. En esta web reúno mis trabajos de investigación y proyectos de análisis de datos aplicados.
 
 Sevilla, España
 
@@ -32,7 +32,7 @@ Sevilla, España
 :::: {.featured-grid}
 
 ::: {.featured-card}
-[![](projects/football-financial-analytics/cover.png){fig-alt="Portada del proyecto de análisis financiero de clubes"}](projects/football-financial-analytics/index-es.qmd)
+[![](projects/football-financial-analytics/chart-es.svg){fig-alt="Portada del proyecto de análisis financiero de clubes"}](projects/football-financial-analytics/index-es.qmd)
 
 ### [Análisis económico-financiero de clubes de fútbol](projects/football-financial-analytics/index-es.qmd)
 
@@ -42,7 +42,7 @@ Caso práctico de LALIGA con datos ficticios para analizar la sostenibilidad fin
 :::
 
 ::: {.featured-card}
-[![](projects/tabular-diffusion/cover.png){fig-alt="Portada del proyecto de difusión tabular"}](projects/tabular-diffusion/index-es.qmd)
+[![](projects/tabular-diffusion/chart-es.svg){fig-alt="Portada del proyecto de difusión tabular"}](projects/tabular-diffusion/index-es.qmd)
 
 ### [Modelos generativos para datos tabulares](projects/tabular-diffusion/index-es.qmd)
 
@@ -53,7 +53,7 @@ Mi Trabajo de Fin de Grado en Matemáticas sobre los fundamentos teóricos y la 
 
 ::::
 
-[Ver todos los proyectos](projects-es.qmd){.btn .btn-outline-primary .home-action}
+[Explorar los cuatro proyectos](projects-es.qmd){.btn .btn-outline-primary .home-action}
 
 ## Áreas de especialización
 
@@ -89,11 +89,6 @@ Análisis exploratorio, limpieza, transformación, visualización, ETL, dashboar
 Modelización predictiva, evaluación de modelos, aprendizaje profundo, modelos de difusión, RAG, embeddings, MCP y agentes de IA.
 :::
 
-::: {.expertise-card}
-### Estadística espacial
-
-Procesamiento de datos geográficos, cartografía, sistemas de información geográfica y autocorrelación espacial.
-:::
 
 ::::
 
@@ -108,7 +103,6 @@ Procesamiento de datos geográficos, cartografía, sistemas de información geog
 
 **Herramientas de datos e IA:** Elasticsearch, ETL, Big Data, RAG, MCP.
 
-**Herramientas geoespaciales:** QGIS, datos de GBIF.
 
 **Desarrollo y reproducibilidad:** Git, GitHub, Quarto, R Markdown, Postman, Selenium, n8n, Spring Boot, REST APIs.
 :::
