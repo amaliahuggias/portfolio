@@ -1,4 +1,0 @@
-Data: Salamanders dataset bundled with glmmTMB; https://glmmtmb.github.io/glmmTMB/reference/Salamanders.html
-In R: install.packages(c("glmmTMB","DHARMa","ggplot2","dplyr","knitr"))
-Run: Rscript analysis.R (or source the script interactively for plots).
-Original workflow: Poisson GLM, Poisson/negative-binomial GLMM, convergence checks, DHARMa simulations, conditional predictions and binomial extension. Fixed seed 2026. Package versions may affect optimization and residual simulation. sessionInfo() records the local environment. R was not available for a fresh run here.

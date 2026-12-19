@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amalia Huggias Henche">
-<meta name="description" content="Limpieza, indicadores por aerolínea y comparación de rendimiento eager/lazy con datos de vuelos de Nueva York de 2013.">
+<meta name="description" content="F9 tuvo la mayor proporción de retrasos, pero EV acumuló muchas más llegadas tardías. Comparé también el tiempo necesario para obtener los mismos indicadores en Python.">
 
-<title>Análisis de retrasos aéreos con Pandas y Polars – Amalia Huggias Henche</title>
+<title>Retrasos aéreos con Pandas y Polars – Amalia Huggias Henche</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -180,16 +180,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">En esta página</h2>
    
-  <ul>
-  <li><a href="#pregunta-de-negocio" id="toc-pregunta-de-negocio" class="nav-link active" data-scroll-target="#pregunta-de-negocio">Pregunta de negocio</a></li>
-  <li><a href="#preparación-de-datos-e-indicadores" id="toc-preparación-de-datos-e-indicadores" class="nav-link" data-scroll-target="#preparación-de-datos-e-indicadores">Preparación de datos e indicadores</a></li>
-  <li><a href="#resultados-operativos" id="toc-resultados-operativos" class="nav-link" data-scroll-target="#resultados-operativos">Resultados operativos</a></li>
+  <ul class="collapse">
+  <li><a href="#preparación-de-datos-e-indicadores" id="toc-preparación-de-datos-e-indicadores" class="nav-link active" data-scroll-target="#preparación-de-datos-e-indicadores">Preparación de datos e indicadores</a></li>
+  <li><a href="#ampliación-del-portfolio-cómo-influyen-los-9.430-registros-incompletos" id="toc-ampliación-del-portfolio-cómo-influyen-los-9.430-registros-incompletos" class="nav-link" data-scroll-target="#ampliación-del-portfolio-cómo-influyen-los-9.430-registros-incompletos">Ampliación del portfolio · ¿Cómo influyen los 9.430 registros incompletos?</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Resultados operativos</a></li>
   <li><a href="#comparación-de-rendimiento-computacional" id="toc-comparación-de-rendimiento-computacional" class="nav-link" data-scroll-target="#comparación-de-rendimiento-computacional">Comparación de rendimiento computacional</a></li>
   <li><a href="#conclusiones-y-limitaciones" id="toc-conclusiones-y-limitaciones" class="nav-link" data-scroll-target="#conclusiones-y-limitaciones">Conclusiones y limitaciones</a></li>
-  <li><a href="#reproducibilidad" id="toc-reproducibilidad" class="nav-link" data-scroll-target="#reproducibilidad">Reproducibilidad</a>
-  <ul class="collapse">
-  <li><a href="#guía-de-ejecución" id="toc-guía-de-ejecución" class="nav-link" data-scroll-target="#guía-de-ejecución">Guía de ejecución</a></li>
-  </ul></li>
+  <li><a href="#reproducibilidad" id="toc-reproducibilidad" class="nav-link" data-scroll-target="#reproducibilidad">Reproducibilidad</a></li>
   </ul>
 </nav>
     </div>
@@ -198,21 +195,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Análisis de retrasos aéreos con Pandas y Polars</h1>
-  <div class="quarto-categories">
-    <div class="quarto-category">Python</div>
-    <div class="quarto-category">Análisis de datos</div>
-    <div class="quarto-category">ETL</div>
-    <div class="quarto-category">Polars</div>
-    <div class="quarto-category">Pandas</div>
-  </div>
-  </div>
-
-<div>
-  <div class="description">
-    Limpieza, indicadores por aerolínea y comparación de rendimiento eager/lazy con datos de vuelos de Nueva York de 2013.
-  </div>
+<h1 class="title">Retrasos aéreos con Pandas y Polars</h1>
 </div>
+
 
 
 <div class="quarto-title-meta">
@@ -236,10 +221,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="language-switch" role="navigation" aria-label="Language / Idioma">
 <p><a href="../../projects/flight-data-polars/index.html" class="language-other" lang="en" hreflang="en">EN</a> / <span class="language-current" lang="es">ES</span></p>
 </div>
-<section id="pregunta-de-negocio" class="level2">
-<h2 class="anchored" data-anchor-id="pregunta-de-negocio">Pregunta de negocio</h2>
-<p>¿Cómo varían los retrasos de llegada según la aerolínea? ¿Puede calcularse la misma información de manera más eficiente con Polars? Este estudio utiliza <code>nycflights13::flights</code>, una base con 336.776 salidas desde Nueva York en 2013 y 19 variables.</p>
-</section>
+<p><span class="work-tag">Análisis de datos · Python</span></p>
+<p><span class="work-question">¿Qué aerolínea conviene priorizar si se quiere reducir el número de retrasos?</span></p>
+<p>En las salidas desde Nueva York de 2013, <strong>F9 registró la tasa más alta</strong> (37,30 %). EV tuvo una tasa inferior (31,36 %), pero operó muchos más vuelos. Para decidir dónde actuar comparé tasas y volúmenes. Después medí el coste de obtener esos indicadores con Pandas y Polars.</p>
+<div class="work-facts">
+<div class="work-fact">
+<p><strong>336.776</strong></p>
+<p>vuelos de Nueva York</p>
+</div>
+<div class="work-fact">
+<p><strong>327.346</strong></p>
+<p>con dato de llegada</p>
+</div>
+<div class="work-fact">
+<p><strong>23,71 %</strong></p>
+<p>con más de 15 min de retraso entre los observados</p>
+</div>
+</div>
+<p><a href="#results" class="btn btn-primary home-action">Ir a resultados ↓</a> <a href="analysis.py" class="btn btn-outline-primary home-action">Código en Python</a></p>
 <section id="preparación-de-datos-e-indicadores" class="level2">
 <h2 class="anchored" data-anchor-id="preparación-de-datos-e-indicadores">Preparación de datos e indicadores</h2>
 <p>Solo se necesitan la aerolínea y el retraso de llegada (minutos). De 336.776 filas, 9.430 no tienen retraso de llegada registrado (2,80 %), por lo que se conservan 327.346. Un valor ausente no equivale a retraso cero y puede estar relacionado con cancelaciones o desvíos. Se define como retrasado un vuelo que llega más de 15 minutos tarde. Hay 77.630 vuelos de este tipo, un 23,71 % de los que tienen información de llegada. Los indicadores por grupo son recuento, media, desviación típica y porcentaje de retrasos.</p>
@@ -259,8 +258,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>eager <span class="op">=</span> summarize(pl.read_csv(<span class="st">"flights.csv"</span>))</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>lazy <span class="op">=</span> summarize(pl.scan_csv(<span class="st">"flights.csv"</span>)).collect()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="resultados-operativos" class="level2">
-<h2 class="anchored" data-anchor-id="resultados-operativos">Resultados operativos</h2>
+<section id="ampliación-del-portfolio-cómo-influyen-los-9.430-registros-incompletos" class="level2">
+<h2 class="anchored" data-anchor-id="ampliación-del-portfolio-cómo-influyen-los-9.430-registros-incompletos">Ampliación del portfolio · ¿Cómo influyen los 9.430 registros incompletos?</h2>
+<p>Si el objetivo operativo es contar llegadas con más de 15 minutos de retraso, mantengo el <strong>23,71 %</strong> entre vuelos con información. Para supervisar el servicio completo también mostraría la cobertura del dato de llegada (97,20 %).</p>
+<p>Sobre las 336.776 filas, los retrasos confirmados representan el <strong>23,05 %</strong>. Si para una prueba de sensibilidad se contara además cada llegada sin dato como incidencia, el indicador subiría al <strong>25,85 %</strong>. Este segundo escenario mezcla retrasos y registros incompletos. Antes de comparar aerolíneas revisaría por separado cancelaciones y desvíos.</p>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Resultados operativos</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="carrier-delay-share.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Porcentaje de vuelos retrasados por aerolínea, según los agregados originales."><img src="carrier-delay-share.png" class="img-fluid figure-img" width="760" alt="Porcentaje de vuelos retrasados por aerolínea, según los agregados originales."></a></p>
@@ -447,8 +451,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Datos: <a href="https://cran.r-project.org/package=nycflights13">nycflights13</a>. En R, <code>write.csv(nycflights13::flights, "flights.csv", row.names=FALSE, na="")</code> genera el fichero de entrada del procedimiento Python. El <a href="analysis.py">código de reproducción</a> contiene los mismos indicadores y estructura de comparación. No se ejecuta al generar la web; los tiempos aquí presentados proceden del informe original.</p>
 <section id="guía-de-ejecución" class="level3">
 <h3 class="anchored" data-anchor-id="guía-de-ejecución">Guía de ejecución</h3>
+<p>Ejecuta <code>Rscript export-flights.R</code> y después <code>python analysis.py</code> en la misma carpeta. El script de R ampliado para esta web muestra los recuentos por aerolínea antes de exportar el CSV. Comprueba primero que los vuelos válidos y los retrasos coincidan entre ambos lenguajes y compara después los tiempos de Python.</p>
 <p><a href="export-flights.R">Exportación de datos (R)</a> · <a href="reproduction.txt">Entorno e instrucciones</a>. La comparación debe repetirse en el equipo del lector en lugar de dar por garantizados los tiempos históricos.</p>
 <p><em>Las figuras y los archivos descargables se conservan en su idioma original.</em></p>
+<hr>
+<p><a href="../../projects-es.html" class="work-link">← Volver a proyectos</a></p>
 
 
 </section>

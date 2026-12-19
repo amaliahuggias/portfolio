@@ -36,8 +36,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<script src="site_libs/quarto-listing/list.min.js"></script>
-<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -75,184 +73,14 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Buscar"
   }
 }</script>
-<script>
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-business-projects .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-image','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-business-projects'] = new List('listing-business-projects', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
-  
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-ai-projects .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-image','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-ai-projects'] = new List('listing-ai-projects', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
-  
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-statistical-projects .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-image','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-statistical-projects'] = new List('listing-statistical-projects', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
-  
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-multivariate-projects .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-image','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-multivariate-projects'] = new List('listing-multivariate-projects', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
-  
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-survey-spatial-projects .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-image','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-survey-spatial-projects'] = new List('listing-survey-spatial-projects', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
-  </script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="home-additions.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -308,26 +136,13 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Áreas de especialización</h2>
-   
-  <ul>
-  <li><a href="#análisis-empresarial-y-financiero" id="toc-análisis-empresarial-y-financiero" class="nav-link active" data-scroll-target="#análisis-empresarial-y-financiero">Análisis empresarial y financiero</a></li>
-  <li><a href="#aprendizaje-automático-e-ia" id="toc-aprendizaje-automático-e-ia" class="nav-link" data-scroll-target="#aprendizaje-automático-e-ia">Aprendizaje automático e IA</a></li>
-  <li><a href="#modelización-estadística" id="toc-modelización-estadística" class="nav-link" data-scroll-target="#modelización-estadística">Modelización estadística</a></li>
-  <li><a href="#análisis-multivariante" id="toc-análisis-multivariante" class="nav-link" data-scroll-target="#análisis-multivariante">Análisis multivariante</a></li>
-  <li><a href="#muestreo-y-estadística-espacial" id="toc-muestreo-y-estadística-espacial" class="nav-link" data-scroll-target="#muestreo-y-estadística-espacial">Muestreo y estadística espacial</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Proyectos</h1>
-<p class="subtitle lead">Estadística aplicada, ciencia de datos y análisis de problemas reales</p>
 </div>
 
 
@@ -347,360 +162,50 @@ window.Quarto = {
 <div class="language-switch" role="navigation" aria-label="Language / Idioma">
 <p><a href="./projects.html" class="language-other" lang="en" hreflang="en">EN</a> / <span class="language-current" lang="es">ES</span></p>
 </div>
-<p>Una selección de trabajos de investigación y proyectos aplicados, desde la modelización estadística hasta la inteligencia empresarial y la inteligencia artificial. En cada proyecto explico la pregunta de análisis, la metodología, los resultados y las limitaciones.</p>
-<section id="análisis-empresarial-y-financiero" class="level2">
-<h2 class="anchored" data-anchor-id="análisis-empresarial-y-financiero">Análisis empresarial y financiero</h2>
-<p>Rendimiento financiero, indicadores estratégicos y análisis de datos operativos.</p>
-<div id="listing-business-projects" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="UHl0aG9uJTJDQW4lQzMlQTFsaXNpcyUyMGRlJTIwZGF0b3MlMkNFVEwlMkNQb2xhcnMlMkNQYW5kYXM=" data-listing-file-modified-sort="1797345798194" data-listing-reading-time-sort="5" data-listing-word-count-sort="921">
-<a href="./projects/flight-data-polars/index-es.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/flight-data-polars/cover.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Análisis de retrasos aéreos con Pandas y Polars
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QW4lQzMlQTFsaXNpcyUyMGRlJTIwZGF0b3M='); return false;">Análisis de datos</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RVRM'); return false;">ETL</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UG9sYXJz'); return false;">Polars</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UGFuZGFz'); return false;">Pandas</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Limpieza, indicadores por aerolínea y comparación de rendimiento eager/lazy con datos de vuelos de Nueva York de 2013.</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="QW4lQzMlQTFsaXNpcyUyMGRlcG9ydGl2byUyQ0J1c2luZXNzJTIwSW50ZWxsaWdlbmNlJTJDQW4lQzMlQTFsaXNpcyUyMGZpbmFuY2llcm8lMkNQb3dlciUyMEJJJTJDREFYJTJDRVRM" data-listing-file-modified-sort="1797345798234" data-listing-reading-time-sort="14" data-listing-word-count-sort="2678">
-<a href="./projects/football-financial-analytics/index-es.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/football-financial-analytics/cover.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Análisis económico-financiero de clubes de fútbol
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('QW4lQzMlQTFsaXNpcyUyMGRlcG9ydGl2bw=='); return false;">Análisis deportivo</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QnVzaW5lc3MlMjBJbnRlbGxpZ2VuY2U='); return false;">Business Intelligence</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QW4lQzMlQTFsaXNpcyUyMGZpbmFuY2llcm8='); return false;">Análisis financiero</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UG93ZXIlMjBCSQ=='); return false;">Power BI</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('REFY'); return false;">DAX</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RVRM'); return false;">ETL</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Caso práctico de LALIGA: riesgo financiero, concentración de ingresos y flexibilidad de costes de dos clubes ficticios, con un dashboard escalable en Power BI.</p>
-</div>
-</div>
-</div></a>
-</div>
-</div>
-<div class="listing-no-matching d-none">No hay resultados</div>
-</div>
+<div class="work-grid">
+<div class="work-card">
+<p><a href="./projects/football-financial-analytics/index-es.html"><img src="projects/football-financial-analytics/chart-es.svg" class="img-fluid" alt="Cifra de negocios por temporada · Clubes ficticios"></a></p>
+<p><span class="chart-key">Cifra de negocios por temporada · Clubes ficticios</span></p>
+<p><span class="work-tag">Caso LALIGA · Power BI y DAX</span></p>
+<section id="finanzas-de-dos-clubes-de-fútbol" class="level3">
+<h3 class="anchored" data-anchor-id="finanzas-de-dos-clubes-de-fútbol"><a href="./projects/football-financial-analytics/index-es.html">Finanzas de dos clubes de fútbol</a></h3>
+<p>En el caso ficticio de LALIGA, el club 5 pasó de facturar 56,42 a 117,20 M€. Su resultado operativo sin traspasos siguió en negativo las cinco temporadas.</p>
+<p><a href="./projects/football-financial-analytics/index-es.html" class="work-link" aria-label="Finanzas de dos clubes de fútbol">Ver análisis →</a></p>
 </section>
-<section id="aprendizaje-automático-e-ia" class="level2">
-<h2 class="anchored" data-anchor-id="aprendizaje-automático-e-ia">Aprendizaje automático e IA</h2>
-<p>Modelos generativos e investigación matemática.</p>
-<div id="listing-ai-projects" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="QXByZW5kaXphamUlMjBwcm9mdW5kbyUyQ0VzdGFkJUMzJUFEc3RpY2ElMkNJQSUyMGdlbmVyYXRpdmElMkNQeXRob24=" data-listing-file-modified-sort="1797345798356" data-listing-reading-time-sort="13" data-listing-word-count-sort="2484">
-<a href="./projects/tabular-diffusion/index-es.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/tabular-diffusion/cover.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Modelos generativos para datos tabulares
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('QXByZW5kaXphamUlMjBwcm9mdW5kbw=='); return false;">Aprendizaje profundo</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXN0YWQlQzMlQURzdGljYQ=='); return false;">Estadística</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('SUElMjBnZW5lcmF0aXZh'); return false;">IA generativa</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
-
 </div>
-<div class="card-text listing-description delink">
-<p>Trabajo de Fin de Grado sobre los fundamentos matemáticos de la difusión y la replicación experimental de TabDDPM con datos sanitarios y financieros.</p>
-</div>
-</div>
-</div></a>
-</div>
-</div>
-<div class="listing-no-matching d-none">No hay resultados</div>
-</div>
+<div class="work-card">
+<p><a href="./projects/tabular-diffusion/index-es.html"><img src="projects/tabular-diffusion/chart-es.svg" class="img-fluid" alt="Ejecución local y media de referencia · Datos sintéticos"></a></p>
+<p><span class="chart-key">Ejecución local y media de referencia · Datos sintéticos</span></p>
+<p><span class="work-tag">TFG de Matemáticas · Python</span></p>
+<section id="datos-sintéticos-con-tabddpm" class="level3">
+<h3 class="anchored" data-anchor-id="datos-sintéticos-con-tabddpm"><a href="./projects/tabular-diffusion/index-es.html">Datos sintéticos con TabDDPM</a></h3>
+<p>Entrené TabDDPM en CPU con dos conjuntos de datos. En Churn2, una ejecución local de CatBoost obtuvo un macro F1 de 0,7449 sobre datos reales.</p>
+<p><a href="./projects/tabular-diffusion/index-es.html" class="work-link" aria-label="Datos sintéticos con TabDDPM">Ver análisis →</a></p>
 </section>
-<section id="modelización-estadística" class="level2">
-<h2 class="anchored" data-anchor-id="modelización-estadística">Modelización estadística</h2>
-<p>Regresión, modelos de recuento, diagnóstico y análisis de supervivencia.</p>
-<div id="listing-statistical-projects" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="RXN0YWQlQzMlQURzdGljYSUyQ1IlMkNTdXBlcnZpdmVuY2lhJTJDU2FuaWRhZA==" data-listing-file-modified-sort="1797345798336" data-listing-reading-time-sort="9" data-listing-word-count-sort="1724">
-<a href="./projects/survival-analysis/index-es.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/survival-analysis/cover.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Análisis de supervivencia: comparación de tratamientos
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXN0YWQlQzMlQURzdGljYQ=='); return false;">Estadística</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U3VwZXJ2aXZlbmNpYQ=='); return false;">Supervivencia</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U2FuaWRhZA=='); return false;">Sanidad</div>
-
 </div>
-<div class="card-text listing-description delink">
-<p>Análisis del tiempo hasta un evento con Kaplan–Meier, censura, intervalos de Greenwood, contraste log-rank y tiempo medio de supervivencia restringido.</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="RXN0YWQlQzMlQURzdGljYSUyQ1IlMkNHTE0lMkNHTE1NJTJDRWNvbG9nJUMzJUFEYQ==" data-listing-file-modified-sort="1797345798388" data-listing-reading-time-sort="5" data-listing-word-count-sort="840">
-<a href="./projects/wildlife-count-models/index-es.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/wildlife-count-models/cover.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Modelización de recuentos de fauna con GLM y GLMM
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXN0YWQlQzMlQURzdGljYQ=='); return false;">Estadística</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('R0xN'); return false;">GLM</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('R0xNTQ=='); return false;">GLMM</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RWNvbG9nJUMzJUFEYQ=='); return false;">Ecología</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Modelos de Poisson y binomial negativa para recuentos repetidos de salamandras en arroyos afectados y no afectados por minería.</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2" data-categories="RXN0YWQlQzMlQURzdGljYSUyQ1IlMkNSZWdyZXNpJUMzJUIzbiUyQ1NlbGVjY2klQzMlQjNuJTIwZGUlMjBtb2RlbG9z" data-listing-file-modified-sort="1797345798403" data-listing-reading-time-sort="5" data-listing-word-count-sort="927">
-<a href="./projects/wine-statistical-modelling/index-es.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/wine-statistical-modelling/cover.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Modelización estadística de la composición del vino
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXN0YWQlQzMlQURzdGljYQ=='); return false;">Estadística</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UmVncmVzaSVDMyVCM24='); return false;">Regresión</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U2VsZWNjaSVDMyVCM24lMjBkZSUyMG1vZGVsb3M='); return false;">Selección de modelos</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Regresión lineal múltiple, multicolinealidad, transformaciones y diagnóstico de modelos en vinos de Macedonia del Norte.</p>
-</div>
-</div>
-</div></a>
-</div>
-</div>
-<div class="listing-no-matching d-none">No hay resultados</div>
-</div>
+<div class="work-card">
+<p><a href="./projects/survival-analysis/index-es.html"><img src="projects/survival-analysis/chart-es.svg" class="img-fluid" alt="Supervivencia estimada por Kaplan–Meier"></a></p>
+<p><span class="chart-key">Supervivencia estimada por Kaplan–Meier</span></p>
+<p><span class="work-tag">Estadística aplicada · R</span></p>
+<section id="supervivencia-con-seguimiento-incompleto" class="level3">
+<h3 class="anchored" data-anchor-id="supervivencia-con-seguimiento-incompleto"><a href="./projects/survival-analysis/index-es.html">Supervivencia con seguimiento incompleto</a></h3>
+<p>En el ejercicio histórico de AZT y placebo, la diferencia estimada al año fue de 40,28 puntos porcentuales. La precisión disminuye a medida que quedan menos personas en seguimiento.</p>
+<p><a href="./projects/survival-analysis/index-es.html" class="work-link" aria-label="Supervivencia con seguimiento incompleto">Ver análisis →</a></p>
 </section>
-<section id="análisis-multivariante" class="level2">
-<h2 class="anchored" data-anchor-id="análisis-multivariante">Análisis multivariante</h2>
-<p>Reducción de dimensionalidad, conglomerados y análisis de proximidades.</p>
-<div id="listing-multivariate-projects" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="UHl0aG9uJTJDRXN0YWQlQzMlQURzdGljYSUyQ1BDQSUyQ0FuJUMzJUExbGlzaXMlMjBtdWx0aXZhcmlhbnRl" data-listing-file-modified-sort="1797345798259" data-listing-reading-time-sort="4" data-listing-word-count-sort="666">
-<a href="./projects/pca-country-profiles/index-es.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/pca-country-profiles/cover.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Análisis de componentes principales en Python
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXN0YWQlQzMlQURzdGljYQ=='); return false;">Estadística</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UENB'); return false;">PCA</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QW4lQzMlQTFsaXNpcyUyMG11bHRpdmFyaWFudGU='); return false;">Análisis multivariante</div>
-
 </div>
-<div class="card-text listing-description delink">
-<p>Reducción de la dimensionalidad de perfiles numéricos de países mediante NumPy y scikit-learn, con comprobación de la implementación manual.</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="RXN0YWQlQzMlQURzdGljYSUyQ0Nvbmdsb21lcmFkb3MlMkNBbiVDMyVBMWxpc2lzJTIwbXVsdGl2YXJpYW50ZSUyQ1IlMkNQb2wlQzMlQUR0aWNhcyUyMHAlQzMlQkFibGljYXM=" data-listing-file-modified-sort="1797345798178" data-listing-reading-time-sort="7" data-listing-word-count-sort="1223">
-<a href="./projects/cultural-participation-clustering/index-es.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/cultural-participation-clustering/cover.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Participación cultural regional: conglomerados y análisis de proximidades
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXN0YWQlQzMlQURzdGljYQ=='); return false;">Estadística</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Q29uZ2xvbWVyYWRvcw=='); return false;">Conglomerados</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QW4lQzMlQTFsaXNpcyUyMG11bHRpdmFyaWFudGU='); return false;">Análisis multivariante</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UG9sJUMzJUFEdGljYXMlMjBwJUMzJUJBYmxpY2Fz'); return false;">Políticas públicas</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Análisis de 18 unidades territoriales españolas con 12 indicadores culturales, k-means, Ward y escalamiento multidimensional métrico y no métrico.</p>
-</div>
-</div>
-</div></a>
-</div>
-</div>
-<div class="listing-no-matching d-none">No hay resultados</div>
-</div>
+<div class="work-card">
+<p><a href="./projects/flight-data-polars/index-es.html"><img src="projects/flight-data-polars/chart-es.svg" class="img-fluid" alt="Tiempo de cálculo en el equipo original"></a></p>
+<p><span class="chart-key">Tiempo de cálculo en el equipo original</span></p>
+<p><span class="work-tag">Análisis de datos · Python</span></p>
+<section id="retrasos-aéreos-con-pandas-y-polars" class="level3">
+<h3 class="anchored" data-anchor-id="retrasos-aéreos-con-pandas-y-polars"><a href="./projects/flight-data-polars/index-es.html">Retrasos aéreos con Pandas y Polars</a></h3>
+<p>F9 tuvo la mayor proporción de retrasos, pero EV acumuló muchas más llegadas tardías. Comparé también el tiempo necesario para obtener los mismos indicadores en Python.</p>
+<p><a href="./projects/flight-data-polars/index-es.html" class="work-link" aria-label="Retrasos aéreos con Pandas y Polars">Ver análisis →</a></p>
 </section>
-<section id="muestreo-y-estadística-espacial" class="level2">
-<h2 class="anchored" data-anchor-id="muestreo-y-estadística-espacial">Muestreo y estadística espacial</h2>
-<p>Estimación poblacional, metodología de encuestas y patrones espaciales.</p>
-<div id="listing-survey-spatial-projects" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="UiUyQ0VzdGFkJUMzJUFEc3RpY2ElMjBlc3BhY2lhbCUyQ1NJRyUyQ0Vjb2xvZyVDMyVBRGE=" data-listing-file-modified-sort="1797345798309" data-listing-reading-time-sort="5" data-listing-word-count-sort="994">
-<a href="./projects/spatial-red-legged-partridge/index-es.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/spatial-red-legged-partridge/cover.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Análisis espacial de registros de perdiz roja
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXN0YWQlQzMlQURzdGljYSUyMGVzcGFjaWFs'); return false;">Estadística espacial</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U0lH'); return false;">SIG</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RWNvbG9nJUMzJUFEYQ=='); return false;">Ecología</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Registros de presencia de GBIF, control de calidad geoespacial, cuadrículas de 25 km e índice de Moran en España peninsular.</p>
 </div>
 </div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="RXN0YWQlQzMlQURzdGljYSUyQ1IlMkNNdWVzdHJlbyUyQ1JlZ3Jlc2klQzMlQjNu" data-listing-file-modified-sort="1797345798158" data-listing-reading-time-sort="4" data-listing-word-count-sort="719">
-<a href="./projects/agricultural-survey-estimation/index-es.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/agricultural-survey-estimation/cover.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Estimación de la producción agrícola a partir de una muestra
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXN0YWQlQzMlQURzdGljYQ=='); return false;">Estadística</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TXVlc3RyZW8='); return false;">Muestreo</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UmVncmVzaSVDMyVCM24='); return false;">Regresión</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Estimación poblacional basada en modelos mediante mínimos cuadrados ponderados, una variable auxiliar de superficie y el predictor de Brewer–Royall.</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2" data-categories="RXN0YWQlQzMlQURzdGljYSUyQ011ZXN0cmVvJTJDUG9sJUMzJUFEdGljYXMlMjBwJUMzJUJBYmxpY2Fz" data-listing-file-modified-sort="1797345798283" data-listing-reading-time-sort="4" data-listing-word-count-sort="726">
-<a href="./projects/respondent-driven-sampling/index-es.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/respondent-driven-sampling/cover.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Muestreo en poblaciones de difícil acceso
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('RXN0YWQlQzMlQURzdGljYQ=='); return false;">Estadística</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TXVlc3RyZW8='); return false;">Muestreo</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UG9sJUMzJUFEdGljYXMlMjBwJUMzJUJBYmxpY2Fz'); return false;">Políticas públicas</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Revisión crítica del muestreo dirigido por los encuestados y comprobación de estimaciones ponderadas publicadas en Nairobi.</p>
-</div>
-</div>
-</div></a>
-</div>
-</div>
-<div class="listing-no-matching d-none">No hay resultados</div>
-</div>
 
 
-
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

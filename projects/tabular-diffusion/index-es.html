@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amalia Huggias Henche">
-<meta name="description" content="Trabajo de Fin de Grado sobre los fundamentos matemáticos de la difusión y la replicación experimental de TabDDPM con datos sanitarios y financieros.">
+<meta name="description" content="Entrené TabDDPM en CPU con dos conjuntos de datos. En Churn2, una ejecución local de CatBoost obtuvo un macro F1 de 0,7449 sobre datos reales.">
 
-<title>Modelos generativos para datos tabulares – Amalia Huggias Henche</title>
+<title>Datos sintéticos con TabDDPM – Amalia Huggias Henche</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -174,30 +174,14 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">En esta página</h2>
    
-  <ul>
-  <li><a href="#planteamiento-de-la-investigación" id="toc-planteamiento-de-la-investigación" class="nav-link active" data-scroll-target="#planteamiento-de-la-investigación">Planteamiento de la investigación</a></li>
-  <li><a href="#mi-aportación" id="toc-mi-aportación" class="nav-link" data-scroll-target="#mi-aportación">Mi aportación</a></li>
-  <li><a href="#fundamentos-matemáticos" id="toc-fundamentos-matemáticos" class="nav-link" data-scroll-target="#fundamentos-matemáticos">Fundamentos matemáticos</a>
   <ul class="collapse">
-  <li><a href="#difusión-directa-de-las-observaciones-al-ruido" id="toc-difusión-directa-de-las-observaciones-al-ruido" class="nav-link" data-scroll-target="#difusión-directa-de-las-observaciones-al-ruido">Difusión directa: de las observaciones al ruido</a></li>
-  <li><a href="#difusión-inversa-aprender-a-generar-observaciones" id="toc-difusión-inversa-aprender-a-generar-observaciones" class="nav-link" data-scroll-target="#difusión-inversa-aprender-a-generar-observaciones">Difusión inversa: aprender a generar observaciones</a></li>
-  </ul></li>
+  <li><a href="#mi-aportación" id="toc-mi-aportación" class="nav-link active" data-scroll-target="#mi-aportación">Mi aportación</a></li>
+  <li><a href="#fundamentos-matemáticos" id="toc-fundamentos-matemáticos" class="nav-link" data-scroll-target="#fundamentos-matemáticos">Fundamentos matemáticos</a></li>
   <li><a href="#tabddpm-adaptar-la-difusión-a-datos-tabulares" id="toc-tabddpm-adaptar-la-difusión-a-datos-tabulares" class="nav-link" data-scroll-target="#tabddpm-adaptar-la-difusión-a-datos-tabulares">TabDDPM: adaptar la difusión a datos tabulares</a></li>
   <li><a href="#diseño-experimental" id="toc-diseño-experimental" class="nav-link" data-scroll-target="#diseño-experimental">Diseño experimental</a></li>
-  <li><a href="#comportamiento-del-entrenamiento" id="toc-comportamiento-del-entrenamiento" class="nav-link" data-scroll-target="#comportamiento-del-entrenamiento">Comportamiento del entrenamiento</a>
-  <ul class="collapse">
-  <li><a href="#diabetes-datos-numéricos" id="toc-diabetes-datos-numéricos" class="nav-link" data-scroll-target="#diabetes-datos-numéricos">Diabetes: datos numéricos</a></li>
-  <li><a href="#churn2-datos-mixtos" id="toc-churn2-datos-mixtos" class="nav-link" data-scroll-target="#churn2-datos-mixtos">Churn2: datos mixtos</a></li>
-  </ul></li>
-  <li><a href="#resultados-predictivos-de-referencia" id="toc-resultados-predictivos-de-referencia" class="nav-link" data-scroll-target="#resultados-predictivos-de-referencia">Resultados predictivos de referencia</a>
-  <ul class="collapse">
-  <li><a href="#interpretación" id="toc-interpretación" class="nav-link" data-scroll-target="#interpretación">Interpretación</a></li>
-  <li><a href="#utilidad-agregada-y-comparación-con-el-artículo-de-referencia" id="toc-utilidad-agregada-y-comparación-con-el-artículo-de-referencia" class="nav-link" data-scroll-target="#utilidad-agregada-y-comparación-con-el-artículo-de-referencia">Utilidad agregada y comparación con el artículo de referencia</a></li>
-  </ul></li>
-  <li><a href="#evidencias-de-la-replicación-local" id="toc-evidencias-de-la-replicación-local" class="nav-link" data-scroll-target="#evidencias-de-la-replicación-local">Evidencias de la replicación local</a>
-  <ul class="collapse">
-  <li><a href="#evaluación-local-de-una-ejecución-de-catboost-churn2" id="toc-evaluación-local-de-una-ejecución-de-catboost-churn2" class="nav-link" data-scroll-target="#evaluación-local-de-una-ejecución-de-catboost-churn2">Evaluación local de una ejecución de CatBoost (Churn2)</a></li>
-  </ul></li>
+  <li><a href="#comportamiento-del-entrenamiento" id="toc-comportamiento-del-entrenamiento" class="nav-link" data-scroll-target="#comportamiento-del-entrenamiento">Comportamiento del entrenamiento</a></li>
+  <li><a href="#resultados-predictivos-de-referencia" id="toc-resultados-predictivos-de-referencia" class="nav-link" data-scroll-target="#resultados-predictivos-de-referencia">Resultados predictivos de referencia</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Evidencias de la replicación local</a></li>
   <li><a href="#aplicaciones-prácticas" id="toc-aplicaciones-prácticas" class="nav-link" data-scroll-target="#aplicaciones-prácticas">Aplicaciones prácticas</a></li>
   <li><a href="#limitaciones-y-líneas-futuras" id="toc-limitaciones-y-líneas-futuras" class="nav-link" data-scroll-target="#limitaciones-y-líneas-futuras">Limitaciones y líneas futuras</a></li>
   <li><a href="#reproducibilidad-y-referencias" id="toc-reproducibilidad-y-referencias" class="nav-link" data-scroll-target="#reproducibilidad-y-referencias">Reproducibilidad y referencias</a></li>
@@ -209,20 +193,9 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Modelos generativos para datos tabulares</h1>
-  <div class="quarto-categories">
-    <div class="quarto-category">Aprendizaje profundo</div>
-    <div class="quarto-category">Estadística</div>
-    <div class="quarto-category">IA generativa</div>
-    <div class="quarto-category">Python</div>
-  </div>
-  </div>
-
-<div>
-  <div class="description">
-    Trabajo de Fin de Grado sobre los fundamentos matemáticos de la difusión y la replicación experimental de TabDDPM con datos sanitarios y financieros.
-  </div>
+<h1 class="title">Datos sintéticos con TabDDPM</h1>
 </div>
+
 
 
 <div class="quarto-title-meta">
@@ -246,32 +219,25 @@ window.Quarto = {
 <div class="language-switch" role="navigation" aria-label="Language / Idioma">
 <p><a href="../../projects/tabular-diffusion/index.html" class="language-other" lang="en" hreflang="en">EN</a> / <span class="language-current" lang="es">ES</span></p>
 </div>
-<p><strong>Trabajo de Fin de Grado en Matemáticas · Universidad de Sevilla · 2026</strong><br>
-Tutor: Prof.&nbsp;Miguel Ángel Gutiérrez Naranjo</p>
-<p><a href="thesis.pdf" class="btn btn-primary">Descargar memoria completa (PDF, español)</a></p>
-<section id="planteamiento-de-la-investigación" class="level2">
-<h2 class="anchored" data-anchor-id="planteamiento-de-la-investigación">Planteamiento de la investigación</h2>
-<p>¿Se pueden utilizar datos tabulares sintéticos para entrenar modelos predictivos cuyo rendimiento sea similar al de los entrenados con datos reales? Este TFG aborda la pregunta desde dos perspectivas complementarias: los fundamentos matemáticos de la difusión probabilística y la replicación experimental de TabDDPM, una arquitectura diseñada para tablas heterogéneas.</p>
-<p>A diferencia de las imágenes, las tablas combinan variables con distintas escalas, distribuciones y tipos de medida. Un modelo debe generar valores válidos para cada variable y preservar relaciones útiles entre ellas. Esto resulta especialmente relevante en el análisis sanitario y financiero, donde el acceso a observaciones sensibles puede estar restringido y las clases minoritarias poco representadas.</p>
-<div class="expertise-grid">
-<section id="de-utilidad-predictiva-de-referencia" class="level3 expertise-card">
-<h3 class="anchored" data-anchor-id="de-utilidad-predictiva-de-referencia">98,04 % de utilidad predictiva de referencia</h3>
-<p>Medida agregada calculada en el TFG a partir de los resultados macro F1 de referencia con múltiples semillas. No es una tasa de acierto ni una evaluación local multisemilla verificada independientemente.</p>
-</section>
-<section id="conjuntos-de-datos-de-referencia" class="level3 expertise-card">
-<h3 class="anchored" data-anchor-id="conjuntos-de-datos-de-referencia">2 conjuntos de datos de referencia</h3>
-<p>Diabetes y Churn2, que representan datos numéricos y mixtos, respectivamente.</p>
-</section>
-<section id="registros-sintéticos" class="level3 expertise-card">
-<h3 class="anchored" data-anchor-id="registros-sintéticos">26.500 registros sintéticos</h3>
-<p>500 registros clínicos y 26.000 de clientes generados en los experimentos de replicación.</p>
-</section>
-<section id="iteraciones-de-entrenamiento" class="level3 expertise-card">
-<h3 class="anchored" data-anchor-id="iteraciones-de-entrenamiento">30.000 iteraciones de entrenamiento</h3>
-<p>Por conjunto de datos, con la implementación de referencia ejecutada en CPU.</p>
-</section>
+<p><span class="work-tag">TFG de Matemáticas · Python</span></p>
+<p><span class="work-question">¿Qué capacidad predictiva conserva un modelo entrenado con datos sintéticos?</span></p>
+<p>En mi TFG de Matemáticas en la Universidad de Sevilla estudié la difusión en tablas numéricas y mixtas. Entrené el generador y evalué un clasificador con datos reales de prueba. En Churn2 obtuve un macro F1 de <strong>0,7449</strong> en una ejecución local de CatBoost. La media de referencia de sus autores es 0,7548.</p>
+<div class="work-facts">
+<div class="work-fact">
+<p><strong>2</strong></p>
+<p>conjuntos de datos</p>
 </div>
-</section>
+<div class="work-fact">
+<p><strong>26.500</strong></p>
+<p>registros sintéticos</p>
+</div>
+<div class="work-fact">
+<p><strong>30.000</strong></p>
+<p>iteraciones por conjunto</p>
+</div>
+</div>
+<p>Universidad de Sevilla · 2026 · Tutor, Miguel Ángel Gutiérrez Naranjo</p>
+<p><a href="#results" class="btn btn-primary home-action">Ir a resultados ↓</a> <a href="thesis.pdf" class="btn btn-outline-primary home-action">Memoria · PDF</a></p>
 <section id="mi-aportación" class="level2">
 <h2 class="anchored" data-anchor-id="mi-aportación">Mi aportación</h2>
 <p>Estudié la construcción matemática de los modelos probabilísticos de difusión con eliminación de ruido (DDPM), incluidas las distribuciones de transición, el objetivo variacional y el procedimiento de muestreo inverso. A continuación investigué cómo TabDDPM adapta estas ideas a variables numéricas y categóricas y realicé una replicación independiente utilizando la implementación de referencia de sus autores. Mi aportación consiste en el análisis matemático, el entrenamiento y muestreo en CPU y la interpretación de la evaluación, no en la invención de una arquitectura nueva. Los registros de entrenamiento archivados y una evaluación local de CatBoost aportan evidencia directa de la ejecución. Una revisión posterior del archivo identificó las tablas multisemilla como archivos originales de referencia sin modificaciones; se distinguen de los resultados locales más adelante.</p>
@@ -523,8 +489,8 @@ d=\frac{1}{5}\sum_{j=1}^5|F_{1,j}^{\mathrm{real}}-F_{1,j}^{\mathrm{synthetic}}|,
 <p>La memoria compara el CatBoost entrenado con datos sintéticos con los valores redondeados del artículo (0,740 y 0,755). Como los archivos multisemilla archivados son resultados originales de referencia sin cambios, esa comparación no valida de forma independiente la replicación local. Para Churn2 se dispone de un resultado local separado, descrito a continuación.</p>
 </section>
 </section>
-<section id="evidencias-de-la-replicación-local" class="level2">
-<h2 class="anchored" data-anchor-id="evidencias-de-la-replicación-local">Evidencias de la replicación local</h2>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Evidencias de la replicación local</h2>
 <p>El árbol de trabajo Git archivado identifica el repositorio oficial TabDDPM en el commit <code>b476257dd460b778ba09eb97f7a51d6490fa17f8</code>. Al compararlo se identifican tres archivos modificados: las dos configuraciones experimentales y <code>tab_ddpm/utils.py</code>. Este último añade una conversión de índices de corte a tensores enteros en <code>sliced_logsumexp</code>. Ambas configuraciones seleccionan CPU; el directorio de salida de Churn2 se denominaba <code>exp/gbsg/ddpm_cb_best</code>, pero la configuración y los metadatos identifican explícitamente Churn2. Los registros locales de ambos entrenamientos contienen 300 puntos de control, uno cada 100 iteraciones, y coinciden con los scripts de representación originales en los puntos cada 500 pasos.</p>
 <table class="caption-top table">
 <colgroup>
@@ -625,6 +591,8 @@ d=\frac{1}{5}\sum_{j=1}^5|F_{1,j}^{\mathrm{real}}-F_{1,j}^{\mathrm{synthetic}}|,
 <li>Tanwar, M. et al.&nbsp;(2025). <em>AI-Driven Synthetic Data for Better Lung Cancer Prediction with TabDDPM and CTGAN</em>. ICAAIC. DOI: 10.1109/ICAAIC64647.2025.11330602.</li>
 </ul>
 <p><em>Las figuras y los archivos descargables se conservan en su idioma original.</em></p>
+<hr>
+<p><a href="../../projects-es.html" class="work-link">← Volver a proyectos</a></p>
 
 
 </section>

@@ -1,4 +1,0 @@
-Data: GBIF, Alectoris rufa, Spain, January–March 2023; human observations with coordinates and no flagged geospatial issue.
-In R: install.packages(c("rgbif","sf","dplyr","ggplot2","rnaturalearth","rnaturalearthdata","spdep","knitr"))
-Run: Rscript analysis.R in this directory, or source interactively to view maps.
-The script caches its live GBIF query locally, aggregates to a 25 km grid in EPSG:3035 and exports aggregate outputs. Live API data may differ from the original snapshot; a current query is not exact historical reproduction. Obtain a download DOI, record query date and cite datasets and licenses before redistributing any maps or records. Keep cache and raw coordinates out of the public repository. R and network acquisition were not rerun here.

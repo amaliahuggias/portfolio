@@ -1,4 +1,0 @@
-Source: https://www.kaggle.com/datasets/cvetamartinovska/north-macedonian-red-and-white-wine-dataset
-Group coursework: Alicia Baena Martínez, Clara Ruo García Segovia and Amalia Huggias Henche.
-Run: Rscript reproduce-wine.R red.csv white.csv
-Use the original files, exported to comma-separated CSV with matching original field names if necessary. Check the original report's 614 red and 409 white observations. This extension reconstructs the documented final model and a full comparison model; it does not recreate every original transformation, VIF table, or stepwise trace. No raw data or group report is redistributed. R execution and numerical equivalence have not been verified. Confirm permission to publish the group-work summary.

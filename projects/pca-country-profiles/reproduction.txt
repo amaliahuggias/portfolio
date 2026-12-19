@@ -1,4 +1,0 @@
-Data: original women_track_records.csv, not supplied. Required fields COUNTRY and X1–X7. No data dictionary or public source is verified.
-Setup: python -m pip install pandas numpy matplotlib scikit-learn
-Run in the project folder: python reproduce-pca.py women_track_records.csv
-Expected from the coursework: 54 complete rows; PC1 72.46%, first two 80.99%. Signs may differ. The script is adapted from the coursework and has not been run on the original CSV.

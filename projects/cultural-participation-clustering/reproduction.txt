@@ -1,6 +1,0 @@
-Required input: original datos_culturales.xlsx in this directory. Source year, survey design and redistribution permission remain unknown; workbook is not distributed.
-Python: python -m pip install numpy pandas openpyxl scipy scikit-learn==1.8.0
-Run: python analysis.py
-R alternative: install.packages(c("readxl","cluster","MASS")); then Rscript analysis.R
-Expected: three-cluster solution for the documented Python workflow. R uses different initialization and nonmetric optimization, so outputs may differ.
-coursework-*.R files are original exploratory classroom scripts for reference, not complete validated workflows. The analysis scripts are later portfolio extensions.

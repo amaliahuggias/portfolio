@@ -106,3 +106,34 @@ main#quarto-document-content .table-responsive { overflow-x: auto; }
 #quarto-header .quarto-navbar-tools { display:flex; align-items:center; flex-shrink:0; }
 .language-switch a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 @media (max-width: 576px) { #quarto-header .language-switch { font-size:0.76rem; margin-inline:0.2rem; } }
+
+/* Portfolio: project index and study introductions */
+.work-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.55rem;margin:1.3rem 0 3rem}
+.work-card {min-width:0;display:flex;flex-direction:column;border:1px solid #d6e3e5;border-radius:16px;overflow:hidden;padding:0 1.25rem 1.25rem;background:white;box-shadow:0 6px 22px #143f480a}
+.work-card>p:first-child {margin:0 -1.25rem}
+.work-card img {width:100%;height:auto;display:block}
+.work-card p {margin:0 0 .85rem;line-height:1.53}
+.work-card .chart-key {display:block;background:#eaf3f3;color:#274f57;padding:.52rem 1.25rem;font-size:.81rem;margin:0 -1.25rem .4rem}
+.work-tag {text-transform:uppercase;letter-spacing:.085em;font-size:.77rem;font-weight:700;color:#216b73}
+.work-card h3 {font-size:1.36rem;line-height:1.22;margin:0 0 .68rem}
+.work-card h3 a,.work-link {text-decoration:none;font-weight:700}
+.work-card a:hover,.work-link:hover {text-decoration:underline}
+.work-card>p:last-child {margin:auto 0 0;padding-top:.45rem}
+.work-card:focus-within,.work-card:hover {border-color:#408790}
+.work-question {font-size:clamp(1.3rem,2.4vw,1.65rem);display:block;line-height:1.28;color:#113f49;font-weight:600;max-width:38ch}
+.work-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#ecf5f4;border-radius:12px;padding:1.15rem 0;margin:1.45rem 0}
+.work-fact {padding:0 1rem;color:#315660;font-size:.91rem;line-height:1.33}
+.work-fact+.work-fact {border-left:1px solid #b7d6d5}
+.work-fact p {margin:0}
+.work-fact strong {display:block;color:#115463;font-size:clamp(1.35rem,2.5vw,1.8rem);margin-bottom:.22rem}
+main:has(.work-facts) table {font-variant-numeric:tabular-nums;font-size:.92em}
+main:has(.work-facts) thead {background:#e8f2f2;color:#144952}
+main:has(.work-facts) h2 {scroll-margin-top:5rem}
+@media(max-width:720px){
+.work-grid {grid-template-columns:1fr}
+.work-facts {grid-template-columns:1fr;padding:0 1rem}
+.work-fact {display:grid;grid-template-columns:7rem 1fr;align-items:center;padding:.85rem 0}
+.work-fact+.work-fact {border:0;border-top:1px solid #b7d6d5}
+main:has(.work-facts) table {display:block;overflow-x:auto;max-width:100%}
+main:has(.work-facts) .math.display {overflow-x:auto;display:block}
+}

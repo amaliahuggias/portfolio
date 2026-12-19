@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amalia Huggias Henche">
-<meta name="description" content="Data cleaning, carrier-level performance indicators and a controlled eager/lazy processing benchmark on 2013 NYC flights.">
+<meta name="description" content="F9 had the highest delay rate, but EV accounted for many more late arrivals. I also compared how quickly Python libraries produced the same indicators.">
 
-<title>Flight Delay Analytics with Pandas and Polars – Amalia Huggias Henche</title>
+<title>Flight delays with Pandas and Polars – Amalia Huggias Henche</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -180,16 +180,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#business-question" id="toc-business-question" class="nav-link active" data-scroll-target="#business-question">Business question</a></li>
-  <li><a href="#data-preparation-and-indicators" id="toc-data-preparation-and-indicators" class="nav-link" data-scroll-target="#data-preparation-and-indicators">Data preparation and indicators</a></li>
-  <li><a href="#operational-findings" id="toc-operational-findings" class="nav-link" data-scroll-target="#operational-findings">Operational findings</a></li>
+  <ul class="collapse">
+  <li><a href="#data-preparation-and-indicators" id="toc-data-preparation-and-indicators" class="nav-link active" data-scroll-target="#data-preparation-and-indicators">Data preparation and indicators</a></li>
+  <li><a href="#portfolio-extension-how-do-the-9430-incomplete-records-affect-the-result" id="toc-portfolio-extension-how-do-the-9430-incomplete-records-affect-the-result" class="nav-link" data-scroll-target="#portfolio-extension-how-do-the-9430-incomplete-records-affect-the-result">Portfolio extension · How do the 9,430 incomplete records affect the result?</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Operational findings</a></li>
   <li><a href="#benchmark" id="toc-benchmark" class="nav-link" data-scroll-target="#benchmark">Benchmark</a></li>
   <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and limitations</a></li>
-  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a>
-  <ul class="collapse">
-  <li><a href="#execution-guide" id="toc-execution-guide" class="nav-link" data-scroll-target="#execution-guide">Execution guide</a></li>
-  </ul></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
   </ul>
 </nav>
     </div>
@@ -198,21 +195,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Flight Delay Analytics with Pandas and Polars</h1>
-  <div class="quarto-categories">
-    <div class="quarto-category">Python</div>
-    <div class="quarto-category">Data Analytics</div>
-    <div class="quarto-category">ETL</div>
-    <div class="quarto-category">Polars</div>
-    <div class="quarto-category">Pandas</div>
-  </div>
-  </div>
-
-<div>
-  <div class="description">
-    Data cleaning, carrier-level performance indicators and a controlled eager/lazy processing benchmark on 2013 NYC flights.
-  </div>
+<h1 class="title">Flight delays with Pandas and Polars</h1>
 </div>
+
 
 
 <div class="quarto-title-meta">
@@ -236,10 +221,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="language-switch" role="navigation" aria-label="Language / Idioma">
 <p><span class="language-current" lang="en">EN</span> / <a href="../../projects/flight-data-polars/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
 </div>
-<section id="business-question" class="level2">
-<h2 class="anchored" data-anchor-id="business-question">Business question</h2>
-<p>How do arrival-delay patterns differ by airline, and can a tabular data pipeline compute equivalent results more efficiently using Polars? This case study uses <code>nycflights13::flights</code>, a dataset of 336,776 departures from New York City in 2013 with 19 variables.</p>
-</section>
+<p><span class="work-tag">Data analysis · Python</span></p>
+<p><span class="work-question">Which carrier should an operations team prioritise to reduce the number of delays?</span></p>
+<p>Among flights leaving New York in 2013, <strong>F9 had the highest delay rate</strong> (37.30%). EV had a lower rate (31.36%) but many more flights. I compared rates and volumes, then timed the same calculations in Pandas and Polars.</p>
+<div class="work-facts">
+<div class="work-fact">
+<p><strong>336,776</strong></p>
+<p>New York flights</p>
+</div>
+<div class="work-fact">
+<p><strong>327,346</strong></p>
+<p>with arrival data</p>
+</div>
+<div class="work-fact">
+<p><strong>23.71%</strong></p>
+<p>over 15 min late among recorded arrivals</p>
+</div>
+</div>
+<p><a href="#results" class="btn btn-primary home-action">See results ↓</a> <a href="analysis.py" class="btn btn-outline-primary home-action">Python script</a></p>
 <section id="data-preparation-and-indicators" class="level2">
 <h2 class="anchored" data-anchor-id="data-preparation-and-indicators">Data preparation and indicators</h2>
 <p>Only the carrier and arrival delay (minutes) are required. Of 336,776 rows, 9,430 have missing arrival delays (2.80%); the analysis retains 327,346. Missing delay does not mean zero delay and may be related to cancelled or diverted flights. A delayed flight is defined here as arriving more than 15 minutes late. There are 77,630 such flights, 23.71% of flights with known arrival delay. Grouped indicators are count, mean, standard deviation and delay share.</p>
@@ -259,8 +258,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>eager <span class="op">=</span> summarize(pl.read_csv(<span class="st">"flights.csv"</span>))</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>lazy <span class="op">=</span> summarize(pl.scan_csv(<span class="st">"flights.csv"</span>)).collect()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="operational-findings" class="level2">
-<h2 class="anchored" data-anchor-id="operational-findings">Operational findings</h2>
+<section id="portfolio-extension-how-do-the-9430-incomplete-records-affect-the-result" class="level2">
+<h2 class="anchored" data-anchor-id="portfolio-extension-how-do-the-9430-incomplete-records-affect-the-result">Portfolio extension · How do the 9,430 incomplete records affect the result?</h2>
+<p>For arrivals more than 15 minutes late, I retain <strong>23.71%</strong> among flights with recorded arrival delays. For an operations dashboard I would also report data coverage (97.20%).</p>
+<p>Confirmed delays account for <strong>23.05%</strong> of all 336,776 rows. Counting every missing arrival delay as an incident in a sensitivity scenario raises that indicator to <strong>25.85%</strong>. This second scenario combines delays and missing records. I would examine cancellations and diversions separately before comparing carriers.</p>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Operational findings</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="carrier-delay-share.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Delay share by carrier (original reported aggregates)."><img src="carrier-delay-share.png" class="img-fluid figure-img" width="760" alt="Delay share by carrier (original reported aggregates)."></a></p>
@@ -440,7 +444,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Dataset: <a href="https://cran.r-project.org/package=nycflights13">nycflights13</a>. In R, <code>write.csv(nycflights13::flights, "flights.csv", row.names=FALSE, na="")</code> creates the source file for the Python workflow. <a href="analysis.py">Reproduction script</a> contains the same metrics and benchmark structure. It is not executed during website generation; the timings on this page are from the original report.</p>
 <section id="execution-guide" class="level3">
 <h3 class="anchored" data-anchor-id="execution-guide">Execution guide</h3>
+<p>Run <code>Rscript export-flights.R</code> followed by <code>python analysis.py</code> in the same folder. The extended R script prints carrier counts before exporting the CSV. Check the valid flight and delay totals across languages before comparing Python timings.</p>
 <p><a href="export-flights.R">Data export script (R)</a> · <a href="reproduction.txt">Environment and execution instructions</a>. The benchmark should be rerun on the reader’s machine rather than treating historical timings as guaranteed performance.</p>
+<hr>
+<p><a href="../../projects.html" class="work-link">← Back to projects</a></p>
 
 
 </section>

@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amalia Huggias Henche">
-<meta name="description" content="Caso práctico de LALIGA: riesgo financiero, concentración de ingresos y flexibilidad de costes de dos clubes ficticios, con un dashboard escalable en Power BI.">
+<meta name="description" content="En el caso ficticio de LALIGA, el club 5 pasó de facturar 56,42 a 117,20 M€. Su resultado operativo sin traspasos siguió en negativo las cinco temporadas.">
 
-<title>Análisis económico-financiero de clubes de fútbol – Amalia Huggias Henche</title>
+<title>Finanzas de dos clubes de fútbol – Amalia Huggias Henche</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -145,24 +145,15 @@ ul.task-list li input[type="checkbox"] {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">En esta página</h2>
    
-  <ul>
-  <li><a href="#resumen-ejecutivo" id="toc-resumen-ejecutivo" class="nav-link active" data-scroll-target="#resumen-ejecutivo">Resumen ejecutivo</a></li>
-  <li><a href="#preparación-y-calidad-de-los-datos" id="toc-preparación-y-calidad-de-los-datos" class="nav-link" data-scroll-target="#preparación-y-calidad-de-los-datos">Preparación y calidad de los datos</a></li>
-  <li><a href="#indicadores-estratégicos" id="toc-indicadores-estratégicos" class="nav-link" data-scroll-target="#indicadores-estratégicos">Indicadores estratégicos</a></li>
-  <li><a href="#evolución-de-ingresos-y-exposición-al-descenso" id="toc-evolución-de-ingresos-y-exposición-al-descenso" class="nav-link" data-scroll-target="#evolución-de-ingresos-y-exposición-al-descenso">Evolución de ingresos y exposición al descenso</a>
   <ul class="collapse">
-  <li><a href="#club-5-ingresos-crecientes-y-concentrados" id="toc-club-5-ingresos-crecientes-y-concentrados" class="nav-link" data-scroll-target="#club-5-ingresos-crecientes-y-concentrados">Club 5: ingresos crecientes y concentrados</a></li>
-  <li><a href="#club-7-facturación-sensible-a-la-categoría" id="toc-club-7-facturación-sensible-a-la-categoría" class="nav-link" data-scroll-target="#club-7-facturación-sensible-a-la-categoría">Club 7: facturación sensible a la categoría</a></li>
-  </ul></li>
+  <li><a href="#preparación-y-calidad-de-los-datos" id="toc-preparación-y-calidad-de-los-datos" class="nav-link active" data-scroll-target="#preparación-y-calidad-de-los-datos">Preparación y calidad de los datos</a></li>
+  <li><a href="#indicadores-estratégicos" id="toc-indicadores-estratégicos" class="nav-link" data-scroll-target="#indicadores-estratégicos">Indicadores estratégicos</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Evolución de ingresos y exposición al descenso</a></li>
   <li><a href="#estructura-de-costes-y-flexibilidad-financiera" id="toc-estructura-de-costes-y-flexibilidad-financiera" class="nav-link" data-scroll-target="#estructura-de-costes-y-flexibilidad-financiera">Estructura de costes y flexibilidad financiera</a></li>
   <li><a href="#rentabilidad-separar-el-negocio-de-los-traspasos" id="toc-rentabilidad-separar-el-negocio-de-los-traspasos" class="nav-link" data-scroll-target="#rentabilidad-separar-el-negocio-de-los-traspasos">Rentabilidad: separar el negocio de los traspasos</a></li>
   <li><a href="#resultado-neto-y-comparación-de-la-última-temporada" id="toc-resultado-neto-y-comparación-de-la-última-temporada" class="nav-link" data-scroll-target="#resultado-neto-y-comparación-de-la-última-temporada">Resultado neto y comparación de la última temporada</a></li>
   <li><a href="#recomendaciones-estratégicas" id="toc-recomendaciones-estratégicas" class="nav-link" data-scroll-target="#recomendaciones-estratégicas">Recomendaciones estratégicas</a></li>
-  <li><a href="#inteligencia-artificial-y-seguimiento-anual" id="toc-inteligencia-artificial-y-seguimiento-anual" class="nav-link" data-scroll-target="#inteligencia-artificial-y-seguimiento-anual">Inteligencia artificial y seguimiento anual</a>
-  <ul class="collapse">
-  <li><a href="#implementado-revisión-técnica-asistida-por-ia" id="toc-implementado-revisión-técnica-asistida-por-ia" class="nav-link" data-scroll-target="#implementado-revisión-técnica-asistida-por-ia">Implementado: revisión técnica asistida por IA</a></li>
-  <li><a href="#propuesta-sistema-anual-de-alertas-financieras" id="toc-propuesta-sistema-anual-de-alertas-financieras" class="nav-link" data-scroll-target="#propuesta-sistema-anual-de-alertas-financieras">Propuesta: sistema anual de alertas financieras</a></li>
-  </ul></li>
+  <li><a href="#inteligencia-artificial-y-seguimiento-anual" id="toc-inteligencia-artificial-y-seguimiento-anual" class="nav-link" data-scroll-target="#inteligencia-artificial-y-seguimiento-anual">Inteligencia artificial y seguimiento anual</a></li>
   <li><a href="#alcance-y-limitaciones" id="toc-alcance-y-limitaciones" class="nav-link" data-scroll-target="#alcance-y-limitaciones">Alcance y limitaciones</a></li>
   <li><a href="#materiales-del-proyecto" id="toc-materiales-del-proyecto" class="nav-link" data-scroll-target="#materiales-del-proyecto">Materiales del proyecto</a></li>
   </ul>
@@ -173,23 +164,9 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Análisis económico-financiero de clubes de fútbol</h1>
-<p class="subtitle lead">Sostenibilidad financiera, riesgo de ingresos y toma de decisiones estratégicas</p>
-  <div class="quarto-categories">
-    <div class="quarto-category">Análisis deportivo</div>
-    <div class="quarto-category">Business Intelligence</div>
-    <div class="quarto-category">Análisis financiero</div>
-    <div class="quarto-category">Power BI</div>
-    <div class="quarto-category">DAX</div>
-    <div class="quarto-category">ETL</div>
-  </div>
-  </div>
-
-<div>
-  <div class="description">
-    Caso práctico de LALIGA: riesgo financiero, concentración de ingresos y flexibilidad de costes de dos clubes ficticios, con un dashboard escalable en Power BI.
-  </div>
+<h1 class="title">Finanzas de dos clubes de fútbol</h1>
 </div>
+
 
 
 <div class="quarto-title-meta">
@@ -213,29 +190,25 @@ ul.task-list li input[type="checkbox"] {
 <div class="language-switch" role="navigation" aria-label="Language / Idioma">
 <p><a href="../../projects/football-financial-analytics/index.html" class="language-other" lang="en" hreflang="en">EN</a> / <span class="language-current" lang="es">ES</span></p>
 </div>
-<section id="resumen-ejecutivo" class="level2">
-<h2 class="anchored" data-anchor-id="resumen-ejecutivo">Resumen ejecutivo</h2>
-<p>Este caso práctico, planteado por LALIGA, estudia cómo el rendimiento deportivo, la concentración de ingresos y la estructura de costes se relacionan con los resultados financieros de dos clubes ficticios durante cinco temporadas (2019/20–2023/24). El club 5 se mantiene en Primera División y amplía su negocio, mientras que el club 7 desciende en 2020/21 y 2023/24.</p>
-<p>El objetivo no era únicamente elaborar un dashboard, sino convertir la información financiera en recomendaciones para una oficina de seguimiento de clubes. Desarrollé un proceso reutilizable de preparación de datos, definí indicadores financieros, comparé la evolución de los clubes y propuse un procedimiento de seguimiento anual.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p><span class="work-tag">Caso LALIGA · Power BI y DAX</span></p>
+<p><span class="work-question">¿Basta con duplicar la facturación para dejar de depender de los traspasos?</span></p>
+<p>Preparé un panel en Power BI para comparar dos clubes ficticios del caso de LALIGA entre 2019/20 y 2023/24. El club 5 creció sin lograr un EBIT positivo antes de traspasos. En el club 7, los costes bajaron mucho menos que la facturación tras el segundo descenso.</p>
+<div class="work-facts">
+<div class="work-fact">
+<p><strong>5</strong></p>
+<p>temporadas</p>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Principales hallazgos
+<div class="work-fact">
+<p><strong>−69 %</strong></p>
+<p>ingresos del club 7 tras el segundo descenso</p>
 </div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li><strong>Club 5:</strong> el importe neto de la cifra de negocios (INCN) aumentó de 56,42 a 117,20 M€, más del doble. Sin embargo, el EBIT sin traspasos fue negativo durante las cinco temporadas y el resultado neto acumulado quedó cerca del equilibrio (−0,33 M€).</li>
-<li><strong>Club 7:</strong> el INCN cayó un 69,0 % tras el segundo descenso, mientras que el gasto de plantilla se redujo solo un 33,2 %. Cuatro temporadas consecutivas de pérdidas dieron lugar a un resultado neto acumulado de −42,48 M€.</li>
-<li><strong>Implicación estratégica:</strong> los riesgos son diferentes. El club 5 necesita transformar el crecimiento de ingresos en rentabilidad recurrente; el club 7 necesita una estructura de costes capaz de resistir los cambios de categoría.</li>
-</ul>
+<div class="work-fact">
+<p><strong>−33,2 %</strong></p>
+<p>gasto de plantilla en el mismo periodo</p>
 </div>
 </div>
-<p>Los datos son ficticios. Es un caso práctico independiente, no una evaluación de clubes reales ni una afirmación de haber trabajado para LALIGA. Salvo indicación contraria, los importes se expresan en millones de euros (M€). Las capturas originales del dashboard proceden de una fuente expresada en miles de euros.</p>
-</section>
+<p>Los importes del análisis se expresan en millones de euros (M€). En las capturas de Power BI, el dato de origen está en miles de euros, por lo que la etiqueta «117,2 mil» equivale a 117,2 M€.</p>
+<p><a href="#results" class="btn btn-primary home-action">Ir a resultados ↓</a> <a href="presentation.pptx" class="btn btn-outline-primary home-action">Presentación · PPTX</a></p>
 <section id="preparación-y-calidad-de-los-datos" class="level2">
 <h2 class="anchored" data-anchor-id="preparación-y-calidad-de-los-datos">Preparación y calidad de los datos</h2>
 <p>El Excel original contiene partidas financieras, categorías deportivas y valores históricos por temporada. Dado que las partidas individuales conviven con subtotales, sumar indiscriminadamente todas las filas sobreestimaría las magnitudes financieras.</p>
@@ -244,7 +217,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Diccionario de partidas:</strong> clasificación según agrupación económica y tipo (detalle o total). Las medidas seleccionan el subtotal declarado cuando procede o suman los detalles, evitando duplicidades.</li>
 <li><strong>Consultas separadas:</strong> aislar finanzas y categorías deportivas; transformar las columnas de temporadas en filas mediante Unpivot.</li>
 <li><strong>Estandarización:</strong> homogeneizar etiquetas de temporadas (incluidos los sufijos de 2019/20 y 2020/21) y convertir los importes a decimal después de Unpivot, con configuración regional española.</li>
-<li><strong>Integración:</strong> combinar las tablas financieras y deportivas por club y temporada; incorporar el diccionario por partida. Las uniones izquierdas conservan registros financieros incluso si no encuentran correspondencia.</li>
+<li><strong>Integración:</strong> combinar las tablas financieras y deportivas por club y temporada; incorporar el diccionario por partida.</li>
 <li><strong>Cálculo:</strong> crear medidas DAX y un filtro móvil para las cinco temporadas financieras más recientes a partir del año de inicio.</li>
 </ol>
 <table class="caption-top table">
@@ -354,11 +327,11 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>Los indicadores complementarios incluyen el margen EBITDA antes de traspasos (EBITDA / INCN), resultado neto acumulado y tasa de crecimiento anual compuesto (TCAC). Esta última se calcula sobre cuatro intervalos interanuales, no cinco. Los ratios medios son medias aritméticas de los cinco ratios anuales, no cocientes de importes agregados.</p>
 </section>
-<section id="evolución-de-ingresos-y-exposición-al-descenso" class="level2">
-<h2 class="anchored" data-anchor-id="evolución-de-ingresos-y-exposición-al-descenso">Evolución de ingresos y exposición al descenso</h2>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Evolución de ingresos y exposición al descenso</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="turnover-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="INCN de ambos clubes. Las temporadas sombreadas indican la participación del club 7 en Segunda. Gráfico recalculado del Excel original."><img src="turnover-comparison.png" class="img-fluid figure-img" width="620" alt="INCN de ambos clubes. Las temporadas sombreadas indican la participación del club 7 en Segunda. Gráfico recalculado del Excel original."></a></p>
+<p><a href="turnover-comparison-es.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="INCN de ambos clubes. Las temporadas sombreadas indican la participación del club 7 en Segunda. Gráfico recalculado del Excel original."><img src="turnover-comparison-es.png" class="img-fluid figure-img" width="620" alt="INCN de ambos clubes. Las temporadas sombreadas indican la participación del club 7 en Segunda. Gráfico recalculado del Excel original."></a></p>
 <figcaption>INCN de ambos clubes. Las temporadas sombreadas indican la participación del club 7 en Segunda. Gráfico recalculado del Excel original.</figcaption>
 </figure>
 </div>
@@ -410,8 +383,8 @@ ul.task-list li input[type="checkbox"] {
 <p>La comercialización aumentó de 5,62 a 11,12 M€, la publicidad de 2,42 a 4,08 M€ y los ingresos de socios y abonados alcanzaron 10,47 M€ en la última temporada. Estas fuentes crecieron, pero no eliminaron el riesgo de concentración: los ingresos audiovisuales aún representaban el 75,4 % del INCN del último ejercicio (y aproximadamente el 75,4 % de media en los cinco años).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="club5-revenue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Desglose original de ingresos del club 5 en Power BI."><img src="club5-revenue.png" class="img-fluid figure-img" width="760" alt="Desglose original de ingresos del club 5 en Power BI."></a></p>
-<figcaption>Desglose original de ingresos del club 5 en Power BI.</figcaption>
+<p><a href="club5-revenue-web.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Desglose de ingresos del club 5 en Power BI."><img src="club5-revenue-web.png" class="img-fluid figure-img" width="760" alt="Desglose de ingresos del club 5 en Power BI."></a></p>
+<figcaption>Desglose de ingresos del club 5 en Power BI.</figcaption>
 </figure>
 </div>
 </section>
@@ -421,8 +394,8 @@ ul.task-list li input[type="checkbox"] {
 <p>Entre 2022/23 y 2023/24 los ingresos audiovisuales bajaron de 37,44 a 7,75 M€, lo que explica aritméticamente aproximadamente el 77,1 % de la caída total del INCN. Su peso se redujo al 44,8 %. <strong>Un ratio de dependencia menor no implica necesariamente mayor diversificación:</strong> en este caso se hundió el numerador, sin que otras fuentes compensaran suficientemente la caída.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="club7-revenue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Desglose original de ingresos del club 7 en Power BI."><img src="club7-revenue.png" class="img-fluid figure-img" width="760" alt="Desglose original de ingresos del club 7 en Power BI."></a></p>
-<figcaption>Desglose original de ingresos del club 7 en Power BI.</figcaption>
+<p><a href="club7-revenue-web.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Desglose de ingresos del club 7 en Power BI."><img src="club7-revenue-web.png" class="img-fluid figure-img" width="760" alt="Desglose de ingresos del club 7 en Power BI."></a></p>
+<figcaption>Desglose de ingresos del club 7 en Power BI.</figcaption>
 </figure>
 </div>
 <p>Las ayudas al descenso ascendieron a 22,57 M€ en 2020/21 y 11,68 M€ en 2023/24. Se clasifican en otros ingresos, no en el INCN. La última ayuda representó alrededor del 83 % de otros ingresos; aun con ella, el EBITDA antes de traspasos fue −15,13 M€. Las ayudas amortiguan el impacto, pero no establecen un modelo operativo sostenible.</p>
@@ -432,22 +405,22 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="estructura-de-costes-y-flexibilidad-financiera">Estructura de costes y flexibilidad financiera</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="squad-cost-pressure.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Gasto de plantilla sobre INCN. La referencia del 100 % indica igualdad entre gasto e INCN, no un umbral regulatorio."><img src="squad-cost-pressure.png" class="img-fluid figure-img" width="620" alt="Gasto de plantilla sobre INCN. La referencia del 100 % indica igualdad entre gasto e INCN, no un umbral regulatorio."></a></p>
+<p><a href="squad-cost-pressure-es.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Gasto de plantilla sobre INCN. La referencia del 100 % indica igualdad entre gasto e INCN, no un umbral regulatorio."><img src="squad-cost-pressure-es.png" class="img-fluid figure-img" width="620" alt="Gasto de plantilla sobre INCN. La referencia del 100 % indica igualdad entre gasto e INCN, no un umbral regulatorio."></a></p>
 <figcaption>Gasto de plantilla sobre INCN. La referencia del 100 % indica igualdad entre gasto e INCN, no un umbral regulatorio.</figcaption>
 </figure>
 </div>
 <p>El gasto de plantilla del club 5 aumentó de 43,80 a 67,42 M€ (53,9 %), pero el INCN creció más deprisa. Su ratio de plantilla sobre INCN mejoró del 77,6 % al 57,5 %, con media del 72,9 %. Sin embargo, los otros gastos de explotación se duplicaron holgadamente (de 15,17 a 31,83 M€), al igual que los gastos de personal no deportivo (de 3,86 a 8,25 M€). Estos compromisos merecen atención, especialmente si caen los ingresos audiovisuales en una temporada futura.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="club5-expenses.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Desglose original de gastos del club 5 en Power BI. Los gastos conservan su signo contable."><img src="club5-expenses.png" class="img-fluid figure-img" width="760" alt="Desglose original de gastos del club 5 en Power BI. Los gastos conservan su signo contable."></a></p>
-<figcaption>Desglose original de gastos del club 5 en Power BI. Los gastos conservan su signo contable.</figcaption>
+<p><a href="club5-expenses-web.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Desglose de gastos del club 5 en Power BI. Los gastos conservan su signo contable."><img src="club5-expenses-web.png" class="img-fluid figure-img" width="760" alt="Desglose de gastos del club 5 en Power BI. Los gastos conservan su signo contable."></a></p>
+<figcaption>Desglose de gastos del club 5 en Power BI. Los gastos conservan su signo contable.</figcaption>
 </figure>
 </div>
 <p>El club 7 redujo el gasto de plantilla de 38,91 a 26,01 M€ tras el segundo descenso (−33,2 %), mientras su INCN caía un 69,0 %. Solo la plantilla equivalía al 150,1 % del INCN de la última temporada, antes de considerar amortizaciones y otros costes. Los gastos de personal no deportivo se mantuvieron en torno a 6,5 M€ en las dos últimas temporadas pese al impacto en ingresos. El club mostró capacidad para reducir el gasto deportivo, pero una flexibilidad insuficiente para seguir el ritmo de la contracción de ingresos.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="club7-expenses.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Desglose original de gastos del club 7 en Power BI."><img src="club7-expenses.png" class="img-fluid figure-img" width="760" alt="Desglose original de gastos del club 7 en Power BI."></a></p>
-<figcaption>Desglose original de gastos del club 7 en Power BI.</figcaption>
+<p><a href="club7-expenses-web.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Desglose de gastos del club 7 en Power BI."><img src="club7-expenses-web.png" class="img-fluid figure-img" width="760" alt="Desglose de gastos del club 7 en Power BI."></a></p>
+<figcaption>Desglose de gastos del club 7 en Power BI.</figcaption>
 </figure>
 </div>
 <p>El ratio CPD aproximado es del 74,4 % de media para el club 5 y del 115,3 % para el club 7. Es una medida más amplia de presión de costes deportivos que incluye la amortización de jugadores y el resultado neto de traspasos. Debe interpretarse junto al ratio sencillo de plantilla sobre INCN, especialmente por la volatilidad de los traspasos.</p>
@@ -456,7 +429,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="rentabilidad-separar-el-negocio-de-los-traspasos">Rentabilidad: separar el negocio de los traspasos</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="transfer-profitability.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="EBIT analítico con y sin resultado neto de traspasos. Ambos paneles comparten escala vertical."><img src="transfer-profitability.png" class="img-fluid figure-img" width="760" alt="EBIT analítico con y sin resultado neto de traspasos. Ambos paneles comparten escala vertical."></a></p>
+<p><a href="transfer-profitability-es.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="EBIT analítico con y sin resultado neto de traspasos. Ambos paneles comparten escala vertical."><img src="transfer-profitability-es.png" class="img-fluid figure-img" width="760" alt="EBIT analítico con y sin resultado neto de traspasos. Ambos paneles comparten escala vertical."></a></p>
 <figcaption>EBIT analítico con y sin resultado neto de traspasos. Ambos paneles comparten escala vertical.</figcaption>
 </figure>
 </div>
@@ -495,7 +468,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="resultado-neto-y-comparación-de-la-última-temporada">Resultado neto y comparación de la última temporada</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="net-income-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Resultado neto de las cinco temporadas, recalculado a partir del Excel."><img src="net-income-comparison.png" class="img-fluid figure-img" width="620" alt="Resultado neto de las cinco temporadas, recalculado a partir del Excel."></a></p>
+<p><a href="net-income-comparison-es.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Resultado neto de las cinco temporadas, recalculado a partir del Excel."><img src="net-income-comparison-es.png" class="img-fluid figure-img" width="620" alt="Resultado neto de las cinco temporadas, recalculado a partir del Excel."></a></p>
 <figcaption>Resultado neto de las cinco temporadas, recalculado a partir del Excel.</figcaption>
 </figure>
 </div>
@@ -661,7 +634,9 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>El dashboard contiene tres páginas (evolución económica, rentabilidad y traspasos, y comparación estratégica). Puede abrirse con Power BI Desktop; actualizar la fuente puede requerir modificar su conexión a un archivo local. No se incluye el enunciado original, el Excel bruto ni los apuntes privados de presentación en las descargas de la página.</p>
 <p><em>Fuente: Excel financiero ficticio facilitado para el caso práctico de LALIGA, presentación original de Power BI, anexo técnico y apuntes de análisis económico de la autora. Los gráficos comparativos se han recalculado del Excel para esta adaptación al portfolio.</em></p>
-<p><em>Las figuras y los archivos descargables se conservan en su idioma original.</em></p>
+<p><em>Las capturas de Power BI conservan los datos originales. Los tonos de verde petróleo identifican al club 5 y los de naranja al club 7. Los archivos descargables se mantienen en su formato original.</em></p>
+<hr>
+<p><a href="../../projects-es.html" class="work-link">← Volver a proyectos</a></p>
 
 
 </section>

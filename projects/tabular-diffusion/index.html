@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amalia Huggias Henche">
-<meta name="description" content="Bachelor’s thesis on the mathematics of diffusion models and an empirical replication of TabDDPM for healthcare and financial datasets.">
+<meta name="description" content="I trained TabDDPM on two datasets using a CPU. On Churn2, one local CatBoost run achieved a macro F1 of 0.7449 on real test data.">
 
-<title>Generative Models for Tabular Data – Amalia Huggias Henche</title>
+<title>Synthetic data with TabDDPM – Amalia Huggias Henche</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -174,30 +174,14 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#research-overview" id="toc-research-overview" class="nav-link active" data-scroll-target="#research-overview">Research overview</a></li>
-  <li><a href="#my-contribution" id="toc-my-contribution" class="nav-link" data-scroll-target="#my-contribution">My contribution</a></li>
-  <li><a href="#mathematical-foundations" id="toc-mathematical-foundations" class="nav-link" data-scroll-target="#mathematical-foundations">Mathematical foundations</a>
   <ul class="collapse">
-  <li><a href="#forward-diffusion-from-observations-to-noise" id="toc-forward-diffusion-from-observations-to-noise" class="nav-link" data-scroll-target="#forward-diffusion-from-observations-to-noise">Forward diffusion: from observations to noise</a></li>
-  <li><a href="#reverse-diffusion-learning-to-generate-observations" id="toc-reverse-diffusion-learning-to-generate-observations" class="nav-link" data-scroll-target="#reverse-diffusion-learning-to-generate-observations">Reverse diffusion: learning to generate observations</a></li>
-  </ul></li>
+  <li><a href="#my-contribution" id="toc-my-contribution" class="nav-link active" data-scroll-target="#my-contribution">My contribution</a></li>
+  <li><a href="#mathematical-foundations" id="toc-mathematical-foundations" class="nav-link" data-scroll-target="#mathematical-foundations">Mathematical foundations</a></li>
   <li><a href="#tabddpm-adapting-diffusion-to-tables" id="toc-tabddpm-adapting-diffusion-to-tables" class="nav-link" data-scroll-target="#tabddpm-adapting-diffusion-to-tables">TabDDPM: adapting diffusion to tables</a></li>
   <li><a href="#experimental-design" id="toc-experimental-design" class="nav-link" data-scroll-target="#experimental-design">Experimental design</a></li>
-  <li><a href="#training-behaviour" id="toc-training-behaviour" class="nav-link" data-scroll-target="#training-behaviour">Training behaviour</a>
-  <ul class="collapse">
-  <li><a href="#diabetes-numerical-data" id="toc-diabetes-numerical-data" class="nav-link" data-scroll-target="#diabetes-numerical-data">Diabetes: numerical data</a></li>
-  <li><a href="#churn2-mixed-type-data" id="toc-churn2-mixed-type-data" class="nav-link" data-scroll-target="#churn2-mixed-type-data">Churn2: mixed-type data</a></li>
-  </ul></li>
-  <li><a href="#reference-predictive-results" id="toc-reference-predictive-results" class="nav-link" data-scroll-target="#reference-predictive-results">Reference predictive results</a>
-  <ul class="collapse">
-  <li><a href="#what-the-results-tell-us" id="toc-what-the-results-tell-us" class="nav-link" data-scroll-target="#what-the-results-tell-us">What the results tell us</a></li>
-  <li><a href="#aggregate-utility-and-comparison-with-the-reference-paper" id="toc-aggregate-utility-and-comparison-with-the-reference-paper" class="nav-link" data-scroll-target="#aggregate-utility-and-comparison-with-the-reference-paper">Aggregate utility and comparison with the reference paper</a></li>
-  </ul></li>
-  <li><a href="#local-replication-evidence" id="toc-local-replication-evidence" class="nav-link" data-scroll-target="#local-replication-evidence">Local replication evidence</a>
-  <ul class="collapse">
-  <li><a href="#saved-single-run-catboost-evaluation-churn2" id="toc-saved-single-run-catboost-evaluation-churn2" class="nav-link" data-scroll-target="#saved-single-run-catboost-evaluation-churn2">Saved single-run CatBoost evaluation (Churn2)</a></li>
-  </ul></li>
+  <li><a href="#training-behaviour" id="toc-training-behaviour" class="nav-link" data-scroll-target="#training-behaviour">Training behaviour</a></li>
+  <li><a href="#reference-predictive-results" id="toc-reference-predictive-results" class="nav-link" data-scroll-target="#reference-predictive-results">Reference predictive results</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Local replication evidence</a></li>
   <li><a href="#practical-implications" id="toc-practical-implications" class="nav-link" data-scroll-target="#practical-implications">Practical implications</a></li>
   <li><a href="#limitations-and-future-work" id="toc-limitations-and-future-work" class="nav-link" data-scroll-target="#limitations-and-future-work">Limitations and future work</a></li>
   <li><a href="#reproducibility-and-references" id="toc-reproducibility-and-references" class="nav-link" data-scroll-target="#reproducibility-and-references">Reproducibility and references</a></li>
@@ -209,20 +193,9 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Generative Models for Tabular Data</h1>
-  <div class="quarto-categories">
-    <div class="quarto-category">Deep Learning</div>
-    <div class="quarto-category">Statistics</div>
-    <div class="quarto-category">Generative AI</div>
-    <div class="quarto-category">Python</div>
-  </div>
-  </div>
-
-<div>
-  <div class="description">
-    Bachelor’s thesis on the mathematics of diffusion models and an empirical replication of TabDDPM for healthcare and financial datasets.
-  </div>
+<h1 class="title">Synthetic data with TabDDPM</h1>
 </div>
+
 
 
 <div class="quarto-title-meta">
@@ -246,32 +219,25 @@ window.Quarto = {
 <div class="language-switch" role="navigation" aria-label="Language / Idioma">
 <p><span class="language-current" lang="en">EN</span> / <a href="../../projects/tabular-diffusion/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
 </div>
-<p><strong>Bachelor’s thesis in Mathematics · University of Seville · 2026</strong><br>
-Supervisor: Prof.&nbsp;Miguel Ángel Gutiérrez Naranjo</p>
-<p><a href="thesis.pdf" class="btn btn-primary">Download full thesis (PDF, Spanish)</a></p>
-<section id="research-overview" class="level2">
-<h2 class="anchored" data-anchor-id="research-overview">Research overview</h2>
-<p>Can synthetic tabular data be used to train predictive models that perform similarly to models trained on real observations? This thesis explores that question from two complementary perspectives: the mathematical foundations of probabilistic diffusion and an empirical replication of TabDDPM, a diffusion architecture designed for heterogeneous tables.</p>
-<p>Unlike images, tables combine variables with different scales, distributions and measurement types. A model must generate valid values for each feature while retaining useful relationships across features. This is especially relevant to healthcare and financial analytics, where access to sensitive observations may be restricted and minority classes may be poorly represented.</p>
-<div class="expertise-grid">
-<section id="reference-predictive-utility" class="level3 expertise-card">
-<h3 class="anchored" data-anchor-id="reference-predictive-utility">98.04% reference predictive utility</h3>
-<p>Aggregate score calculated in the thesis from the reference multi-seed macro F1 results. Not classification accuracy or an independently verified local multi-seed score.</p>
-</section>
-<section id="benchmark-datasets" class="level3 expertise-card">
-<h3 class="anchored" data-anchor-id="benchmark-datasets">2 benchmark datasets</h3>
-<p>Diabetes and Churn2, representing numerical and mixed-type tabular data respectively.</p>
-</section>
-<section id="synthetic-records" class="level3 expertise-card">
-<h3 class="anchored" data-anchor-id="synthetic-records">26,500 synthetic records</h3>
-<p>500 clinical records and 26,000 customer records generated in the replication experiments.</p>
-</section>
-<section id="training-iterations" class="level3 expertise-card">
-<h3 class="anchored" data-anchor-id="training-iterations">30,000 training iterations</h3>
-<p>Per dataset, using the reference implementation on CPU.</p>
-</section>
+<p><span class="work-tag">Mathematics thesis · Python</span></p>
+<p><span class="work-question">How well does a model trained on synthetic data perform on real observations?</span></p>
+<p>For my Mathematics thesis at the University of Seville I studied diffusion on numerical and mixed tables. I trained the generator and evaluated a classifier on real test data. On Churn2, <strong>one local CatBoost run achieved a macro F1 of 0.7449</strong>. The authors’ reference mean is 0.7548.</p>
+<div class="work-facts">
+<div class="work-fact">
+<p><strong>2</strong></p>
+<p>datasets</p>
 </div>
-</section>
+<div class="work-fact">
+<p><strong>26,500</strong></p>
+<p>synthetic records</p>
+</div>
+<div class="work-fact">
+<p><strong>30,000</strong></p>
+<p>iterations per dataset</p>
+</div>
+</div>
+<p>University of Seville · 2026 · Supervisor, Miguel Ángel Gutiérrez Naranjo</p>
+<p><a href="#results" class="btn btn-primary home-action">See results ↓</a> <a href="thesis.pdf" class="btn btn-outline-primary home-action">Thesis · PDF</a></p>
 <section id="my-contribution" class="level2">
 <h2 class="anchored" data-anchor-id="my-contribution">My contribution</h2>
 <p>I studied the mathematical construction of denoising diffusion probabilistic models (DDPMs), including their transition distributions, variational objective and reverse sampling procedure. I then investigated how TabDDPM adapts these ideas to mixed numerical and categorical features, and carried out an independent replication using the authors’ reference implementation. The contribution is mathematical analysis, CPU-based training and sampling, and interpretation of evaluation results, rather than the invention of a new diffusion architecture. The archived training logs and one local CatBoost evaluation provide direct evidence of execution. A later archive audit identified the multi-seed tables as unchanged upstream reference files; these are distinguished from local outputs below.</p>
@@ -523,8 +489,8 @@ d=\frac{1}{5}\sum_{j=1}^5|F_{1,j}^{\mathrm{real}}-F_{1,j}^{\mathrm{synthetic}}|,
 <p>The thesis compares the synthetic-trained CatBoost results with the rounded paper values (0.740 and 0.755). Since the archived multi-seed files are unchanged upstream reference outputs, this comparison cannot independently validate the local replication. A separate local output is available for Churn2, as documented next.</p>
 </section>
 </section>
-<section id="local-replication-evidence" class="level2">
-<h2 class="anchored" data-anchor-id="local-replication-evidence">Local replication evidence</h2>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Local replication evidence</h2>
 <p>The archived Git working tree identifies the official TabDDPM repository at commit <code>b476257dd460b778ba09eb97f7a51d6490fa17f8</code>. Comparison with that commit identifies three modified tracked files: the two experimental configurations and <code>tab_ddpm/utils.py</code>. The latter adds a conversion of slice indices to integer tensors in <code>sliced_logsumexp</code>. Both configurations select CPU execution; the Churn2 output directory was named <code>exp/gbsg/ddpm_cb_best</code>, but the configuration and dataset metadata explicitly identify Churn2. Both local training logs contain 300 checkpoints, recorded every 100 iterations, and match the original plotting scripts at their 500-step checkpoints.</p>
 <table class="caption-top table">
 <colgroup>
@@ -624,6 +590,8 @@ d=\frac{1}{5}\sum_{j=1}^5|F_{1,j}^{\mathrm{real}}-F_{1,j}^{\mathrm{synthetic}}|,
 <li>Kotelnikov, A., Baranchuk, D., Rubachev, I. &amp; Babenko, A. (2023). <em>TabDDPM: Modelling Tabular Data with Diffusion Models</em>. ICML.</li>
 <li>Tanwar, M. et al.&nbsp;(2025). <em>AI-Driven Synthetic Data for Better Lung Cancer Prediction with TabDDPM and CTGAN</em>. ICAAIC. DOI: 10.1109/ICAAIC64647.2025.11330602.</li>
 </ul>
+<hr>
+<p><a href="../../projects.html" class="work-link">← Back to projects</a></p>
 
 
 </section>

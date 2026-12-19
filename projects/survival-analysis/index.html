@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amalia Huggias Henche">
-<meta name="description" content="Time-to-event modelling with Kaplan–Meier curves, censoring, Greenwood uncertainty, log-rank inference and restricted mean survival.">
+<meta name="description" content="In this historical AZT and placebo exercise, estimated survival differed by 40.28 percentage points at one year. Fewer people at risk make later estimates less precise.">
 
-<title>Survival Analysis: Comparing Treatment Outcomes – Amalia Huggias Henche</title>
+<title>Survival with incomplete follow-up – Amalia Huggias Henche</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -209,21 +209,10 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary">Executive summary</a></li>
-  <li><a href="#data-preparation-and-administrative-censoring" id="toc-data-preparation-and-administrative-censoring" class="nav-link" data-scroll-target="#data-preparation-and-administrative-censoring">Data preparation and administrative censoring</a></li>
-  <li><a href="#statistical-methodology" id="toc-statistical-methodology" class="nav-link" data-scroll-target="#statistical-methodology">Statistical methodology</a>
   <ul class="collapse">
-  <li><a href="#actuarial-life-table" id="toc-actuarial-life-table" class="nav-link" data-scroll-target="#actuarial-life-table">Actuarial life table</a></li>
-  <li><a href="#kaplanmeier-estimator" id="toc-kaplanmeier-estimator" class="nav-link" data-scroll-target="#kaplanmeier-estimator">Kaplan–Meier estimator</a></li>
-  <li><a href="#quantifying-uncertainty" id="toc-quantifying-uncertainty" class="nav-link" data-scroll-target="#quantifying-uncertainty">Quantifying uncertainty</a></li>
-  </ul></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
-  <ul class="collapse">
-  <li><a href="#overall-survival" id="toc-overall-survival" class="nav-link" data-scroll-target="#overall-survival">Overall survival</a></li>
-  <li><a href="#comparison-by-treatment" id="toc-comparison-by-treatment" class="nav-link" data-scroll-target="#comparison-by-treatment">Comparison by treatment</a></li>
-  <li><a href="#log-rank-inference" id="toc-log-rank-inference" class="nav-link" data-scroll-target="#log-rank-inference">Log-rank inference</a></li>
-  </ul></li>
+  <li><a href="#data-preparation-and-administrative-censoring" id="toc-data-preparation-and-administrative-censoring" class="nav-link active" data-scroll-target="#data-preparation-and-administrative-censoring">Data preparation and administrative censoring</a></li>
+  <li><a href="#statistical-methodology" id="toc-statistical-methodology" class="nav-link" data-scroll-target="#statistical-methodology">Statistical methodology</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
   <li><a href="#portfolio-extension-restricted-mean-survival-time" id="toc-portfolio-extension-restricted-mean-survival-time" class="nav-link" data-scroll-target="#portfolio-extension-restricted-mean-survival-time">Portfolio extension: restricted mean survival time</a></li>
   <li><a href="#applications-to-insurance-and-risk-analytics" id="toc-applications-to-insurance-and-risk-analytics" class="nav-link" data-scroll-target="#applications-to-insurance-and-risk-analytics">Applications to insurance and risk analytics</a></li>
   <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and limitations</a></li>
@@ -236,20 +225,9 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Survival Analysis: Comparing Treatment Outcomes</h1>
-  <div class="quarto-categories">
-    <div class="quarto-category">Statistics</div>
-    <div class="quarto-category">R</div>
-    <div class="quarto-category">Survival Analysis</div>
-    <div class="quarto-category">Healthcare</div>
-  </div>
-  </div>
-
-<div>
-  <div class="description">
-    Time-to-event modelling with Kaplan–Meier curves, censoring, Greenwood uncertainty, log-rank inference and restricted mean survival.
-  </div>
+<h1 class="title">Survival with incomplete follow-up</h1>
 </div>
+
 
 
 <div class="quarto-title-meta">
@@ -273,41 +251,24 @@ window.Quarto = {
 <div class="language-switch" role="navigation" aria-label="Language / Idioma">
 <p><span class="language-current" lang="en">EN</span> / <a href="../../projects/survival-analysis/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
 </div>
-<section id="executive-summary" class="level2">
-<h2 class="anchored" data-anchor-id="executive-summary">Executive summary</h2>
-<p>How can we compare time to an event when not everyone experiences it during the observation period? This historical academic case study uses an AZT versus placebo trial to illustrate non-parametric survival analysis, a methodology also relevant to insurance, credit risk and customer retention.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Key result</th>
-<th style="text-align: right;">Estimate</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Participants</td>
-<td style="text-align: right;">32 (16 per group)</td>
-</tr>
-<tr class="even">
-<td>Observed deaths / right-censored observations</td>
-<td style="text-align: right;">15 / 17</td>
-</tr>
-<tr class="odd">
-<td>AZT survival at 12 months</td>
-<td style="text-align: right;">77.78%</td>
-</tr>
-<tr class="even">
-<td>Placebo survival at 12 months</td>
-<td style="text-align: right;">37.50%</td>
-</tr>
-<tr class="odd">
-<td>Log-rank p-value</td>
-<td style="text-align: right;">0.0201</td>
-</tr>
-</tbody>
-</table>
-<p>At one year, estimated survival differs by 40.28 percentage points. The log-rank test provides evidence of different survival curves in this historical sample. However, the small risk sets towards the end of follow-up make late estimates uncertain. This is a statistical case study, not a recommendation about current HIV treatment.</p>
-</section>
+<p><span class="work-tag">Applied statistics · R</span></p>
+<p><span class="work-question">How can we compare two groups when follow-up times differ?</span></p>
+<p>At 12 months, Kaplan–Meier survival estimates were <strong>77.78% for AZT and 37.50% for placebo</strong>. Interpreting this difference requires separating observed deaths from participants whose follow-up ended before an event was recorded. This historical exercise illustrates statistical methods.</p>
+<div class="work-facts">
+<div class="work-fact">
+<p><strong>32</strong></p>
+<p>participants</p>
+</div>
+<div class="work-fact">
+<p><strong>15</strong></p>
+<p>observed events</p>
+</div>
+<div class="work-fact">
+<p><strong>17</strong></p>
+<p>censored observations</p>
+</div>
+</div>
+<p><a href="#results" class="btn btn-primary home-action">See results ↓</a> <a href="reproduce-survival.R" class="btn btn-outline-primary home-action">R script</a></p>
 <section id="data-preparation-and-administrative-censoring" class="level2">
 <h2 class="anchored" data-anchor-id="data-preparation-and-administrative-censoring">Data preparation and administrative censoring</h2>
 <p>The supplied coursework describes 32 patients randomly allocated to AZT or placebo, recruited between February 1987 and September 1988. The analysis fixes February 1989 as the administrative end date. Nine recorded last observations extend beyond that date; all nine are censored at the cutoff, including three originally recorded as deaths after it. The patient censored earlier retains that status.</p>
@@ -583,6 +544,52 @@ window.Quarto = {
 </tbody>
 </table>
 <p>Within the first year, the estimated average time alive is approximately 3.24 months longer for the AZT group. This is a restricted, descriptive comparison, not a difference in overall life expectancy. No confidence interval or hypothesis test for RMST has been calculated in this extension.</p>
+<section id="how-sensitive-is-the-comparison-to-the-time-horizon" class="level3">
+<h3 class="anchored" data-anchor-id="how-sensitive-is-the-comparison-to-the-time-horizon">How sensitive is the comparison to the time horizon?</h3>
+<p>I integrated each Kaplan–Meier curve up to three cutoffs. All durations are in months. Differences use unrounded estimates.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Horizon</th>
+<th style="text-align: right;">AZT</th>
+<th style="text-align: right;">Placebo</th>
+<th style="text-align: right;">Difference</th>
+<th style="text-align: right;">At risk at cutoff (AZT / placebo)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5.75</td>
+<td style="text-align: right;">4.81</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">13 / 11</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">10.81</td>
+<td style="text-align: right;">7.56</td>
+<td style="text-align: right;">3.24</td>
+<td style="text-align: right;">8 / 4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">15.47</td>
+<td style="text-align: right;">9.44</td>
+<td style="text-align: right;">6.03</td>
+<td style="text-align: right;">6 / 2</td>
+</tr>
+</tbody>
+</table>
+<p>Only two placebo participants remain at risk at month 18. I retain 12 months as the primary horizon. The cumulative difference grows because the area between the curves accumulates over a longer interval. This alone does not establish an increasing treatment effect.</p>
+</section>
 </section>
 <section id="applications-to-insurance-and-risk-analytics" class="level2">
 <h2 class="anchored" data-anchor-id="applications-to-insurance-and-risk-analytics">Applications to insurance and risk analytics</h2>
@@ -600,9 +607,12 @@ window.Quarto = {
 </section>
 <section id="reproducibility" class="level2">
 <h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
+<p><strong>Running the script.</strong> Save the CSV and the R file together and run <code>Rscript reproduce-survival.R</code> there. Check the risk sets month by month, then compare the curves, life table and restricted means. The plot is saved as <code>survival-comparison.pdf</code>.</p>
 <p><a href="risk-set-counts.csv">Download aggregate analysis data</a> · <a href="reproduce-survival.R">Download R script</a></p>
-<p>The aggregate file records the number at risk, deaths and censorings by treatment and observed follow-up month, reconstructed from the original coursework table after administrative censoring. It contains no patient identifiers or original entry and exit dates. The script calculates Kaplan–Meier estimates, Greenwood intervals, the actuarial life table, log-rank test and 12-month RMST using base R. Run it from the directory containing the CSV. The figures and numeric results on this page were independently recalculated in Python from the same counts; the R script has not been executed in the available environment.</p>
+<p>The aggregate file records the number at risk, deaths and censorings by treatment and observed follow-up month, reconstructed from the original coursework table after administrative censoring. It contains no patient identifiers or original entry and exit dates. The script calculates Kaplan–Meier estimates, Greenwood intervals, the actuarial life table, log-rank test and RMST at 6, 12 and 18 months using base R. Run it from the directory containing the CSV. The figures and numeric results on this page were independently recalculated in Python from the same counts; the R script has not been executed in the available environment.</p>
 <p><em>Source: Amalia Huggias Henche, MSc Applied Statistics coursework, University of Granada, 6 December 2026. Historical clinical exercise, with no external trial identifier supplied in the report. The RMST calculation, aggregate reproducibility materials and updated graphics are later portfolio extensions.</em></p>
+<hr>
+<p><a href="../../projects.html" class="work-link">← Back to projects</a></p>
 
 
 </section>
