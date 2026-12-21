@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amalia Huggias Henche">
-<meta name="description" content="F9 had the highest delay rate, but EV accounted for many more late arrivals. I also compared how quickly Python libraries produced the same indicators.">
+<meta name="description" content="A performance comparison of Pandas and Polars using arrival delay data from 336,776 flights scheduled to depart from New York in 2013.">
 
 <title>Flight delays with Pandas and Polars – Amalia Huggias Henche</title>
 <style>
@@ -181,12 +181,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#data-preparation-and-indicators" id="toc-data-preparation-and-indicators" class="nav-link active" data-scroll-target="#data-preparation-and-indicators">Data preparation and indicators</a></li>
-  <li><a href="#portfolio-extension-how-do-the-9430-incomplete-records-affect-the-result" id="toc-portfolio-extension-how-do-the-9430-incomplete-records-affect-the-result" class="nav-link" data-scroll-target="#portfolio-extension-how-do-the-9430-incomplete-records-affect-the-result">Portfolio extension · How do the 9,430 incomplete records affect the result?</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Operational findings</a></li>
-  <li><a href="#benchmark" id="toc-benchmark" class="nav-link" data-scroll-target="#benchmark">Benchmark</a></li>
+  <li><a href="#preparing-the-data" id="toc-preparing-the-data" class="nav-link active" data-scroll-target="#preparing-the-data">Preparing the data</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Arrival delays by airline</a></li>
+  <li><a href="#benchmark" id="toc-benchmark" class="nav-link" data-scroll-target="#benchmark">Pandas and Polars performance</a></li>
   <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and limitations</a></li>
-  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  <li><a href="#reproducing-the-analysis" id="toc-reproducing-the-analysis" class="nav-link" data-scroll-target="#reproducing-the-analysis">Reproducing the analysis</a></li>
   </ul>
 </nav>
     </div>
@@ -221,9 +220,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="language-switch" role="navigation" aria-label="Language / Idioma">
 <p><span class="language-current" lang="en">EN</span> / <a href="../../projects/flight-data-polars/index-es.html" class="language-other" lang="es" hreflang="es">ES</a></p>
 </div>
-<p><span class="work-tag">Data analysis · Python</span></p>
-<p><span class="work-question">Which carrier should an operations team prioritise to reduce the number of delays?</span></p>
-<p>Among flights leaving New York in 2013, <strong>F9 had the highest delay rate</strong> (37.30%). EV had a lower rate (31.36%) but many more flights. I compared rates and volumes, then timed the same calculations in Pandas and Polars.</p>
+<p><span class="work-tag">Data analysis · Python and R</span></p>
+<p><span class="work-question">Which Python library takes less time to analyse 336,776 flights?</span></p>
+<p>To compare the performance of <strong>Pandas and Polars</strong>, I analysed arrival delays for 336,776 flights scheduled to depart from New York in 2013. For each airline, I used both libraries to calculate the share of flights that arrived more than 15 minutes late, the mean arrival delay and its standard deviation.</p>
+<p>I developed the project in <strong>RStudio</strong>. I used R to prepare and export the data from <code>nycflights13</code>, then ran the same data cleaning and aggregation steps in Python with both libraries. After checking that the results were equivalent, I compared execution times for Pandas and the two Polars execution modes, <em>eager</em> and <em>lazy</em>.</p>
 <div class="work-facts">
 <div class="work-fact">
 <p><strong>336,776</strong></p>
@@ -238,10 +238,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>over 15 min late among recorded arrivals</p>
 </div>
 </div>
-<p><a href="#results" class="btn btn-primary home-action">See results ↓</a> <a href="analysis.py" class="btn btn-outline-primary home-action">Python script</a></p>
-<section id="data-preparation-and-indicators" class="level2">
-<h2 class="anchored" data-anchor-id="data-preparation-and-indicators">Data preparation and indicators</h2>
-<p>Only the carrier and arrival delay (minutes) are required. Of 336,776 rows, 9,430 have missing arrival delays (2.80%); the analysis retains 327,346. Missing delay does not mean zero delay and may be related to cancelled or diverted flights. A delayed flight is defined here as arriving more than 15 minutes late. There are 77,630 such flights, 23.71% of flights with known arrival delay. Grouped indicators are count, mean, standard deviation and delay share.</p>
+<p><a href="#benchmark" class="btn btn-primary home-action">Compare timings ↓</a> <a href="analysis.py" class="btn btn-outline-primary home-action">Python script</a></p>
+<section id="preparing-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="preparing-the-data">Preparing the data</h2>
+<p>I selected two columns from <code>nycflights13</code>, the airline code (<code>carrier</code>) and the difference in minutes between actual and scheduled arrival times (<code>arr_delay</code>). A negative value means the flight arrived early. I counted a flight as delayed if it arrived more than 15 minutes late. A flight arriving exactly 15 minutes late fell outside this definition.</p>
+<section id="how-did-the-9430-missing-values-affect-the-results" class="level3">
+<h3 class="anchored" data-anchor-id="how-did-the-9430-missing-values-affect-the-results">How did the 9,430 missing values affect the results?</h3>
+<p>Of the 336,776 flights, 327,346 had recorded arrival delays (<strong>97.20%</strong>). Of these, 77,630 arrived more than 15 minutes late. I compared three calculations to see how missing data affected the percentage.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th style="text-align: right;">Calculation</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Delays among recorded arrivals</td>
+<td style="text-align: right;">77,630 / 327,346</td>
+<td style="text-align: right;"><strong>23.71%</strong></td>
+</tr>
+<tr class="even">
+<td>Confirmed delays across all scheduled flights</td>
+<td style="text-align: right;">77,630 / 336,776</td>
+<td style="text-align: right;">23.05%</td>
+</tr>
+<tr class="odd">
+<td>Delays or missing arrival data across all scheduled flights</td>
+<td style="text-align: right;">87,060 / 336,776</td>
+<td style="text-align: right;">25.85%</td>
+</tr>
+</tbody>
+</table>
+<p>I used <strong>23.71%</strong> as the reference rate when comparing airlines. The second calculation keeps the same number of confirmed delays but increases the denominator, bringing the rate down to 23.05%.</p>
+<p>In the third calculation, I counted all 9,430 missing records as potential disruptions. The difference of <strong>2.80 percentage points</strong> from the second calculation reflects the share of missing records. The 25.85% figure combines two distinct outcomes. Identifying cancellations and diversions would require separate data on those events.</p>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Arrival delays by airline</h2>
+<section id="what-did-i-measure-and-how" class="level3">
+<h3 class="anchored" data-anchor-id="what-did-i-measure-and-how">What did I measure and how?</h3>
+<p>I grouped flights with recorded arrival times by airline and calculated four measures.</p>
+<ul>
+<li><strong>Flight volume.</strong> I counted recorded arrivals for each airline. This count provides the denominator for its delay rate.</li>
+<li><strong>Frequency.</strong> I divided the number of arrivals more than 15 minutes late by the airline’s flight volume and multiplied by 100.</li>
+<li><strong>Mean arrival delay.</strong> I averaged the difference in minutes between actual and scheduled arrival times across all recorded arrivals, including those on time. Early arrivals can offset late ones.</li>
+<li><strong>Variability.</strong> I calculated the sample standard deviation (SD) of those differences. A higher SD indicates a wider spread around the mean.</li>
+</ul>
+<p>This excerpt shows how I calculated the measures in both Polars execution modes.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> summarize(frame):</span>
@@ -255,30 +305,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                 (<span class="dv">100</span><span class="op">*</span>pl.col(<span class="st">"late"</span>).mean()).alias(<span class="st">"late_pct"</span>))</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>            .sort(<span class="st">"carrier"</span>))</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>eager <span class="op">=</span> summarize(pl.read_csv(<span class="st">"flights.csv"</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>eager <span class="op">=</span> summarize(pl.read_csv(<span class="st">"flights.csv"</span>, columns<span class="op">=</span>[<span class="st">"carrier"</span>, <span class="st">"arr_delay"</span>]))</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>lazy <span class="op">=</span> summarize(pl.scan_csv(<span class="st">"flights.csv"</span>)).collect()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="portfolio-extension-how-do-the-9430-incomplete-records-affect-the-result" class="level2">
-<h2 class="anchored" data-anchor-id="portfolio-extension-how-do-the-9430-incomplete-records-affect-the-result">Portfolio extension · How do the 9,430 incomplete records affect the result?</h2>
-<p>For arrivals more than 15 minutes late, I retain <strong>23.71%</strong> among flights with recorded arrival delays. For an operations dashboard I would also report data coverage (97.20%).</p>
-<p>Confirmed delays account for <strong>23.05%</strong> of all 336,776 rows. Counting every missing arrival delay as an incident in a sensitivity scenario raises that indicator to <strong>25.85%</strong>. This second scenario combines delays and missing records. I would examine cancellations and diversions separately before comparing carriers.</p>
-</section>
-<section id="results" class="level2">
-<h2 class="anchored" data-anchor-id="results">Operational findings</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="carrier-delay-share.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Delay share by carrier (original reported aggregates)."><img src="carrier-delay-share.png" class="img-fluid figure-img" width="760" alt="Delay share by carrier (original reported aggregates)."></a></p>
-<figcaption>Delay share by carrier (original reported aggregates).</figcaption>
-</figure>
-</div>
+<section id="how-did-the-airlines-compare" class="level3">
+<h3 class="anchored" data-anchor-id="how-did-the-airlines-compare">How did the airlines compare?</h3>
+<p>For <strong>9 of the 16 airlines</strong>, the delay rate exceeded the overall rate of 23.71%. The dashed line marks this reference rate, which gives each flight equal weight. F9 and EV appear in orange to illustrate how flight volume affects the interpretation of delay rates.</p>
+<p><a href="delays-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="delays-en.svg" class="img-fluid" alt="F9 had the highest delay rate at 37.30%. EV ranked fourth at 31.36%. HA had the lowest rate at 12.57%." width="760"></a></p>
+<p>The table adds flight counts, mean arrival delays and standard deviations for each airline.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Carrier</th>
-<th style="text-align: right;">Valid flights</th>
-<th style="text-align: right;">Mean delay (min)</th>
+<th>Airline</th>
+<th style="text-align: right;">Recorded arrivals</th>
+<th style="text-align: right;">Mean (min)</th>
 <th style="text-align: right;">SD (min)</th>
-<th style="text-align: right;">Late share</th>
+<th style="text-align: right;">Over 15 min late</th>
 </tr>
 </thead>
 <tbody>
@@ -396,61 +445,86 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>F9 has the largest delay share and mean delay, while AS and HA arrive early on average. However HA has the highest delay standard deviation (75.13 minutes), and OO has just 29 valid flights. The sample sizes and variability differ greatly. A manager prioritizing disruption volume should consider EV, which has a far greater flight volume than F9; multiplying delay shares by volumes gives a different picture from ranking by rates alone. These are descriptive comparisons, not evidence that the carrier causes the delay. Route mix, weather, airport and departure time may confound them.</p>
-<p>For a practical prioritization, the rounded figures imply about 16,030 late arrivals for EV (51,108 × 31.36%) versus about 254 for F9 (681 × 37.30%). The latter has a worse rate, while the former represents a much larger number of disruptions. An operations team would therefore choose a different priority depending on whether its goal is reducing the rate or the total number of delays. These counts are approximations from rounded percentages.</p>
+<p><strong>Frequency and average delay.</strong> F9 recorded both the highest delay rate (37.30%) and the longest mean delay (21.92 minutes). YV and EV had almost identical rates, just 0.07 percentage points apart, although EV recorded nearly 94 times as many flights.</p>
+<p><strong>Mean and variability.</strong> HA flights arrived 6.92 minutes early on average. Yet HA had the highest standard deviation (75.13 minutes), more than twice that of AS (36.48 minutes). Both airlines arrived early on average, but AS had more consistent arrival times.</p>
+<p><strong>Sample size.</strong> OO had just 29 recorded arrivals. At that volume, changing a single flight from on time to delayed would shift its rate by 3.45 percentage points. A handful of flights could substantially change its ranking.</p>
+</section>
+<section id="which-airline-should-take-priority" class="level3">
+<h3 class="anchored" data-anchor-id="which-airline-should-take-priority">Which airline should take priority?</h3>
+<ul>
+<li><strong>To reduce the share of delayed flights within an airline</strong>, I would start with F9. Its rate exceeded the overall rate by 13.59 percentage points.</li>
+<li><strong>To reduce the total number of delays</strong>, I would investigate EV first. Multiplying flight counts by the rounded rates gives approximately 16,030 delays for EV and 254 for F9. At the same flight volumes, a one-percentage-point reduction would translate into about 511 fewer delays for EV and 7 for F9.</li>
+<li><strong>To assess arrival consistency</strong>, I would examine the distribution of HA’s arrival times. Its high standard deviation could reflect a few extreme delays or a wider spread across many flights.</li>
+</ul>
+</section>
 </section>
 <section id="benchmark" class="level2">
-<h2 class="anchored" data-anchor-id="benchmark">Benchmark</h2>
-<p>The coursework compared identical column selection and aggregation in Pandas and Polars, verified output equivalence with <code>assert_frame_equal</code>, and timed five repetitions per method using median elapsed time. Lazy evaluation builds an optimized query before execution, allowing projection and filter pushdown.</p>
+<h2 class="anchored" data-anchor-id="benchmark">Pandas and Polars performance</h2>
+<section id="how-did-i-measure-execution-time" class="level3">
+<h3 class="anchored" data-anchor-id="how-did-i-measure-execution-time">How did I measure execution time?</h3>
+<p>I measured the time required to read the CSV, select the two columns, remove missing values, calculate the measures and sort the results by airline. The benchmark excluded the initial export from R.</p>
+<p>In <em>eager</em> mode, Polars performs each operation as it is requested. In <em>lazy</em> mode, it builds a query plan that it can optimise before running it with <code>collect()</code>. The timings included this execution step.</p>
+<p>Before timing the queries, I used <code>assert_frame_equal</code> to check that all three methods produced equivalent results within the specified numerical tolerance. I ran each method five times and took the <strong>median</strong>, the middle value of the five ordered times, to limit the influence of an unusually slow or fast run.</p>
+</section>
+<section id="benchmark-results" class="level3">
+<h3 class="anchored" data-anchor-id="benchmark-results">Benchmark results</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Implementation</th>
-<th style="text-align: right;">Median seconds</th>
-<th style="text-align: right;">Speed-up vs.&nbsp;Pandas</th>
+<th>Method</th>
+<th style="text-align: right;">Median (ms)</th>
+<th style="text-align: right;">Speedup over Pandas</th>
+<th style="text-align: right;">Time saved</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Pandas</td>
-<td style="text-align: right;">0.2010</td>
+<td style="text-align: right;">201.0</td>
 <td style="text-align: right;">1.00×</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr class="even">
-<td>Polars eager</td>
-<td style="text-align: right;">0.0345</td>
+<td>Polars <em>eager</em></td>
+<td style="text-align: right;">34.5</td>
 <td style="text-align: right;">5.83×</td>
+<td style="text-align: right;">82.8%</td>
 </tr>
 <tr class="odd">
-<td>Polars lazy</td>
-<td style="text-align: right;">0.0218</td>
-<td style="text-align: right;">9.21×</td>
+<td>Polars <em>lazy</em></td>
+<td style="text-align: right;">21.8</td>
+<td style="text-align: right;">9.22×</td>
+<td style="text-align: right;">89.2%</td>
 </tr>
 </tbody>
 </table>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="benchmark.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Reported median benchmark timings."><img src="benchmark.png" class="img-fluid figure-img" width="620" alt="Reported median benchmark timings."></a></p>
-<figcaption>Reported median benchmark timings.</figcaption>
-</figure>
-</div>
+<p><a href="times-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="times-en.svg" class="img-fluid" alt="Median execution time fell from 201 milliseconds with Pandas to 34.5 with Polars eager and 21.8 with Polars lazy." width="760"></a></p>
+<p>I calculated speedup by dividing the Pandas median by each method’s median. Both speedups and percentage savings use the rounded medians in the table.</p>
+</section>
+<section id="what-do-the-differences-mean" class="level3">
+<h3 class="anchored" data-anchor-id="what-do-the-differences-mean">What do the differences mean?</h3>
+<p>The largest saving came from switching from Pandas to Polars <em>eager</em>, which cut execution time by <strong>166.5 ms per query</strong>. Switching to <em>lazy</em> saved another <strong>12.7 ms</strong>, a 36.8% reduction relative to <em>eager</em>. The benchmark measured total query time, so it cannot isolate the effect of any particular optimisation.</p>
+<p>For a single query, all three methods took around two tenths of a second or less. The savings can add up when a query runs repeatedly. For example, if the timings held across 1,000 consecutive runs, Polars <em>lazy</em> would save about <strong>three minutes</strong> compared with Pandas. This is a projection based on the medians.</p>
+</section>
 </section>
 <section id="conclusions-and-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="conclusions-and-limitations">Conclusions and limitations</h2>
-<p>The two operational indicators distinguish frequent delays from average delay severity. Carrier comparisons should be stratified by route and operating conditions before drawing performance conclusions; missing arrival outcomes should also be investigated. On the original machine and task, Polars lazy achieved the fastest median time while maintaining equivalent results. This is evidence for this workload, not a universal speed guarantee. A production benchmark should record versions, hardware, cache state and memory use, and test larger files and alternative formats.</p>
+<p>F9 stood out for its delay rate and EV for the number of flights affected. Explaining the differences between airlines would require comparing flights on similar routes, at similar airports and times, and in similar weather. It would also be useful to check whether missing arrival data affected some airlines more than others.</p>
+<p>Polars <em>lazy</em> recorded the shortest median time for this query. Before choosing a library for another project, I would repeat the benchmark on the target hardware with representative files and measure memory use as well.</p>
 </section>
-<section id="reproducibility" class="level2">
-<h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
-<p>Dataset: <a href="https://cran.r-project.org/package=nycflights13">nycflights13</a>. In R, <code>write.csv(nycflights13::flights, "flights.csv", row.names=FALSE, na="")</code> creates the source file for the Python workflow. <a href="analysis.py">Reproduction script</a> contains the same metrics and benchmark structure. It is not executed during website generation; the timings on this page are from the original report.</p>
-<section id="execution-guide" class="level3">
-<h3 class="anchored" data-anchor-id="execution-guide">Execution guide</h3>
-<p>Run <code>Rscript export-flights.R</code> followed by <code>python analysis.py</code> in the same folder. The extended R script prints carrier counts before exporting the CSV. Check the valid flight and delay totals across languages before comparing Python timings.</p>
-<p><a href="export-flights.R">Data export script (R)</a> · <a href="reproduction.txt">Environment and execution instructions</a>. The benchmark should be rerun on the reader’s machine rather than treating historical timings as guaranteed performance.</p>
+<section id="reproducing-the-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="reproducing-the-analysis">Reproducing the analysis</h2>
+<p>I used data from <a href="https://cran.r-project.org/package=nycflights13">nycflights13</a>. The reported timings come from the original experiment. Rendering the website does not rerun the benchmark.</p>
+<ol type="1">
+<li>Run <code>Rscript export-flights.R</code> to check the airline counts and generate <code>flights.csv</code>.</li>
+<li>Run <code>python analysis.py</code> in the same folder to verify the results and measure execution times on your machine.</li>
+<li>Check that the R and Python totals agree before interpreting the timings.</li>
+</ol>
+<p><a href="export-flights.R">Data export in R</a> · <a href="analysis.py">Python analysis</a> · <a href="reproduction.txt">Environment and instructions</a></p>
 <hr>
 <p><a href="../../projects.html" class="work-link">← Back to projects</a></p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

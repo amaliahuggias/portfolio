@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="576" viewBox="0 0 760 576" font-family="Arial, sans-serif" fill="#24393d"><title>Arrivals more than 15 minutes late</title><rect width="100%" height="100%" fill="white"/>
+<text x="10" y="26" text-anchor="start" font-size="21" font-weight="700">Arrivals more than 15 minutes late</text>
+<text x="415.65000000000003" y="58" text-anchor="middle" font-size="17" font-weight="700">Overall · 23.71%</text>
+<path d="M60 69V540" stroke="#dce6e6"/>
+<text x="60" y="564" text-anchor="middle" font-size="16" font-weight="400">0%</text>
+<path d="M210 69V540" stroke="#dce6e6"/>
+<text x="210" y="564" text-anchor="middle" font-size="16" font-weight="400">10%</text>
+<path d="M360 69V540" stroke="#dce6e6"/>
+<text x="360" y="564" text-anchor="middle" font-size="16" font-weight="400">20%</text>
+<path d="M510 69V540" stroke="#dce6e6"/>
+<text x="510" y="564" text-anchor="middle" font-size="16" font-weight="400">30%</text>
+<path d="M660 69V540" stroke="#dce6e6"/>
+<text x="660" y="564" text-anchor="middle" font-size="16" font-weight="400">40%</text>
+<text x="47" y="88.0" text-anchor="end" font-size="17" font-weight="700">F9</text>
+<rect x="60" y="73.0" width="559.5" height="18" fill="#b9602a"/>
+<text x="684" y="88.0" text-anchor="start" font-size="16" font-weight="600">37.30%</text>
+<text x="47" y="117.6" text-anchor="end" font-size="17" font-weight="400">FL</text>
+<rect x="60" y="102.6" width="503.09999999999997" height="18" fill="#155b68"/>
+<text x="684" y="117.6" text-anchor="start" font-size="16" font-weight="600">33.54%</text>
+<text x="47" y="147.2" text-anchor="end" font-size="17" font-weight="400">YV</text>
+<rect x="60" y="132.2" width="471.45" height="18" fill="#155b68"/>
+<text x="684" y="147.2" text-anchor="start" font-size="16" font-weight="600">31.43%</text>
+<text x="47" y="176.8" text-anchor="end" font-size="17" font-weight="700">EV</text>
+<rect x="60" y="161.8" width="470.4" height="18" fill="#b9602a"/>
+<text x="684" y="176.8" text-anchor="start" font-size="16" font-weight="600">31.36%</text>
+<text x="47" y="206.4" text-anchor="end" font-size="17" font-weight="400">MQ</text>
+<rect x="60" y="191.4" width="406.05" height="18" fill="#155b68"/>
+<text x="684" y="206.4" text-anchor="start" font-size="16" font-weight="600">27.07%</text>
+<text x="47" y="236.0" text-anchor="end" font-size="17" font-weight="400">B6</text>
+<rect x="60" y="221.0" width="391.65" height="18" fill="#155b68"/>
+<text x="684" y="236.0" text-anchor="start" font-size="16" font-weight="600">26.11%</text>
+<text x="47" y="265.6" text-anchor="end" font-size="17" font-weight="400">9E</text>
+<rect x="60" y="250.60000000000002" width="373.8" height="18" fill="#155b68"/>
+<text x="684" y="265.6" text-anchor="start" font-size="16" font-weight="600">24.92%</text>
+<text x="47" y="295.20000000000005" text-anchor="end" font-size="17" font-weight="400">WN</text>
+<rect x="60" y="280.20000000000005" width="372.9" height="18" fill="#155b68"/>
+<text x="684" y="295.20000000000005" text-anchor="start" font-size="16" font-weight="600">24.86%</text>
+<text x="47" y="324.8" text-anchor="end" font-size="17" font-weight="400">OO</text>
+<rect x="60" y="309.8" width="362.1" height="18" fill="#155b68"/>
+<text x="684" y="324.8" text-anchor="start" font-size="16" font-weight="600">24.14%</text>
+<text x="47" y="354.40000000000003" text-anchor="end" font-size="17" font-weight="400">UA</text>
+<rect x="60" y="339.40000000000003" width="326.84999999999997" height="18" fill="#155b68"/>
+<text x="684" y="354.40000000000003" text-anchor="start" font-size="16" font-weight="600">21.79%</text>
+<text x="47" y="384.0" text-anchor="end" font-size="17" font-weight="400">AA</text>
+<rect x="60" y="369.0" width="281.84999999999997" height="18" fill="#155b68"/>
+<text x="684" y="384.0" text-anchor="start" font-size="16" font-weight="600">18.79%</text>
+<text x="47" y="413.6" text-anchor="end" font-size="17" font-weight="400">DL</text>
+<rect x="60" y="398.6" width="273.45" height="18" fill="#155b68"/>
+<text x="684" y="413.6" text-anchor="start" font-size="16" font-weight="600">18.23%</text>
+<text x="47" y="443.20000000000005" text-anchor="end" font-size="17" font-weight="400">VX</text>
+<rect x="60" y="428.20000000000005" width="270.9" height="18" fill="#155b68"/>
+<text x="684" y="443.20000000000005" text-anchor="start" font-size="16" font-weight="600">18.06%</text>
+<text x="47" y="472.8" text-anchor="end" font-size="17" font-weight="400">US</text>
+<rect x="60" y="457.8" width="269.25" height="18" fill="#155b68"/>
+<text x="684" y="472.8" text-anchor="start" font-size="16" font-weight="600">17.95%</text>
+<text x="47" y="502.40000000000003" text-anchor="end" font-size="17" font-weight="400">AS</text>
+<rect x="60" y="487.40000000000003" width="215.85000000000002" height="18" fill="#155b68"/>
+<text x="684" y="502.40000000000003" text-anchor="start" font-size="16" font-weight="600">14.39%</text>
+<text x="47" y="532.0" text-anchor="end" font-size="17" font-weight="400">HA</text>
+<rect x="60" y="517.0" width="188.55" height="18" fill="#155b68"/>
+<text x="684" y="532.0" text-anchor="start" font-size="16" font-weight="600">12.57%</text>
+<path d="M415.65000000000003 67V540" stroke="white" stroke-width="4" stroke-dasharray="6 4"/>
+<path d="M415.65000000000003 67V540" stroke="#37494f" stroke-width="2" stroke-dasharray="6 4"/>
+</svg>
