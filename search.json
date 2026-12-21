@@ -259,6 +259,13 @@
     "text": "EN / ES"
   },
   {
+    "objectID": "index.html#technical-skills",
+    "href": "index.html#technical-skills",
+    "title": "Amalia Huggias Henche",
+    "section": "Technical skills",
+    "text": "Technical skills\n\n\n  \n    Programming and statistics\n    \n      R\n      Python\n      MATLAB\n      Java\n      FreeFem++\n      NumPy\n      R Markdown\n    \n  \n  \n    Data analysis and business intelligence\n    \n      Power BI\n      Power Query\n      DAX\n      Advanced Excel\n      pandas\n      Polars\n      Matplotlib\n      ETL\n    \n  \n  \n    AI and data tools\n    \n      scikit-learn\n      Elasticsearch\n      Big Data\n      RAG\n      MCP\n    \n  \n  \n    Development and automation\n    \n      Git\n      GitHub\n      Quarto\n      Postman\n      Selenium\n      n8n\n      Spring Boot\n      REST APIs"
+  },
+  {
     "objectID": "index.html#featured-projects",
     "href": "index.html#featured-projects",
     "title": "Amalia Huggias Henche",
@@ -266,18 +273,11 @@
     "text": "Featured projects\n\n\n\n\nFootball Financial Analytics\nA LALIGA practical case using fictional data to evaluate financial sustainability, revenue risk and cost flexibility through a reusable Power BI dashboard.\nFinancial analytics · DAX · Business Intelligence\n\n\n\n\n\nGenerative Models for Tabular Data\nMy Mathematics bachelor’s thesis on the theoretical foundations and empirical replication of TabDDPM for synthetic tabular data generation.\nMathematics · Python · Generative AI\n\n\n\nExplore all four projects"
   },
   {
-    "objectID": "index.html#areas-of-expertise",
-    "href": "index.html#areas-of-expertise",
+    "objectID": "index.html#areas-of-study",
+    "href": "index.html#areas-of-study",
     "title": "Amalia Huggias Henche",
-    "section": "Areas of expertise",
-    "text": "Areas of expertise\n\n\nStatistical Modelling\nLinear and multiple regression, generalized linear models (GLMs), logistic, binomial and Poisson models, mixed-effects models, discrete response models and survival analysis.\n\n\nMultivariate Analysis\nPrincipal component analysis (PCA), clustering, classification trees, proximity data analysis, metric and non-metric multidimensional scaling (MDS).\n\n\nStatistical Inference & Sampling\nParameter estimation, hypothesis testing, ANOVA, experimental design, survey sampling and population estimation.\n\n\nData Analytics & Business Intelligence\nExploratory analysis, data cleaning, transformation, visualization, ETL, interactive dashboards, financial analysis and strategic KPIs.\n\n\nMachine Learning & Artificial Intelligence\nPredictive modelling, model evaluation, deep learning, diffusion models, RAG, embeddings, MCP and AI agents."
-  },
-  {
-    "objectID": "index.html#technical-skills",
-    "href": "index.html#technical-skills",
-    "title": "Amalia Huggias Henche",
-    "section": "Technical skills",
-    "text": "Technical skills\n\nProgramming & statistical computing: R, Python, MATLAB, Java, FreeFem++.\nPython libraries: NumPy, Pandas, Polars, Matplotlib, Scikit-learn.\nBusiness intelligence: Power BI, Power Query, DAX, Advanced Excel.\nData & AI tools: Elasticsearch, ETL, Big Data, RAG, MCP.\nDevelopment & reproducibility: Git, GitHub, Quarto, R Markdown, Postman, Selenium, n8n, Spring Boot, REST APIs."
+    "section": "Areas of study",
+    "text": "Areas of study\n\n\nStatistical Modelling\nLinear and multiple regression, generalized linear models (GLMs), logistic, binomial and Poisson models, mixed-effects models, discrete response models and survival analysis.\n\n\nMultivariate Analysis\nPrincipal component analysis (PCA), clustering, classification trees, proximity data analysis, metric and non-metric multidimensional scaling (MDS).\n\n\nStatistical Inference & Sampling\nParameter estimation, hypothesis testing, ANOVA, experimental design, survey sampling and population estimation.\n\n\nData Analytics & Business Intelligence\nExploratory analysis, data cleaning, transformation, visualization, ETL, interactive dashboards, financial analysis and strategic KPIs.\n\n\nMachine Learning & Artificial Intelligence\nPredictive modelling, model evaluation, deep learning, diffusion models, RAG, embeddings, MCP and AI agents."
   },
   {
     "objectID": "index.html#about-me",
@@ -364,6 +364,13 @@
     "text": "EN / ES"
   },
   {
+    "objectID": "index-es.html#competencias-técnicas",
+    "href": "index-es.html#competencias-técnicas",
+    "title": "Amalia Huggias Henche",
+    "section": "Competencias técnicas",
+    "text": "Competencias técnicas\n\n\n  \n    Programación y estadística\n    \n      R\n      Python\n      MATLAB\n      Java\n      FreeFem++\n      NumPy\n      R Markdown\n    \n  \n  \n    Análisis de datos y Business Intelligence\n    \n      Power BI\n      Power Query\n      DAX\n      Excel avanzado\n      pandas\n      Polars\n      Matplotlib\n      ETL\n    \n  \n  \n    Inteligencia artificial y herramientas de datos\n    \n      scikit-learn\n      Elasticsearch\n      Big Data\n      RAG\n      MCP\n    \n  \n  \n    Desarrollo y automatización\n    \n      Git\n      GitHub\n      Quarto\n      Postman\n      Selenium\n      n8n\n      Spring Boot\n      API REST"
+  },
+  {
     "objectID": "index-es.html#proyectos-destacados",
     "href": "index-es.html#proyectos-destacados",
     "title": "Amalia Huggias Henche",
@@ -371,18 +378,11 @@
     "text": "Proyectos destacados\n\n\n\n\nAnálisis económico-financiero de clubes de fútbol\nCaso práctico de LALIGA con datos ficticios para analizar la sostenibilidad financiera, el riesgo asociado a los ingresos y la flexibilidad de costes mediante un dashboard reutilizable en Power BI.\nAnálisis financiero · DAX · Business Intelligence\n\n\n\n\n\nModelos generativos para datos tabulares\nMi Trabajo de Fin de Grado en Matemáticas sobre los fundamentos teóricos y la replicación experimental de TabDDPM para generar datos tabulares sintéticos.\nMatemáticas · Python · IA generativa\n\n\n\nExplorar los cuatro proyectos"
   },
   {
-    "objectID": "index-es.html#áreas-de-especialización",
-    "href": "index-es.html#áreas-de-especialización",
+    "objectID": "index-es.html#conocimientos-y-áreas-de-formación",
+    "href": "index-es.html#conocimientos-y-áreas-de-formación",
     "title": "Amalia Huggias Henche",
-    "section": "Áreas de especialización",
-    "text": "Áreas de especialización\n\n\nModelización estadística\nRegresión lineal y múltiple, modelos lineales generalizados (GLM), modelos logísticos, binomiales y de Poisson, modelos de efectos mixtos, de respuesta discreta y análisis de supervivencia.\n\n\nAnálisis multivariante\nAnálisis de componentes principales (ACP), análisis de conglomerados, árboles de clasificación, análisis de datos de proximidad y escalamiento multidimensional métrico y no métrico (MDS).\n\n\nInferencia estadística y muestreo\nEstimación de parámetros, contrastes de hipótesis, ANOVA, diseño de experimentos, encuestas por muestreo y estimación poblacional.\n\n\nAnálisis de datos y Business Intelligence\nAnálisis exploratorio, limpieza, transformación, visualización, ETL, dashboards interactivos, análisis financiero e indicadores estratégicos.\n\n\nAprendizaje automático e inteligencia artificial\nModelización predictiva, evaluación de modelos, aprendizaje profundo, modelos de difusión, RAG, embeddings, MCP y agentes de IA."
-  },
-  {
-    "objectID": "index-es.html#competencias-técnicas",
-    "href": "index-es.html#competencias-técnicas",
-    "title": "Amalia Huggias Henche",
-    "section": "Competencias técnicas",
-    "text": "Competencias técnicas\n\nProgramación y computación estadística: R, Python, MATLAB, Java, FreeFem++.\nBibliotecas de Python: NumPy, Pandas, Polars, Matplotlib, Scikit-learn.\nBusiness Intelligence: Power BI, Power Query, DAX, Excel avanzado.\nHerramientas de datos e IA: Elasticsearch, ETL, Big Data, RAG, MCP.\nDesarrollo y reproducibilidad: Git, GitHub, Quarto, R Markdown, Postman, Selenium, n8n, Spring Boot, REST APIs."
+    "section": "Conocimientos y áreas de formación",
+    "text": "Conocimientos y áreas de formación\n\n\nModelización estadística\nRegresión lineal y múltiple, modelos lineales generalizados (GLM), modelos logísticos, binomiales y de Poisson, modelos de efectos mixtos, de respuesta discreta y análisis de supervivencia.\n\n\nAnálisis multivariante\nAnálisis de componentes principales (ACP), análisis de conglomerados, árboles de clasificación, análisis de datos de proximidad y escalamiento multidimensional métrico y no métrico (MDS).\n\n\nInferencia estadística y muestreo\nEstimación de parámetros, contrastes de hipótesis, ANOVA, diseño de experimentos, encuestas por muestreo y estimación poblacional.\n\n\nAnálisis de datos y Business Intelligence\nAnálisis exploratorio, limpieza, transformación, visualización, ETL, dashboards interactivos, análisis financiero e indicadores estratégicos.\n\n\nAprendizaje automático e inteligencia artificial\nModelización predictiva, evaluación de modelos, aprendizaje profundo, modelos de difusión, RAG, embeddings, MCP y agentes de IA."
   },
   {
     "objectID": "index-es.html#sobre-mí",
