@@ -153,7 +153,6 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#profitability-separating-the-business-from-player-transfers" id="toc-profitability-separating-the-business-from-player-transfers" class="nav-link" data-scroll-target="#profitability-separating-the-business-from-player-transfers">Profitability: separating the business from player transfers</a></li>
   <li><a href="#net-income-and-final-season-comparison" id="toc-net-income-and-final-season-comparison" class="nav-link" data-scroll-target="#net-income-and-final-season-comparison">Net income and final-season comparison</a></li>
   <li><a href="#strategic-recommendations" id="toc-strategic-recommendations" class="nav-link" data-scroll-target="#strategic-recommendations">Strategic recommendations</a></li>
-  <li><a href="#artificial-intelligence-and-annual-reporting" id="toc-artificial-intelligence-and-annual-reporting" class="nav-link" data-scroll-target="#artificial-intelligence-and-annual-reporting">Artificial intelligence and annual reporting</a></li>
   <li><a href="#scope-and-limitations" id="toc-scope-and-limitations" class="nav-link" data-scroll-target="#scope-and-limitations">Scope and limitations</a></li>
   <li><a href="#project-materials" id="toc-project-materials" class="nav-link" data-scroll-target="#project-materials">Project materials</a></li>
   </ul>
@@ -192,7 +191,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p><span class="work-tag">LALIGA case · Power BI and DAX</span></p>
 <p><span class="work-question">Can a club double its revenue and still depend on player sales?</span></p>
-<p>I built a Power BI dashboard for two fictional clubs in a LALIGA case spanning 2019/20 to 2023/24. Club 5 grew while EBIT before transfers stayed negative. At Club 7, costs fell much less than revenue after the second relegation.</p>
+<p>Using a <a href="datos-laliga.xlsx">fictional financial dataset provided by LALIGA</a>, I compared the financial performance of two football clubs over five seasons, from 2019/20 to 2023/24.</p>
+<p>Club 5 stayed in the first division, while Club 7 was relegated twice. To understand how each club responded to changes in revenue, I built an interactive Power BI dashboard. I compared trends in turnover and squad costs and examined how much each club’s profitability depended on player transfers.</p>
 <div class="work-facts">
 <div class="work-fact">
 <p><strong>5</strong></p>
@@ -391,7 +391,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="club-7-category-sensitive-turnover" class="level3">
 <h3 class="anchored" data-anchor-id="club-7-category-sensitive-turnover">Club 7: category-sensitive turnover</h3>
 <p>The first relegation coincided with an 83.0% reduction in turnover, from €71.10m to €12.11m. After returning to the first division, turnover recovered to €56.86m, before falling by another 69.0% in 2023/24. Across the four intervals, CAGR was −29.7%, but the individual seasonal changes are more informative than that smoothed rate.</p>
-<p>Between 2022/23 and 2023/24, broadcasting income dropped from €37.44m to €7.75m, accounting for approximately 77.1% of the total decline in turnover. Broadcasting’s share fell to 44.8%. <strong>A lower dependence ratio does not necessarily mean better diversification:</strong> here the numerator collapsed rather than other sources replacing it sufficiently.</p>
+<p>Between 2022/23 and 2023/24, broadcasting income dropped from €37.44m to €7.75m, accounting for approximately 77.1% of the total decline in turnover. Broadcasting’s share fell to 44.8%. A lower dependence ratio does not necessarily mean better diversification: here the numerator collapsed rather than other sources replacing it sufficiently.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="club7-revenue-web-en.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Power BI revenue breakdown for Club 7."><img src="club7-revenue-web-en.png" class="img-fluid figure-img" width="760" alt="Power BI revenue breakdown for Club 7."></a></p>
@@ -599,23 +599,6 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>For an annual club monitoring process, I would prioritize revenue concentration, the relationship between expenditure and revenue changes, operating results before transfers, and persistent negative normalized EBIT. Rather than judging clubs by one indicator, the dashboard supports interpretation across financial and sporting dimensions.</p>
 </section>
-<section id="artificial-intelligence-and-annual-reporting" class="level2">
-<h2 class="anchored" data-anchor-id="artificial-intelligence-and-annual-reporting">Artificial intelligence and annual reporting</h2>
-<section id="implemented-ai-assisted-technical-review" class="level3">
-<h3 class="anchored" data-anchor-id="implemented-ai-assisted-technical-review">Implemented: AI-assisted technical review</h3>
-<p>I used ChatGPT to review the Power Query M transformations and identify a scalability issue: financial amounts were initially typed through a fixed list of season columns. The suggested change was to apply numeric conversion to the single amount column <strong>after</strong> unpivoting. I implemented the change while retaining the existing query dependencies. AI supported technical review; it did not replace my economic analysis or independently validate the accounts.</p>
-</section>
-<section id="proposed-an-annual-financial-early-warning-workflow" class="level3">
-<h3 class="anchored" data-anchor-id="proposed-an-annual-financial-early-warning-workflow">Proposed: an annual financial early-warning workflow</h3>
-<ol type="1">
-<li>The analyst refreshes the source, runs quality checks and updates Power BI.</li>
-<li>Numerical rules identify unusual movements or recurring imbalances (e.g., turnover decline above 30%, squad expenditure above 100% of turnover, or negative EBIT excluding transfers for three consecutive seasons).</li>
-<li>An approved AI tool receives a structured summary of the indicators and flags, proposes explanations and drafts an initial report.</li>
-<li>An analyst checks the explanations against the source accounts and sporting context before issuing recommendations.</li>
-</ol>
-<p>The proposed thresholds are illustrative analytical triggers, not regulatory limits. The AI-assisted alert system was not implemented as part of this prototype. Confidentiality, false positives and unsupported causal explanations require human supervision.</p>
-</section>
-</section>
 <section id="scope-and-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="scope-and-limitations">Scope and limitations</h2>
 <p>This is a descriptive comparative case using two fictional clubs and five seasons, not a causal or forecasting study. Other sporting and commercial factors, including the unusual context of 2019/20 and 2020/21, may contribute to the observed changes. The approximate CPD ratio is not LALIGA’s official squad-cost limit. No balance sheet or cash-flow statement was available; profitability is therefore not evidence of liquidity, indebtedness or solvency.</p>
@@ -623,13 +606,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="project-materials" class="level2">
 <h2 class="anchored" data-anchor-id="project-materials">Project materials</h2>
 <ul>
-<li><a href="dashboard.pbix">Editable Power BI dashboard (.pbix)</a></li>
-<li><a href="presentation.pptx">Executive presentation (.pptx)</a></li>
-<li><a href="technical-annex.docx">Technical annex (.docx)</a></li>
+<li><a href="datos-laliga.xlsx">Financial data and data dictionary (.xlsx)</a> — The workbook contains the fictional data provided by LALIGA and a dictionary showing how financial items are grouped.</li>
+<li><a href="dashboard.pbix">Interactive Power BI dashboard (.pbix)</a> — The three pages let you compare the clubs’ financial performance over time, examine how player transfers affected profitability and review key strategic indicators.</li>
+<li><a href="presentation.pptx">Executive presentation (.pptx)</a> — Summarises the main findings and recommendations for each club.</li>
+<li><a href="technical-annex.docx">Technical appendix (.docx)</a> — Explains how I prepared the data and structured the model to accommodate new seasons.</li>
 </ul>
-<p>The dashboard contains three report pages (economic evolution, profitability and transfers, and strategic comparison). It can be opened in Power BI Desktop; refreshing the source may require updating its local file connection. The original case brief, raw workbook and private presentation notes are not included in this page’s downloads.</p>
-<p><em>Source: fictional financial workbook supplied for the LALIGA practical case, original Power BI presentation and technical annex, and the author’s economic analysis notes. Comparative charts have been recalculated from the workbook for this portfolio adaptation.</em></p>
-<p><em>The Power BI charts retain the original figures. The total lines are teal for Club 5 and orange for Club 7. Each bar colour represents the same category across both clubs. The downloadable files are provided in their original format.</em></p>
+<p>Open the dashboard in <strong>Power BI Desktop</strong> to explore the results. To refresh the data, you may need to update the file path in the data source settings to point to the downloaded workbook.</p>
 <hr>
 <p><a href="../../projects.html" class="work-link">← Back to projects</a></p>
 

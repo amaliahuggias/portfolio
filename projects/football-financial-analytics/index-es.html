@@ -153,7 +153,6 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#rentabilidad-separar-el-negocio-de-los-traspasos" id="toc-rentabilidad-separar-el-negocio-de-los-traspasos" class="nav-link" data-scroll-target="#rentabilidad-separar-el-negocio-de-los-traspasos">Rentabilidad: separar el negocio de los traspasos</a></li>
   <li><a href="#resultado-neto-y-comparación-de-la-última-temporada" id="toc-resultado-neto-y-comparación-de-la-última-temporada" class="nav-link" data-scroll-target="#resultado-neto-y-comparación-de-la-última-temporada">Resultado neto y comparación de la última temporada</a></li>
   <li><a href="#recomendaciones-estratégicas" id="toc-recomendaciones-estratégicas" class="nav-link" data-scroll-target="#recomendaciones-estratégicas">Recomendaciones estratégicas</a></li>
-  <li><a href="#inteligencia-artificial-y-seguimiento-anual" id="toc-inteligencia-artificial-y-seguimiento-anual" class="nav-link" data-scroll-target="#inteligencia-artificial-y-seguimiento-anual">Inteligencia artificial y seguimiento anual</a></li>
   <li><a href="#alcance-y-limitaciones" id="toc-alcance-y-limitaciones" class="nav-link" data-scroll-target="#alcance-y-limitaciones">Alcance y limitaciones</a></li>
   <li><a href="#materiales-del-proyecto" id="toc-materiales-del-proyecto" class="nav-link" data-scroll-target="#materiales-del-proyecto">Materiales del proyecto</a></li>
   </ul>
@@ -192,7 +191,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p><span class="work-tag">Caso LALIGA · Power BI y DAX</span></p>
 <p><span class="work-question">¿Basta con duplicar la facturación para dejar de depender de los traspasos?</span></p>
-<p>Preparé un panel en Power BI para comparar dos clubes ficticios del caso de LALIGA entre 2019/20 y 2023/24. El club 5 creció sin lograr un EBIT positivo antes de traspasos. En el club 7, los costes bajaron mucho menos que la facturación tras el segundo descenso.</p>
+<p>A partir de un <a href="datos-laliga.xlsx">conjunto de datos económicos ficticios facilitado por LALIGA</a>, comparé la evolución financiera de dos clubes de fútbol durante cinco temporadas, de 2019/20 a 2023/24.</p>
+<p>El club 5 se mantuvo en Primera División, mientras que el club 7 descendió dos veces a Segunda. Para entender cómo afrontó cada club los cambios en sus ingresos, desarrollé un panel interactivo en Power BI. Comparé la evolución de la facturación y el gasto de plantilla y analicé hasta qué punto la rentabilidad de cada club dependía de los traspasos de jugadores.</p>
 <div class="work-facts">
 <div class="work-fact">
 <p><strong>5</strong></p>
@@ -391,7 +391,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="club-7-facturación-sensible-a-la-categoría" class="level3">
 <h3 class="anchored" data-anchor-id="club-7-facturación-sensible-a-la-categoría">Club 7: facturación sensible a la categoría</h3>
 <p>El primer descenso coincidió con una caída del 83,0 % del INCN, de 71,10 a 12,11 M€. Tras regresar a Primera, se recuperó hasta 56,86 M€ antes de caer otro 69,0 % en 2023/24. En los cuatro intervalos, la TCAC fue −29,7 %, aunque las variaciones de cada temporada son más informativas que esa tasa suavizada.</p>
-<p>Entre 2022/23 y 2023/24 los ingresos audiovisuales bajaron de 37,44 a 7,75 M€, lo que explica aritméticamente aproximadamente el 77,1 % de la caída total del INCN. Su peso se redujo al 44,8 %. <strong>Un ratio de dependencia menor no implica necesariamente mayor diversificación:</strong> en este caso se hundió el numerador, sin que otras fuentes compensaran suficientemente la caída.</p>
+<p>Entre 2022/23 y 2023/24 los ingresos audiovisuales bajaron de 37,44 a 7,75 M€, lo que explica aritméticamente aproximadamente el 77,1 % de la caída total del INCN. Su peso se redujo al 44,8 %. Un ratio de dependencia menor no implica necesariamente mayor diversificación: en este caso se hundió el numerador, sin que otras fuentes compensaran suficientemente la caída.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="club7-revenue-web.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Desglose de ingresos del club 7 en Power BI."><img src="club7-revenue-web.png" class="img-fluid figure-img" width="760" alt="Desglose de ingresos del club 7 en Power BI."></a></p>
@@ -604,23 +604,6 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>Para un seguimiento anual priorizaría la concentración de ingresos, la relación entre las variaciones de gastos e ingresos, los resultados operativos antes de traspasos y el EBIT normalizado persistentemente negativo. En lugar de evaluar clubes por un único indicador, el dashboard facilita una interpretación conjunta de las dimensiones financieras y deportivas.</p>
 </section>
-<section id="inteligencia-artificial-y-seguimiento-anual" class="level2">
-<h2 class="anchored" data-anchor-id="inteligencia-artificial-y-seguimiento-anual">Inteligencia artificial y seguimiento anual</h2>
-<section id="implementado-revisión-técnica-asistida-por-ia" class="level3">
-<h3 class="anchored" data-anchor-id="implementado-revisión-técnica-asistida-por-ia">Implementado: revisión técnica asistida por IA</h3>
-<p>Utilicé ChatGPT para revisar las transformaciones M de Power Query e identificar un problema de escalabilidad: inicialmente, se tipaban los importes mediante una lista fija de columnas de temporada. La solución propuesta fue aplicar la conversión numérica a la columna única de importes <strong>después</strong> de Unpivot. Incorporé el cambio conservando las dependencias entre consultas. La IA apoyó la revisión técnica; no sustituyó mi análisis económico ni validó las cuentas independientemente.</p>
-</section>
-<section id="propuesta-sistema-anual-de-alertas-financieras" class="level3">
-<h3 class="anchored" data-anchor-id="propuesta-sistema-anual-de-alertas-financieras">Propuesta: sistema anual de alertas financieras</h3>
-<ol type="1">
-<li>El analista actualiza la fuente, comprueba la calidad y refresca Power BI.</li>
-<li>Reglas numéricas identifican movimientos inusuales o desequilibrios recurrentes (por ejemplo, caída del INCN superior al 30 %, plantilla superior al 100 % del INCN o EBIT sin traspasos negativo tres temporadas consecutivas).</li>
-<li>Una herramienta de IA autorizada recibe un resumen estructurado de indicadores y alertas, propone explicaciones y redacta un primer informe.</li>
-<li>El analista contrasta las explicaciones con las cuentas y el contexto deportivo antes de emitir recomendaciones.</li>
-</ol>
-<p>Los umbrales son ejemplos de alertas analíticas, no límites regulatorios. El sistema asistido por IA no se implementó en este prototipo. La confidencialidad, los falsos positivos y las explicaciones causales sin fundamento requieren supervisión humana.</p>
-</section>
-</section>
 <section id="alcance-y-limitaciones" class="level2">
 <h2 class="anchored" data-anchor-id="alcance-y-limitaciones">Alcance y limitaciones</h2>
 <p>Es un caso comparativo descriptivo de dos clubes ficticios durante cinco temporadas, no un estudio causal ni predictivo. Pueden intervenir otros factores deportivos y comerciales, incluido el contexto excepcional de 2019/20 y 2020/21. El ratio CPD aproximado no equivale al límite oficial de LALIGA. No se dispone de balance ni estado de flujos de efectivo, de modo que la rentabilidad no constituye evidencia de liquidez, endeudamiento o solvencia.</p>
@@ -628,13 +611,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="materiales-del-proyecto" class="level2">
 <h2 class="anchored" data-anchor-id="materiales-del-proyecto">Materiales del proyecto</h2>
 <ul>
-<li><a href="dashboard.pbix">Dashboard editable de Power BI (.pbix)</a></li>
-<li><a href="presentation.pptx">Presentación ejecutiva (.pptx)</a></li>
-<li><a href="technical-annex.docx">Anexo técnico (.docx)</a></li>
+<li><a href="datos-laliga.xlsx">Datos económicos y diccionario de partidas (.xlsx)</a> — El Excel contiene los datos ficticios facilitados por LALIGA y un diccionario que identifica las partidas y su agrupación.</li>
+<li><a href="dashboard.pbix">Dashboard interactivo de Power BI (.pbix)</a> — Sus tres páginas permiten comparar la evolución económica de ambos clubes, analizar el efecto de los traspasos en la rentabilidad y consultar los indicadores estratégicos.</li>
+<li><a href="presentation.pptx">Presentación ejecutiva (.pptx)</a> — Resume los principales resultados y las recomendaciones para cada club.</li>
+<li><a href="technical-annex.docx">Anexo técnico (.docx)</a> — Describe cómo preparé los datos y estructuré el modelo para incorporar nuevas temporadas.</li>
 </ul>
-<p>El dashboard contiene tres páginas (evolución económica, rentabilidad y traspasos, y comparación estratégica). Puede abrirse con Power BI Desktop; actualizar la fuente puede requerir modificar su conexión a un archivo local. No se incluye el enunciado original, el Excel bruto ni los apuntes privados de presentación en las descargas de la página.</p>
-<p><em>Fuente: Excel financiero ficticio facilitado para el caso práctico de LALIGA, presentación original de Power BI, anexo técnico y apuntes de análisis económico de la autora. Los gráficos comparativos se han recalculado del Excel para esta adaptación al portfolio.</em></p>
-<p><em>Las capturas de Power BI conservan los datos originales. Los tonos de verde petróleo identifican al club 5 y los de naranja al club 7. Los archivos descargables se mantienen en su formato original.</em></p>
+<p>Para explorar el dashboard, abre el archivo en <strong>Power BI Desktop</strong>. Si quieres actualizar los datos, puede que tengas que indicar la ubicación del Excel descargado en la configuración del origen de datos.</p>
 <hr>
 <p><a href="../../projects-es.html" class="work-link">← Volver a proyectos</a></p>
 
