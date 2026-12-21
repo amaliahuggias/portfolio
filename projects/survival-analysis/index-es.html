@@ -210,13 +210,13 @@ window.Quarto = {
     <h2 id="toc-title">En esta página</h2>
    
   <ul class="collapse">
-  <li><a href="#preparación-de-datos-y-censura-administrativa" id="toc-preparación-de-datos-y-censura-administrativa" class="nav-link active" data-scroll-target="#preparación-de-datos-y-censura-administrativa">Preparación de datos y censura administrativa</a></li>
-  <li><a href="#metodología-estadística" id="toc-metodología-estadística" class="nav-link" data-scroll-target="#metodología-estadística">Metodología estadística</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Resultados</a></li>
-  <li><a href="#ampliación-tiempo-medio-de-supervivencia-restringido" id="toc-ampliación-tiempo-medio-de-supervivencia-restringido" class="nav-link" data-scroll-target="#ampliación-tiempo-medio-de-supervivencia-restringido">Ampliación: tiempo medio de supervivencia restringido</a></li>
-  <li><a href="#aplicaciones-en-seguros-y-análisis-de-riesgos" id="toc-aplicaciones-en-seguros-y-análisis-de-riesgos" class="nav-link" data-scroll-target="#aplicaciones-en-seguros-y-análisis-de-riesgos">Aplicaciones en seguros y análisis de riesgos</a></li>
+  <li><a href="#qué-información-aporta-un-seguimiento-incompleto" id="toc-qué-información-aporta-un-seguimiento-incompleto" class="nav-link active" data-scroll-target="#qué-información-aporta-un-seguimiento-incompleto">¿Qué información aporta un seguimiento incompleto?</a></li>
+  <li><a href="#cómo-estimé-la-supervivencia-global" id="toc-cómo-estimé-la-supervivencia-global" class="nav-link" data-scroll-target="#cómo-estimé-la-supervivencia-global">¿Cómo estimé la supervivencia global?</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Comparación entre tratamientos</a></li>
+  <li><a href="#cuánto-tiempo-de-supervivencia-separó-a-los-grupos-durante-el-primer-año" id="toc-cuánto-tiempo-de-supervivencia-separó-a-los-grupos-durante-el-primer-año" class="nav-link" data-scroll-target="#cuánto-tiempo-de-supervivencia-separó-a-los-grupos-durante-el-primer-año">¿Cuánto tiempo de supervivencia separó a los grupos durante el primer año?</a></li>
   <li><a href="#conclusiones-y-limitaciones" id="toc-conclusiones-y-limitaciones" class="nav-link" data-scroll-target="#conclusiones-y-limitaciones">Conclusiones y limitaciones</a></li>
-  <li><a href="#reproducibilidad" id="toc-reproducibilidad" class="nav-link" data-scroll-target="#reproducibilidad">Reproducibilidad</a></li>
+  <li><a href="#otras-aplicaciones-del-análisis-de-supervivencia" id="toc-otras-aplicaciones-del-análisis-de-supervivencia" class="nav-link" data-scroll-target="#otras-aplicaciones-del-análisis-de-supervivencia">Otras aplicaciones del análisis de supervivencia</a></li>
+  <li><a href="#código-datos-y-reproducibilidad" id="toc-código-datos-y-reproducibilidad" class="nav-link" data-scroll-target="#código-datos-y-reproducibilidad">Código, datos y reproducibilidad</a></li>
   </ul>
 </nav>
     </div>
@@ -253,7 +253,8 @@ window.Quarto = {
 </div>
 <p><span class="work-tag">Estadística aplicada · R</span></p>
 <p><span class="work-question">¿Cómo comparar dos grupos cuando sus tiempos de seguimiento son distintos?</span></p>
-<p>A los 12 meses, Kaplan–Meier estima una supervivencia del <strong>77,78 % con AZT y del 37,50 % con placebo</strong>. Para entender esos porcentajes hay que distinguir los fallecimientos observados de los casos cuyo seguimiento termina antes de conocer el desenlace. Este ejercicio histórico tiene fines estadísticos.</p>
+<p>En este trabajo del Máster en Estadística Aplicada de la Universidad de Granada analicé en <strong>R</strong> un ejercicio clínico histórico con 32 participantes asignados al azar a dos grupos. Uno recibió zidovudina (AZT) y el otro, placebo. Quería averiguar cómo evolucionó la supervivencia de cada grupo y qué magnitud tuvo la diferencia durante el primer año.</p>
+<p>Los participantes se incorporaron en fechas distintas. Cuando terminó el estudio, algunos llevaban dos años en seguimiento y otros apenas unos meses. Utilicé el estimador de Kaplan–Meier para aprovechar el tiempo observado de cada persona y el contraste log-rank para comparar las curvas.</p>
 <div class="work-facts">
 <div class="work-fact">
 <p><strong>32</strong></p>
@@ -261,7 +262,7 @@ window.Quarto = {
 </div>
 <div class="work-fact">
 <p><strong>15</strong></p>
-<p>eventos observados</p>
+<p>fallecimientos observados</p>
 </div>
 <div class="work-fact">
 <p><strong>17</strong></p>
@@ -269,14 +270,24 @@ window.Quarto = {
 </div>
 </div>
 <p><a href="#results" class="btn btn-primary home-action">Ir a resultados ↓</a> <a href="reproduce-survival.R" class="btn btn-outline-primary home-action">Código en R</a></p>
-<section id="preparación-de-datos-y-censura-administrativa" class="level2">
-<h2 class="anchored" data-anchor-id="preparación-de-datos-y-censura-administrativa">Preparación de datos y censura administrativa</h2>
-<p>El trabajo original describe 32 pacientes asignados aleatoriamente a AZT o placebo, reclutados entre febrero de 1987 y septiembre de 1988. Se fija febrero de 1989 como final administrativo del estudio. Nueve últimas observaciones sobrepasan esa fecha; las nueve se censuran en el cierre, incluidas tres que originalmente constaban como fallecimientos posteriores. Se conserva el estado del paciente censurado anteriormente.</p>
-<p>Para cada participante, la duración observada es la diferencia en meses completos entre su entrada y la menor de la fecha de última observación y la fecha de cierre. El indicador de evento vale 1 si se observa un fallecimiento durante el seguimiento y 0 en caso de censura por la derecha. Censurar significa que no conocemos el tiempo exacto del evento más allá del tiempo observado, no que la persona nunca experimente el evento.</p>
+<section id="qué-información-aporta-un-seguimiento-incompleto" class="level2">
+<h2 class="anchored" data-anchor-id="qué-información-aporta-un-seguimiento-incompleto">¿Qué información aporta un seguimiento incompleto?</h2>
+<p>Si una persona sigue viva cuando el estudio termina, ocho meses después de su incorporación, sabemos que sobrevivió al menos esos ocho meses. Ese tiempo aporta información aunque desconozcamos cuándo se produjo el fallecimiento. En estadística, este tipo de observación se denomina <strong>censura por la derecha</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="follow-up-es.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Ejemplo ilustrativo con cuatro participantes ficticios. El punto indica la entrada, la cruz (+) marca una censura y el aspa (×) representa un fallecimiento."><img src="follow-up-es.svg" class="img-fluid figure-img" alt="A fallece durante el estudio. B llega al cierre con vida. C deja de aportar información antes. D fallece después del cierre y su seguimiento se corta en el mes 12." width="820"></a></p>
+<figcaption>Ejemplo ilustrativo con cuatro participantes ficticios. El punto indica la entrada, la cruz (+) marca una censura y el aspa (×) representa un fallecimiento.</figcaption>
+</figure>
+</div>
+<p>En el ejemplo, B y D aportan información hasta el cierre. Aunque conocemos el fallecimiento posterior de D, solo cuenta el tiempo transcurrido hasta la fecha de corte. En C, el seguimiento termina en el último contacto conocido.</p>
+<section id="del-calendario-del-estudio-al-tiempo-de-seguimiento" class="level3">
+<h3 class="anchored" data-anchor-id="del-calendario-del-estudio-al-tiempo-de-seguimiento">Del calendario del estudio al tiempo de seguimiento</h3>
+<p>En el ejercicio original, la incorporación de participantes se extendió desde febrero de 1987 hasta septiembre de 1988. Fijé el cierre en febrero de 1989 y calculé los meses completos desde cada incorporación hasta la última observación o el cierre, lo que ocurrió primero.</p>
+<p>Nueve registros superaban la fecha de corte. Los censuré en esa fecha, incluidos tres fallecimientos posteriores. Conservé también la censura que ya se había producido antes del cierre.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Tratamiento</th>
+<th>Grupo</th>
 <th style="text-align: right;">Participantes</th>
 <th style="text-align: right;">Fallecimientos</th>
 <th style="text-align: right;">Censuras</th>
@@ -296,21 +307,21 @@ window.Quarto = {
 <td style="text-align: right;">5</td>
 </tr>
 <tr class="odd">
-<td>Total</td>
-<td style="text-align: right;">32</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">17</td>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>32</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;"><strong>17</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Las proporciones brutas de fallecimientos (25 % y 68,75 %) son descripciones útiles, pero no estiman la supervivencia en un mismo instante, pues las duraciones de seguimiento difieren.</p>
+<p>Durante todo el seguimiento falleció el 25 % del grupo AZT y el 68,75 % del grupo placebo. Estos porcentajes mezclan duraciones distintas. Para comparar la supervivencia al año hay que contar los meses desde la entrada de cada participante.</p>
 </section>
-<section id="metodología-estadística" class="level2">
-<h2 class="anchored" data-anchor-id="metodología-estadística">Metodología estadística</h2>
+</section>
+<section id="cómo-estimé-la-supervivencia-global" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-estimé-la-supervivencia-global">¿Cómo estimé la supervivencia global?</h2>
 <section id="tabla-de-vida-actuarial" class="level3">
 <h3 class="anchored" data-anchor-id="tabla-de-vida-actuarial">Tabla de vida actuarial</h3>
-<p>El primer método agrupa el seguimiento en intervalos de seis meses. Si <span class="math inline">\(N_j\)</span> es el número en riesgo al comienzo del intervalo <span class="math inline">\(j\)</span>, <span class="math inline">\(D_j\)</span> el número de fallecimientos y <span class="math inline">\(W_j\)</span> el número de censuras, se aproxima el conjunto efectivo en riesgo mediante <span class="math inline">\(N_j-W_j/2\)</span>. Se supone que la censura es aproximadamente uniforme dentro de cada intervalo.</p>
-<p><span class="math display">\[\widehat{S}_j=\prod_{i=1}^{j}\left(1-\frac{D_i}{N_i-W_i/2}\right).\]</span></p>
+<p>Primero agrupé los tiempos en intervalos de seis meses. En cada intervalo partí de las personas <strong>en riesgo</strong>, es decir, las que seguían vivas y en seguimiento justo antes de comenzar el periodo. Como aproximación, consideré que las censuras se distribuían uniformemente y que cada persona censurada aportaba, en promedio, medio intervalo.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 15%">
@@ -321,7 +332,7 @@ window.Quarto = {
 </colgroup>
 <thead>
 <tr class="header">
-<th>Intervalo (meses)</th>
+<th>Meses</th>
 <th style="text-align: right;">En riesgo al inicio</th>
 <th style="text-align: right;">Fallecimientos</th>
 <th style="text-align: right;">Censuras</th>
@@ -330,173 +341,231 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td>0–6</td>
+<td>[0, 6)</td>
 <td style="text-align: right;">32</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">77,78 %</td>
 </tr>
 <tr class="even">
-<td>6–12</td>
+<td>[6, 12)</td>
 <td style="text-align: right;">24</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">55,56 %</td>
 </tr>
 <tr class="odd">
-<td>12–18</td>
+<td>[12, 18)</td>
 <td style="text-align: right;">12</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">50,26 %</td>
 </tr>
 <tr class="even">
-<td>18–24</td>
+<td>[18, 24)</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">41,13 %</td>
 </tr>
-<tr class="odd">
-<td>24–30</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">41,13 %</td>
-</tr>
 </tbody>
 </table>
-<p>Los intervalos son cerrados por la izquierda y abiertos por la derecha. La última fila recoge las censuras exactamente en el mes 24 y no implica seguimiento hasta el mes 30. Trece de los quince fallecimientos observados se produjeron antes del mes 12, lo que hace especialmente relevante el primer año.</p>
-</section>
-<section id="estimador-de-kaplanmeier" class="level3">
-<h3 class="anchored" data-anchor-id="estimador-de-kaplanmeier">Estimador de Kaplan–Meier</h3>
-<p>Kaplan–Meier utiliza los meses de evento registrados sin agruparlos. En cada instante de evento <span class="math inline">\(t_j\)</span>, <span class="math inline">\(n_j\)</span> representa el número de personas en riesgo inmediatamente antes y <span class="math inline">\(d_j\)</span> los fallecimientos en ese instante.</p>
-<p><span class="math display">\[\widehat{S}(t)=\prod_{t_j\le t}\left(1-\frac{d_j}{n_j}\right).\]</span></p>
-<p>Por ejemplo, el primer fallecimiento del conjunto se produce en el mes 1 y la supervivencia desciende de 1 a <span class="math inline">\(31/32=0.96875\)</span>. En el mes 2 fallecen dos de los 31 pacientes restantes, por lo que <span class="math inline">\(\widehat{S}(2)=31/32\times29/31=0.90625\)</span>.</p>
-<p>La censura reduce los conjuntos posteriores en riesgo, pero no produce un descenso de supervivencia por sí misma. Cuando eventos y censuras comparten mes, se procesan primero los eventos.</p>
-</section>
-<section id="cuantificación-de-la-incertidumbre" class="level3">
-<h3 class="anchored" data-anchor-id="cuantificación-de-la-incertidumbre">Cuantificación de la incertidumbre</h3>
-<p>El estimador de varianza de Greenwood es:</p>
-<p><span class="math display">\[\widehat{\mathrm{Var}}[\widehat{S}(t)]=\widehat{S}(t)^2\sum_{t_j\le t}\frac{d_j}{n_j(n_j-d_j)}.\]</span></p>
-<p>Los intervalos de confianza puntuales al 95 % se calculan en escala logarítmica de supervivencia y se acotan superiormente en 1. Cuantifican la incertidumbre en cada instante, no la cobertura simultánea de toda la curva. Se supone independencia de las observaciones y censura no informativa dentro de cada grupo.</p>
-</section>
-</section>
-<section id="results" class="level2">
-<h2 class="anchored" data-anchor-id="results">Resultados</h2>
-<section id="supervivencia-global" class="level3">
-<h3 class="anchored" data-anchor-id="supervivencia-global">Supervivencia global</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="kaplan-meier-overall.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Curva global de Kaplan–Meier. Las bandas indican intervalos de confianza puntuales al 95 %; las cruces indican censuras."><img src="kaplan-meier-overall.png" class="img-fluid figure-img" width="620" alt="Curva global de Kaplan–Meier. Las bandas indican intervalos de confianza puntuales al 95 %; las cruces indican censuras."></a></p>
-<figcaption>Curva global de Kaplan–Meier. Las bandas indican intervalos de confianza puntuales al 95 %; las cruces indican censuras.</figcaption>
-</figure>
+<p>Los intervalos incluyen el mes inicial y excluyen el final. Las dos personas que quedaban al llegar al mes 24 se censuraron en ese momento. <strong>Trece de los quince fallecimientos</strong> ocurrieron antes del mes 12.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Cálculo de la tabla actuarial
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con <span class="math inline">\(N_i\)</span> personas al inicio, <span class="math inline">\(W_i\)</span> censuras y <span class="math inline">\(D_i\)</span> fallecimientos, el número efectivo de personas en riesgo se aproxima por <span class="math inline">\(N_i-W_i/2\)</span>. La supervivencia acumulada se obtiene multiplicando las probabilidades de superar cada intervalo.</p>
+<p><span class="math display">\[\widehat S_j=\prod_{i=1}^{j}\left(1-\frac{D_i}{N_i-W_i/2}\right).\]</span></p>
+<p>En el primer intervalo, <span class="math inline">\(1-7/(32-1/2)=0{,}7778\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="kaplanmeier-y-la-lectura-de-la-curva" class="level3">
+<h3 class="anchored" data-anchor-id="kaplanmeier-y-la-lectura-de-la-curva">Kaplan–Meier y la lectura de la curva</h3>
+<p>Después utilicé el mes registrado de cada fallecimiento. En el primer mes falleció una persona de las 32 en seguimiento. En el segundo fallecieron dos de las 31 restantes. La supervivencia estimada al terminar el segundo mes fue de <span class="math inline">\((31/32)\times(29/31)=90{,}63\,\%\)</span>.</p>
+<p>Cada escalón descendente indica uno o más fallecimientos. Una cruz marca un mes con censuras, que reducen el número de personas en riesgo para los meses siguientes. La banda representa el intervalo de confianza del 95 % en cada momento.</p>
+<p><a href="overall-es.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="overall-es.svg" class="img-fluid" alt="Supervivencia global estimada del 55,67 % al año. La curva cruza el 50 % en el mes 22. Quedan dos personas en riesgo al llegar al mes 24." width="820"></a></p>
+<p>La <strong>mediana estimada fue de 22 meses</strong>. En ese momento, la supervivencia bajó por primera vez al 50 % o menos. Solo quedaban cinco personas en riesgo y un único fallecimiento hizo que la estimación pasara del 50,10 % al 40,08 %.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Estimador de Kaplan–Meier y fórmula de Greenwood
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>En cada mes de evento <span class="math inline">\(t_j\)</span>, <span class="math inline">\(n_j\)</span> representa el número en riesgo justo antes y <span class="math inline">\(d_j\)</span> los fallecimientos. Si coinciden fallecimientos y censuras, primero se contabilizan los fallecimientos.</p>
+<p><span class="math display">\[\widehat S(t)=\prod_{t_j\le t}\left(1-\frac{d_j}{n_j}\right).\]</span></p>
+<p>Estimé la varianza mediante la fórmula de Greenwood.</p>
+<p><span class="math display">\[\widehat{\mathrm{Var}}[\widehat S(t)]=\widehat S(t)^2\sum_{t_j\le t}\frac{d_j}{n_j(n_j-d_j)}.\]</span></p>
+<p>Calculé los intervalos puntuales del 95 % en escala logarítmica y limité su extremo superior al 100 %. La banda muestra la incertidumbre de cada estimación por separado.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="por-qué-difieren-los-dos-métodos" class="level3">
+<h3 class="anchored" data-anchor-id="por-qué-difieren-los-dos-métodos">¿Por qué difieren los dos métodos?</h3>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Mes</th>
-<th style="text-align: right;">Supervivencia</th>
-<th style="text-align: right;">IC 95 %</th>
-<th style="text-align: right;">En riesgo justo antes del mes</th>
+<th style="text-align: right;">Mes</th>
+<th style="text-align: right;">Actuarial hasta justo antes del mes</th>
+<th style="text-align: right;">Kaplan–Meier justo antes</th>
+<th style="text-align: right;">Kaplan–Meier incluido el mes</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">77,78 %</td>
+<td style="text-align: right;">78,13 %</td>
+<td style="text-align: right;">71,61 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">55,56 %</td>
+<td style="text-align: right;">55,67 %</td>
+<td style="text-align: right;">55,67 %</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">50,26 %</td>
+<td style="text-align: right;">50,10 %</td>
+<td style="text-align: right;">50,10 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">41,13 %</td>
+<td style="text-align: right;">40,08 %</td>
+<td style="text-align: right;">40,08 %</td>
+</tr>
+</tbody>
+</table>
+<p>En el mes 6 se registraron dos fallecimientos entre las 24 personas en riesgo. La tabla actuarial los recoge en el segundo intervalo. Kaplan–Meier pasa del 78,13 % al 71,61 % al incluirlos. Al comparar ambos métodos <strong>justo antes del mes 6</strong>, las estimaciones solo difieren en unos 0,35 puntos porcentuales.</p>
+<p>Elegí Kaplan–Meier para comparar los grupos porque conserva el orden mensual de los acontecimientos y evita aproximar cuándo se produjeron las censuras dentro de cada semestre.</p>
+</section>
+<section id="cuánta-precisión-tienen-las-estimaciones" class="level3">
+<h3 class="anchored" data-anchor-id="cuánta-precisión-tienen-las-estimaciones">¿Cuánta precisión tienen las estimaciones?</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Mes</th>
+<th style="text-align: right;">Supervivencia global</th>
+<th style="text-align: right;">IC del 95 %</th>
+<th style="text-align: right;">En riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">6</td>
 <td style="text-align: right;">71,61 %</td>
 <td style="text-align: right;">57,50–89,19 %</td>
 <td style="text-align: right;">24</td>
 </tr>
 <tr class="even">
-<td>12</td>
+<td style="text-align: right;">12</td>
 <td style="text-align: right;">55,67 %</td>
 <td style="text-align: right;">39,91–77,64 %</td>
 <td style="text-align: right;">12</td>
 </tr>
 <tr class="odd">
-<td>18</td>
+<td style="text-align: right;">18</td>
 <td style="text-align: right;">50,10 %</td>
 <td style="text-align: right;">33,87–74,12 %</td>
 <td style="text-align: right;">8</td>
 </tr>
 <tr class="even">
-<td>24</td>
+<td style="text-align: right;">24</td>
 <td style="text-align: right;">40,08 %</td>
 <td style="text-align: right;">22,27–72,14 %</td>
 <td style="text-align: right;">2</td>
 </tr>
 </tbody>
 </table>
-<p>La mediana de supervivencia global estimada es de 22 meses. La caída en el mes 22 es relativamente grande porque solo quedan cinco personas en riesgo antes del evento. El error típico aumenta de aproximadamente 0,0308 en el primer evento a 0,1202 en el último, ilustrando por qué las estimaciones tardías son menos precisas.</p>
+<p>A los 24 meses el intervalo abarca casi 50 puntos porcentuales. La curva permanece plana desde el mes 22, pero apenas quedan participantes para estimar la supervivencia al final del estudio.</p>
 </section>
-<section id="comparación-por-tratamiento" class="level3">
-<h3 class="anchored" data-anchor-id="comparación-por-tratamiento">Comparación por tratamiento</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="kaplan-meier-treatment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Curvas exactas reconstruidas de la tabla original por tratamiento, con IC puntuales al 95 %, marcas de censura y personas en riesgo."><img src="kaplan-meier-treatment.png" class="img-fluid figure-img" width="760" alt="Curvas exactas reconstruidas de la tabla original por tratamiento, con IC puntuales al 95 %, marcas de censura y personas en riesgo."></a></p>
-<figcaption>Curvas exactas reconstruidas de la tabla original por tratamiento, con IC puntuales al 95 %, marcas de censura y personas en riesgo.</figcaption>
-</figure>
-</div>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Comparación entre tratamientos</h2>
+<section id="cuándo-se-separaron-las-curvas" class="level3">
+<h3 class="anchored" data-anchor-id="cuándo-se-separaron-las-curvas">¿Cuándo se separaron las curvas?</h3>
+<p>Las curvas empezaron a separarse en el primer mes. La línea vertical señala el primer año y la horizontal permite localizar la mediana de cada grupo.</p>
+<p><a href="groups-es.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="groups-es.svg" class="img-fluid" alt="Al año, la supervivencia estimada fue del 77,78 % con AZT y del 37,50 % con placebo. En ese momento quedaban 8 y 4 personas en riesgo, respectivamente." width="820"></a></p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 26%">
-<col style="width: 26%">
-<col style="width: 26%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Mes</th>
-<th style="text-align: right;">Supervivencia AZT (IC 95 %)</th>
-<th style="text-align: right;">Supervivencia placebo (IC 95 %)</th>
-<th style="text-align: right;">Diferencia (pp)</th>
+<th style="text-align: right;">Mes</th>
+<th style="text-align: right;">AZT (IC del 95 %)</th>
+<th style="text-align: right;">Placebo (IC del 95 %)</th>
+<th style="text-align: right;">Diferencia en puntos porcentuales</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>6</td>
+<td style="text-align: right;">6</td>
 <td style="text-align: right;">87,50 % (72,71–100 %)</td>
 <td style="text-align: right;">56,25 % (36,51–86,66 %)</td>
 <td style="text-align: right;">31,25</td>
 </tr>
 <tr class="even">
-<td>12</td>
-<td style="text-align: right;">77,78 % (57,85–100 %)</td>
-<td style="text-align: right;">37,50 % (19,92–70,59 %)</td>
-<td style="text-align: right;">40,28</td>
+<td style="text-align: right;"><strong>12</strong></td>
+<td style="text-align: right;"><strong>77,78 %</strong> (57,85–100 %)</td>
+<td style="text-align: right;"><strong>37,50 %</strong> (19,92–70,59 %)</td>
+<td style="text-align: right;"><strong>40,28</strong></td>
 </tr>
 <tr class="odd">
-<td>18</td>
+<td style="text-align: right;">18</td>
 <td style="text-align: right;">77,78 % (57,85–100 %)</td>
 <td style="text-align: right;">28,13 % (12,04–65,72 %)</td>
 <td style="text-align: right;">49,65</td>
 </tr>
 <tr class="even">
-<td>24</td>
+<td style="text-align: right;">24</td>
 <td style="text-align: right;">51,85 % (22,09–100 %)</td>
 <td style="text-align: right;">28,13 % (12,04–65,72 %)</td>
 <td style="text-align: right;">23,73</td>
 </tr>
 </tbody>
 </table>
-<p>La curva de AZT se sitúa por encima de la de placebo tras el primer evento. La separación aparece pronto y no está determinada únicamente por las últimas observaciones. Placebo alcanza la mediana de supervivencia en el mes 8, mientras que AZT no la alcanza dentro del periodo observado. Esto no implica que su mediana sea infinita.</p>
-<p>En el mes 24 solo queda un participante en riesgo por grupo inmediatamente antes de ese instante. Los intervalos amplios impiden precisar la magnitud de la diferencia tardía. El solapamiento de intervalos puntuales no constituye un contraste formal de igualdad de curvas completas.</p>
+<p>Al año, la diferencia estimada a favor del grupo AZT fue de <strong>40,28 puntos porcentuales</strong>. En el mes 24 quedaba una persona en riesgo por grupo. Con tan poca información, la reducción de la distancia entre las curvas al final del estudio resulta difícil de interpretar.</p>
+<p>La curva de placebo alcanzó el 50 % en el mes 8. La de AZT permaneció por encima de ese umbral durante todo el seguimiento, por lo que los datos disponibles no permiten estimar su mediana.</p>
 </section>
-<section id="contraste-log-rank" class="level3">
-<h3 class="anchored" data-anchor-id="contraste-log-rank">Contraste log-rank</h3>
-<p>El contraste compara fallecimientos observados y esperados en cada instante de evento bajo la hipótesis nula de funciones de supervivencia iguales. Los fallecimientos esperados del grupo A son <span class="math inline">\(d_j n_{Aj}/n_j\)</span> en <span class="math inline">\(t_j\)</span>. La varianza tiene en cuenta los conjuntos en riesgo de ambos grupos y los empates en los instantes de evento.</p>
+<section id="qué-evidencia-aporta-el-contraste-log-rank" class="level3">
+<h3 class="anchored" data-anchor-id="qué-evidencia-aporta-el-contraste-log-rank">¿Qué evidencia aporta el contraste log-rank?</h3>
+<p>Utilicé el contraste log-rank para evaluar la diferencia entre las curvas a lo largo del seguimiento. La hipótesis nula plantea que las funciones de supervivencia son iguales. La alternativa plantea que difieren en algún momento.</p>
+<p>En cada mes con fallecimientos, calculé cuántos cabría esperar en cada grupo si las curvas fueran iguales, según la proporción de personas en riesgo de cada uno. Después sumé los resultados.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 27%">
-<col style="width: 36%">
-<col style="width: 36%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Grupo</th>
 <th style="text-align: right;">Fallecimientos observados</th>
-<th style="text-align: right;">Esperados bajo igualdad de supervivencia</th>
+<th style="text-align: right;">Esperados bajo la hipótesis nula</th>
 </tr>
 </thead>
 <tbody>
@@ -512,46 +581,17 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>El estadístico es <span class="math inline">\(\chi^2=5.4008\)</span> con un grado de libertad, y <span class="math inline">\(p=0.0201\)</span>. Al nivel convencional del 5 %, los datos aportan evidencia contra la igualdad de las curvas. El contraste es asintótico y la muestra pequeña; el p-valor no cuantifica la probabilidad de que la hipótesis nula sea cierta ni el tamaño del efecto.</p>
-<p>En el análisis original de R se utilizó el paquete <code>survival</code> del modo siguiente (no se distribuye el objeto individual <code>datos</code>):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(tiempo, evento) <span class="sc">~</span> tratamiento,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">data =</span> datos, <span class="at">conf.type =</span> <span class="st">"log"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">24</span>))</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">survdiff</span>(<span class="fu">Surv</span>(tiempo, evento) <span class="sc">~</span> tratamiento, <span class="at">data =</span> datos, <span class="at">rho =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Con un grado de libertad, obtuve <span class="math inline">\(\chi^2=5{,}4008\)</span> y <strong>p = 0,0201</strong>. Al nivel del 5 %, rechacé la hipótesis de igualdad de curvas. El contraste utiliza una aproximación asintótica, por lo que el tamaño reducido de la muestra aconseja prudencia. Para expresar la magnitud de la diferencia en meses utilicé una medida complementaria.</p>
 </section>
 </section>
-<section id="ampliación-tiempo-medio-de-supervivencia-restringido" class="level2">
-<h2 class="anchored" data-anchor-id="ampliación-tiempo-medio-de-supervivencia-restringido">Ampliación: tiempo medio de supervivencia restringido</h2>
-<p>El tiempo medio de supervivencia restringido (RMST) es el área bajo la curva de supervivencia hasta un horizonte temporal <span class="math inline">\(\tau\)</span>:</p>
-<p><span class="math display">\[\mathrm{RMST}(\tau)=\int_0^\tau S(t)\,dt.\]</span></p>
-<p>A diferencia de la media de supervivencia no restringida, no necesita extrapolar más allá del horizonte elegido. Como ampliación descriptiva, se seleccionaron 12 meses para ilustrar el primer año, cuando los conjuntos en riesgo son mayores que al final del seguimiento.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Grupo</th>
-<th style="text-align: right;">RMST estimado hasta 12 meses</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>AZT</td>
-<td style="text-align: right;">10,81 meses</td>
-</tr>
-<tr class="even">
-<td>Placebo</td>
-<td style="text-align: right;">7,56 meses</td>
-</tr>
-<tr class="odd">
-<td>Diferencia</td>
-<td style="text-align: right;">3,24 meses</td>
-</tr>
-</tbody>
-</table>
-<p>En el primer año, el tiempo medio estimado con vida es aproximadamente 3,24 meses mayor en el grupo AZT. Es una comparación restringida y descriptiva, no una diferencia en esperanza de vida total. No se ha calculado un intervalo de confianza ni un contraste específico para el RMST en esta ampliación.</p>
+<section id="cuánto-tiempo-de-supervivencia-separó-a-los-grupos-durante-el-primer-año" class="level2">
+<h2 class="anchored" data-anchor-id="cuánto-tiempo-de-supervivencia-separó-a-los-grupos-durante-el-primer-año">¿Cuánto tiempo de supervivencia separó a los grupos durante el primer año?</h2>
+<p>Como ampliación del trabajo original, calculé el <strong>tiempo medio de supervivencia restringido (RMST)</strong>. Esta medida permite comparar los dos grupos aunque una de las medianas no se haya alcanzado. Elegí 12 meses porque la mayoría de los fallecimientos ocurrió durante el primer año y aún quedaban más personas en seguimiento que en los cortes posteriores.</p>
+<p>El área bajo cada curva hasta el mes 12 estima el tiempo medio con vida durante ese año. La zona verde entre ambas curvas representa la diferencia.</p>
+<p><a href="rmst-es.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="rmst-es.svg" class="img-fluid" alt="El área entre las curvas durante el primer año equivale a una diferencia estimada de 3,24 meses." width="820"></a></p>
+<p>Durante los primeros 12 meses, el tiempo medio estimado con vida fue de <strong>10,81 meses con AZT y 7,56 con placebo</strong>. La diferencia fue de <strong>3,24 meses</strong> (IC aproximado del 95 % de 0,82 a 5,66). Esta estimación se limita al primer año y no permite inferir la diferencia en esperanza de vida total.</p>
 <section id="qué-cambia-al-ampliar-el-horizonte" class="level3">
 <h3 class="anchored" data-anchor-id="qué-cambia-al-ampliar-el-horizonte">¿Qué cambia al ampliar el horizonte?</h3>
-<p>Comparé el área bajo cada curva de Kaplan–Meier hasta tres fechas de corte. Todas las cifras de tiempo están en meses. Calculé la diferencia antes de redondear.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -562,11 +602,11 @@ window.Quarto = {
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;">Horizonte</th>
-<th style="text-align: right;">AZT</th>
-<th style="text-align: right;">Placebo</th>
-<th style="text-align: right;">Diferencia</th>
-<th style="text-align: right;">En riesgo al corte (AZT / placebo)</th>
+<th style="text-align: right;">Meses</th>
+<th style="text-align: right;">RMST AZT</th>
+<th style="text-align: right;">RMST placebo</th>
+<th style="text-align: right;">Diferencia (IC del 95 %)</th>
+<th style="text-align: right;">En riesgo AZT / placebo</th>
 </tr>
 </thead>
 <tbody>
@@ -574,49 +614,77 @@ window.Quarto = {
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">5,75</td>
 <td style="text-align: right;">4,81</td>
-<td style="text-align: right;">0,94</td>
+<td style="text-align: right;">0,94 (−0,02 a 1,90)</td>
 <td style="text-align: right;">13 / 11</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">10,81</td>
-<td style="text-align: right;">7,56</td>
-<td style="text-align: right;">3,24</td>
-<td style="text-align: right;">8 / 4</td>
+<td style="text-align: right;"><strong>12</strong></td>
+<td style="text-align: right;"><strong>10,81</strong></td>
+<td style="text-align: right;"><strong>7,56</strong></td>
+<td style="text-align: right;"><strong>3,24 (0,82 a 5,66)</strong></td>
+<td style="text-align: right;"><strong>8 / 4</strong></td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">18</td>
 <td style="text-align: right;">15,47</td>
 <td style="text-align: right;">9,44</td>
-<td style="text-align: right;">6,03</td>
+<td style="text-align: right;">6,03 (1,97 a 10,10)</td>
 <td style="text-align: right;">6 / 2</td>
 </tr>
 </tbody>
 </table>
-<p>A los 18 meses solo quedan dos personas en riesgo en el grupo placebo. Mantengo los 12 meses como horizonte principal. La diferencia acumulada aumenta porque se integra durante más tiempo la separación entre las curvas. Por sí sola, esa subida no demuestra que el efecto del tratamiento aumente.</p>
+<p>Todas las duraciones se expresan en meses. Calculé las diferencias antes de redondear. A los seis meses el intervalo incluye el cero. A los 18 meses se acumula más tiempo de separación, pero solo quedan dos personas en riesgo en el grupo placebo. Una diferencia acumulada mayor no demuestra que la ventaja aumente con el tiempo.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Cálculo del área y de la incertidumbre
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Sumé los rectángulos bajo la curva escalonada hasta el horizonte <span class="math inline">\(\tau\)</span>. Para estimar la varianza, ponderé cada término de Greenwood por el cuadrado del área que queda desde ese evento hasta el corte.</p>
+<p><span class="math display">\[\widehat\mu(\tau)=\int_0^\tau \widehat S(t)\,dt,\qquad A_j=\int_{t_j}^\tau \widehat S(t)\,dt.\]</span></p>
+<p><span class="math display">\[\widehat V(\tau)=\sum_{t_j&lt;\tau} A_j^2\frac{d_j}{n_j(n_j-d_j)}.\]</span></p>
+<p>Para grupos independientes, el error típico de la diferencia es la raíz cuadrada de la suma de las dos varianzas. Los intervalos de Wald son aproximados y se calculan por separado para cada horizonte, sin ajuste por comparaciones múltiples.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11638402/">Referencia sobre la interpretación del RMST</a></p>
+</div>
+</div>
+</div>
 </section>
-</section>
-<section id="aplicaciones-en-seguros-y-análisis-de-riesgos" class="level2">
-<h2 class="anchored" data-anchor-id="aplicaciones-en-seguros-y-análisis-de-riesgos">Aplicaciones en seguros y análisis de riesgos</h2>
-<p>El mismo marco estadístico permite estudiar el tiempo hasta un siniestro, su resolución, la cancelación de una póliza o el impago. Por ejemplo, si una póliza sigue activa en la fecha del informe, su duración observada está censurada por la derecha y no debe registrarse como cancelación. Una curva de Kaplan–Meier estima la probabilidad de conservar una póliza durante un periodo; comparar curvas entre segmentos puede mostrar diferencias en patrones de retención.</p>
-<p>En la práctica, los riesgos competitivos, los siniestros repetidos, la entrada tardía, el ajuste por covariables y la censura informativa pueden requerir modelos más avanzados. Este proyecto ilustra las técnicas fundamentales; no ajusta un modelo asegurador ni estima riesgos de seguros a partir de datos clínicos.</p>
 </section>
 <section id="conclusiones-y-limitaciones" class="level2">
 <h2 class="anchored" data-anchor-id="conclusiones-y-limitaciones">Conclusiones y limitaciones</h2>
-<ul>
-<li>Tener en cuenta las diferencias de seguimiento cambia la interpretación de los recuentos de eventos observados.</li>
-<li>Los grupos tienen patrones de supervivencia estimada distintos en este caso histórico; el contraste log-rank apoya una diferencia durante el periodo observado.</li>
-<li>La incertidumbre aumenta considerablemente al disminuir el número en riesgo. Una curva plana tras el último fallecimiento no demuestra que los participantes restantes sobrevivan indefinidamente.</li>
-<li>La asignación aleatoria respalda una interpretación de efecto del tratamiento condicionada a la integridad del ensayo y a las hipótesis de censura; el pequeño tamaño muestral, la resolución mensual y la inferencia asintótica limitan la precisión.</li>
-</ul>
+<p>El grupo AZT presentó mayor supervivencia estimada al año. La diferencia al cumplir 12 meses describe la separación entre las curvas en esa fecha. La diferencia de RMST expresa esa separación acumulada en meses de supervivencia durante el primer año. El contraste log-rank evalúa las curvas a lo largo de todo el seguimiento.</p>
+<p>La interpretación supone que, dentro de cada grupo, las personas censuradas tienen una evolución posterior comparable a la de quienes siguen en observación. Los recuentos agregados no permiten comprobar ese supuesto. La muestra de 32 personas, el registro por meses y la escasez de observaciones finales limitan la precisión. Este ejercicio histórico tiene fines estadísticos y no sirve de guía para decisiones clínicas actuales.</p>
 </section>
-<section id="reproducibilidad" class="level2">
-<h2 class="anchored" data-anchor-id="reproducibilidad">Reproducibilidad</h2>
-<p><strong>Cómo seguir el script.</strong> Guarda el CSV y el archivo R juntos y ejecuta <code>Rscript reproduce-survival.R</code> desde esa carpeta. Primero comprueba que los recuentos encajen de un mes al siguiente. Después compara las curvas, la tabla actuarial y los tiempos medios restringidos. El gráfico se guarda en <code>survival-comparison.pdf</code>.</p>
-<p><a href="risk-set-counts.csv">Descargar datos agregados</a> · <a href="reproduce-survival.R">Descargar código R</a>.</p>
-<p>El fichero agregado registra los números en riesgo, fallecimientos y censuras por tratamiento y mes observado, reconstruidos de la tabla original tras la censura administrativa. No contiene identificadores ni fechas originales de entrada y salida. El script calcula Kaplan–Meier, intervalos de Greenwood, tabla actuarial, log-rank y RMST a 6, 12 y 18 meses con R base. Debe ejecutarse desde el directorio que contiene el CSV. Las figuras y resultados se recalcularon independientemente en Python con los mismos recuentos; el script R no se ha ejecutado en el entorno disponible.</p>
-<p><em>Fuente: Amalia Huggias Henche, trabajo del Máster en Estadística Aplicada de la Universidad de Granada, 6 de diciembre de 2026. Ejercicio clínico histórico sin identificador externo del ensayo en el informe. El RMST, los materiales agregados y los gráficos actualizados son ampliaciones posteriores para el portfolio.</em></p>
-<p><em>Las figuras y los archivos descargables se conservan en su idioma original.</em></p>
+<section id="otras-aplicaciones-del-análisis-de-supervivencia" class="level2">
+<h2 class="anchored" data-anchor-id="otras-aplicaciones-del-análisis-de-supervivencia">Otras aplicaciones del análisis de supervivencia</h2>
+<p>Una suscripción activa al cerrar un informe plantea el mismo problema. Sabemos cuánto tiempo ha permanecido el cliente, aunque todavía desconozcamos cuándo se dará de baja. Este enfoque también permite estudiar el tiempo hasta el impago de un préstamo, la cancelación de una póliza o el fallo de una máquina.</p>
+</section>
+<section id="código-datos-y-reproducibilidad" class="level2">
+<h2 class="anchored" data-anchor-id="código-datos-y-reproducibilidad">Código, datos y reproducibilidad</h2>
+<p><a href="risk-set-counts.csv">Datos agregados (.csv)</a> · <a href="reproduce-survival.R">Análisis en R</a> · <a href="figures.py">Gráficas de la web en Python</a></p>
+<p>El trabajo original utilizó el paquete <code>survival</code> con datos individuales. Para el portfolio reconstruí los recuentos mensuales por grupo después del cierre administrativo. El CSV permite reproducir las estimaciones desde ese punto. No contiene identificadores ni fechas individuales.</p>
+<p>Guarda el CSV y el script de R en la misma carpeta. Desde su terminal, ejecuta <code>Rscript reproduce-survival.R</code>. El script utiliza R base, comprueba los recuentos, muestra las estimaciones y genera <code>rmst-results.csv</code> y <code>survival-comparison.pdf</code>. Este es el fragmento que calcula las curvas a partir de los recuentos.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>km <span class="ot">&lt;-</span> <span class="cf">function</span>(z) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> z[<span class="fu">order</span>(z<span class="sc">$</span>month), ]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> z<span class="sc">$</span>at_risk; d <span class="ot">&lt;-</span> z<span class="sc">$</span>deaths</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  z<span class="sc">$</span>survival <span class="ot">&lt;-</span> <span class="fu">cumprod</span>(<span class="dv">1</span> <span class="sc">-</span> d<span class="sc">/</span>n)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  greenwood <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(d<span class="sc">/</span>(n<span class="sc">*</span>(n<span class="sc">-</span>d)))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  z<span class="sc">$</span>se <span class="ot">&lt;-</span> z<span class="sc">$</span>survival <span class="sc">*</span> <span class="fu">sqrt</span>(greenwood)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  z<span class="sc">$</span>lower <span class="ot">&lt;-</span> z<span class="sc">$</span>survival <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">qnorm</span>(.<span class="dv">975</span>)<span class="sc">*</span><span class="fu">sqrt</span>(greenwood))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  z<span class="sc">$</span>upper <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="dv">1</span>, z<span class="sc">$</span>survival <span class="sc">*</span> <span class="fu">exp</span>(<span class="fu">qnorm</span>(.<span class="dv">975</span>)<span class="sc">*</span><span class="fu">sqrt</span>(greenwood)))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  z</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">km</span>(<span class="fu">subset</span>(counts, group <span class="sc">==</span> <span class="st">"AZT"</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">km</span>(<span class="fu">subset</span>(counts, group <span class="sc">==</span> <span class="st">"Placebo"</span>))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(a<span class="sc">$</span>month,b<span class="sc">$</span>month))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Para regenerar las ocho figuras de la web, ejecuta <code>python figures.py</code> en la misma carpeta con NumPy, SciPy y Matplotlib instalados. Las cuatro trayectorias del primer gráfico son ejemplos ficticios. Las demás figuras utilizan los recuentos del CSV.</p>
+<p><em>Fuente del ejercicio. Amalia Huggias Henche, Máster en Estadística Aplicada, Universidad de Granada, 6 de diciembre de 2026. El informe original no incluye un identificador externo del ensayo. El RMST, sus intervalos, los gráficos y los materiales para reproducir los cálculos se incorporaron al portfolio posteriormente.</em></p>
 <hr>
 <p><a href="../../projects-es.html" class="work-link">← Volver a proyectos</a></p>
 
