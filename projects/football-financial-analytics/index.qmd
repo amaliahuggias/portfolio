@@ -10,6 +10,7 @@ format:
 execute:
   enabled: false
 resources:
+- datos-laliga.xlsx
 - dashboard.pbix
 - presentation.pptx
 - technical-annex.docx
@@ -29,7 +30,9 @@ toc-depth: 2
 
 [Can a club double its revenue and still depend on player sales?]{.work-question}
 
-I built a Power BI dashboard for two fictional clubs in a LALIGA case spanning 2019/20 to 2023/24. Club 5 grew while EBIT before transfers stayed negative. At Club 7, costs fell much less than revenue after the second relegation.
+Using a [fictional financial dataset provided by LALIGA](datos-laliga.xlsx), I compared the financial performance of two football clubs over five seasons, from 2019/20 to 2023/24.
+
+Club 5 stayed in the first division, while Club 7 was relegated twice. To understand how each club responded to changes in revenue, I built an interactive Power BI dashboard. I compared trends in turnover and squad costs and examined how much each club’s profitability depended on player transfers.
 
 :::: {.work-facts}
 
@@ -122,7 +125,7 @@ Commercial income increased from €5.62m to €11.12m, advertising from €2.42
 
 The first relegation coincided with an 83.0% reduction in turnover, from €71.10m to €12.11m. After returning to the first division, turnover recovered to €56.86m, before falling by another 69.0% in 2023/24. Across the four intervals, CAGR was −29.7%, but the individual seasonal changes are more informative than that smoothed rate.
 
-Between 2022/23 and 2023/24, broadcasting income dropped from €37.44m to €7.75m, accounting for approximately 77.1% of the total decline in turnover. Broadcasting's share fell to 44.8%. **A lower dependence ratio does not necessarily mean better diversification:** here the numerator collapsed rather than other sources replacing it sufficiently.
+Between 2022/23 and 2023/24, broadcasting income dropped from €37.44m to €7.75m, accounting for approximately 77.1% of the total decline in turnover. Broadcasting's share fell to 44.8%. A lower dependence ratio does not necessarily mean better diversification: here the numerator collapsed rather than other sources replacing it sufficiently.
 
 ![Power BI revenue breakdown for Club 7.](club7-revenue-web-en.png){width=760px}
 
@@ -196,36 +199,18 @@ Club 5 achieved positive net income in three seasons, with cumulative losses of 
 
 For an annual club monitoring process, I would prioritize revenue concentration, the relationship between expenditure and revenue changes, operating results before transfers, and persistent negative normalized EBIT. Rather than judging clubs by one indicator, the dashboard supports interpretation across financial and sporting dimensions.
 
-## Artificial intelligence and annual reporting
-
-### Implemented: AI-assisted technical review
-
-I used ChatGPT to review the Power Query M transformations and identify a scalability issue: financial amounts were initially typed through a fixed list of season columns. The suggested change was to apply numeric conversion to the single amount column **after** unpivoting. I implemented the change while retaining the existing query dependencies. AI supported technical review; it did not replace my economic analysis or independently validate the accounts.
-
-### Proposed: an annual financial early-warning workflow
-
-1. The analyst refreshes the source, runs quality checks and updates Power BI.
-2. Numerical rules identify unusual movements or recurring imbalances (e.g., turnover decline above 30%, squad expenditure above 100% of turnover, or negative EBIT excluding transfers for three consecutive seasons).
-3. An approved AI tool receives a structured summary of the indicators and flags, proposes explanations and drafts an initial report.
-4. An analyst checks the explanations against the source accounts and sporting context before issuing recommendations.
-
-The proposed thresholds are illustrative analytical triggers, not regulatory limits. The AI-assisted alert system was not implemented as part of this prototype. Confidentiality, false positives and unsupported causal explanations require human supervision.
-
 ## Scope and limitations
 
 This is a descriptive comparative case using two fictional clubs and five seasons, not a causal or forecasting study. Other sporting and commercial factors, including the unusual context of 2019/20 and 2020/21, may contribute to the observed changes. The approximate CPD ratio is not LALIGA's official squad-cost limit. No balance sheet or cash-flow statement was available; profitability is therefore not evidence of liquidity, indebtedness or solvency.
 
 ## Project materials
 
-- [Editable Power BI dashboard (.pbix)](dashboard.pbix)
-- [Executive presentation (.pptx)](presentation.pptx)
-- [Technical annex (.docx)](technical-annex.docx)
+- [Financial data and data dictionary (.xlsx)](datos-laliga.xlsx) — The workbook contains the fictional data provided by LALIGA and a dictionary showing how financial items are grouped.
+- [Interactive Power BI dashboard (.pbix)](dashboard.pbix) — The three pages let you compare the clubs’ financial performance over time, examine how player transfers affected profitability and review key strategic indicators.
+- [Executive presentation (.pptx)](presentation.pptx) — Summarises the main findings and recommendations for each club.
+- [Technical appendix (.docx)](technical-annex.docx) — Explains how I prepared the data and structured the model to accommodate new seasons.
 
-The dashboard contains three report pages (economic evolution, profitability and transfers, and strategic comparison). It can be opened in Power BI Desktop; refreshing the source may require updating its local file connection. The original case brief, raw workbook and private presentation notes are not included in this page's downloads.
-
-*Source: fictional financial workbook supplied for the LALIGA practical case, original Power BI presentation and technical annex, and the author's economic analysis notes. Comparative charts have been recalculated from the workbook for this portfolio adaptation.*
-
-*The Power BI charts retain the original figures. The total lines are teal for Club 5 and orange for Club 7. Each bar colour represents the same category across both clubs. The downloadable files are provided in their original format.*
+Open the dashboard in **Power BI Desktop** to explore the results. To refresh the data, you may need to update the file path in the data source settings to point to the downloaded workbook.
 
 ---
 
