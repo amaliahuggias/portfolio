@@ -11,9 +11,7 @@ execute:
   enabled: false
 lightbox: true
 lang: es
-description-meta: F9 tuvo la mayor proporción de retrasos, pero EV acumuló muchas
-  más llegadas tardías. Comparé también el tiempo necesario para obtener los mismos
-  indicadores en Python.
+description-meta: Comparación de Pandas y Polars en el análisis de los retrasos de 336.776 vuelos con salida de Nueva York en 2013.
 toc-depth: 2
 ---
 
@@ -21,11 +19,13 @@ toc-depth: 2
 [EN](index.qmd){lang=en hreflang=en .language-other}  /  [ES]{.language-current lang=es}
 :::
 
-[Análisis de datos · Python]{.work-tag}
+[Análisis de datos · Python y R]{.work-tag}
 
-[¿Qué aerolínea conviene priorizar si se quiere reducir el número de retrasos?]{.work-question}
+[¿Qué biblioteca de Python tarda menos en analizar 336.776 vuelos?]{.work-question}
 
-En las salidas desde Nueva York de 2013, **F9 registró la tasa más alta** (37,30 %). EV tuvo una tasa inferior (31,36 %), pero operó muchos más vuelos. Para decidir dónde actuar comparé tasas y volúmenes. Después medí el coste de obtener esos indicadores con Pandas y Polars.
+Para comparar el rendimiento de **Pandas y Polars**, analicé los retrasos de llegada de 336.776 vuelos con salida prevista desde Nueva York en 2013. Con ambas bibliotecas calculé, para cada aerolínea, el porcentaje de vuelos que llegaron con más de 15 minutos de retraso, el retraso medio y su desviación típica.
+
+Desarrollé el proyecto en **RStudio**. Utilicé R para preparar y exportar los datos de `nycflights13` y Python para repetir las mismas operaciones de limpieza y agregación con ambas bibliotecas. Tras comprobar que los resultados eran equivalentes, comparé los tiempos de ejecución de Pandas y de los dos modos de Polars, inmediato (*eager*) y diferido (*lazy*).
 
 :::: {.work-facts}
 
@@ -51,11 +51,38 @@ con más de 15 min de retraso entre los observados
 
 
 
-[Ir a resultados ↓](#results){.btn .btn-primary .home-action} [Código en Python](analysis.py){.btn .btn-outline-primary .home-action}
+[Comparar tiempos ↓](#benchmark){.btn .btn-primary .home-action} [Código en Python](analysis.py){.btn .btn-outline-primary .home-action}
 
-## Preparación de datos e indicadores
+## Preparación de los datos
 
-Solo se necesitan la aerolínea y el retraso de llegada (minutos). De 336.776 filas, 9.430 no tienen retraso de llegada registrado (2,80 %), por lo que se conservan 327.346. Un valor ausente no equivale a retraso cero y puede estar relacionado con cancelaciones o desvíos. Se define como retrasado un vuelo que llega más de 15 minutos tarde. Hay 77.630 vuelos de este tipo, un 23,71 % de los que tienen información de llegada. Los indicadores por grupo son recuento, media, desviación típica y porcentaje de retrasos.
+Seleccioné dos columnas de `nycflights13`, el código de la aerolínea (`carrier`) y la diferencia en minutos entre la hora real de llegada y la prevista (`arr_delay`). Un valor negativo indica que el vuelo llegó antes de lo previsto. Conté como retraso toda llegada que superó los 15 minutos de demora. Un vuelo que llegó exactamente 15 minutos tarde quedó fuera de ese recuento.
+
+### ¿Cómo influyen los 9.430 registros incompletos?
+
+De los 336.776 vuelos, 327.346 tenían información de llegada (**97,20 %**). Entre ellos, 77.630 llegaron con más de 15 minutos de retraso. Para comprobar cómo afectaban los datos ausentes al resultado, comparé tres formas de calcular el porcentaje.
+
+| Indicador | Cálculo | Resultado |
+|---|---:|---:|
+| Retrasos entre las llegadas registradas | 77.630 / 327.346 | **23,71 %** |
+| Retrasos confirmados sobre el total de vuelos | 77.630 / 336.776 | 23,05 % |
+| Retrasos o falta de información sobre el total de vuelos | 87.060 / 336.776 | 25,85 % |
+
+Para comparar la puntualidad de las aerolíneas utilicé el **23,71 %** como referencia. El segundo cálculo mantiene el número de retrasos y amplía el denominador. Por eso el porcentaje baja al 23,05 %.
+
+En el tercer cálculo incluí los 9.430 vuelos sin dato como posibles incidencias. La diferencia de **2,80 puntos porcentuales** respecto al segundo cálculo refleja el peso de esos registros. El 25,85 % combina dos situaciones distintas. Para saber cuántas correspondieron a cancelaciones o desvíos habría que consultar esos datos por separado.
+
+## Retrasos por aerolínea {#results}
+
+### ¿Qué medí y cómo lo calculé?
+
+Agrupé los vuelos con información de llegada por aerolínea y calculé cuatro indicadores.
+
+- **Volumen de vuelos.** Conté las llegadas registradas de cada compañía. Este recuento sirve de base para calcular su tasa de retrasos.
+- **Frecuencia.** Dividí el número de llegadas con más de 15 minutos de retraso entre el volumen de vuelos de la compañía y multipliqué el resultado por 100.
+- **Desfase medio.** Calculé la media de los minutos de adelanto o retraso de todas las llegadas registradas, incluidas las puntuales. Los adelantos pueden compensar las demoras.
+- **Variabilidad.** Calculé la desviación típica muestral (DT) de esos minutos. Una DT más alta indica mayor dispersión en torno a la media.
+
+Este fragmento muestra cómo calculé los indicadores con los dos modos de ejecución de Polars.
 
 ```python
 import polars as pl
@@ -71,21 +98,19 @@ def summarize(frame):
                  (100*pl.col("late").mean()).alias("late_pct"))
             .sort("carrier"))
 
-eager = summarize(pl.read_csv("flights.csv"))
+eager = summarize(pl.read_csv("flights.csv", columns=["carrier", "arr_delay"]))
 lazy = summarize(pl.scan_csv("flights.csv")).collect()
 ```
 
-## Ampliación del portfolio · ¿Cómo influyen los 9.430 registros incompletos?
+### ¿Qué diferencias hubo entre las aerolíneas?
 
-Si el objetivo operativo es contar llegadas con más de 15 minutos de retraso, mantengo el **23,71 %** entre vuelos con información. Para supervisar el servicio completo también mostraría la cobertura del dato de llegada (97,20 %).
+En **9 de las 16 aerolíneas**, la tasa de retrasos superó el 23,71 % del conjunto de vuelos. La línea discontinua marca esa referencia, calculada dando el mismo peso a cada vuelo. En naranja se destacan F9 y EV para comparar cómo influye el volumen de vuelos en la interpretación de las tasas.
 
-Sobre las 336.776 filas, los retrasos confirmados representan el **23,05 %**. Si para una prueba de sensibilidad se contara además cada llegada sin dato como incidencia, el indicador subiría al **25,85 %**. Este segundo escenario mezcla retrasos y registros incompletos. Antes de comparar aerolíneas revisaría por separado cancelaciones y desvíos.
+![](delays-es.svg){fig-alt="F9 tuvo la mayor tasa de retrasos, un 37,30 %. EV ocupó el cuarto lugar, con un 31,36 %. HA registró la menor tasa, un 12,57 %." width=760px}
 
-## Resultados operativos {#results}
+La tabla añade el número de vuelos, el desfase medio y la desviación típica para cada aerolínea.
 
-![Porcentaje de vuelos retrasados por aerolínea, según los agregados originales.](carrier-delay-share.png){width=760px}
-
-| Aerolínea | Vuelos válidos | Retraso medio (min) | DT (min) | Porcentaje de retraso |
+| Aerolínea | Vuelos con datos | Media (min) | DT (min) | Más de 15 min |
 |---|---:|---:|---:|---:|
 | F9 | 681 | 21,92 | 61,65 | 37,30 % |
 | FL | 3.175 | 20,12 | 54,09 | 33,54 % |
@@ -104,38 +129,61 @@ Sobre las 336.776 filas, los retrasos confirmados representan el **23,05 %**. Si
 | AS | 709 | -9,93 | 36,48 | 14,39 % |
 | HA | 342 | -6,92 | 75,13 | 12,57 % |
 
-F9 presenta el mayor porcentaje y retraso medio, mientras que AS y HA llegan de media antes de la hora prevista. Sin embargo, HA tiene la mayor desviación típica (75,13 minutos) y OO solo cuenta con 29 vuelos válidos. Los tamaños muestrales y la variabilidad son muy distintos. Si la prioridad de un gestor es el número de incidencias, debe prestar atención a EV, que tiene un volumen de vuelos mucho mayor que F9. Multiplicar los porcentajes de retraso por los volúmenes cambia la clasificación respecto a usar únicamente las tasas. Son comparaciones descriptivas, no evidencia de que la aerolínea cause el retraso; pueden intervenir las rutas, el tiempo meteorológico, el aeropuerto y la hora de salida.
+**Frecuencia y retraso medio.** F9 registró la tasa más alta (37,30 %) y el mayor retraso medio (21,92 minutos). En cambio, YV y EV tuvieron tasas casi idénticas, separadas por solo 0,07 puntos porcentuales, aunque EV registró casi 94 veces más vuelos.
 
-Para priorizar, las cifras redondeadas implican aproximadamente 16.030 llegadas con retraso de EV (51.108 × 31,36 %) frente a unas 254 de F9 (681 × 37,30 %). Esta última tiene una tasa peor, pero EV representa un número mucho mayor de incidencias. Un equipo de operaciones elegiría prioridades diferentes según busque reducir la tasa o el número total de retrasos. Los recuentos son aproximaciones obtenidas de porcentajes redondeados.
+**Media y variabilidad.** Los vuelos de HA llegaron de media 6,92 minutos antes de lo previsto. Aun así, HA presentó la mayor dispersión (75,13 minutos), más del doble que AS (36,48 minutos). Ambas compañías llegaron antes de lo previsto en promedio, pero los tiempos de AS fueron más regulares.
 
-## Comparación de rendimiento computacional
+**Tamaño de la muestra.** OO contó con solo 29 vuelos. Con ese volumen, un único vuelo que pasara de puntual a retrasado modificaría la tasa en 3,45 puntos porcentuales. Su posición en la clasificación es especialmente sensible a unos pocos casos.
 
-En el trabajo se comparó la misma selección de columnas y agregación con Pandas y Polars, se verificó la equivalencia de los resultados mediante `assert_frame_equal` y se cronometraron cinco repeticiones por método utilizando la mediana. La evaluación diferida (lazy) construye una consulta optimizada antes de ejecutarla, lo que permite anticipar la selección de columnas y los filtros.
+### ¿Qué aerolínea conviene priorizar?
 
-| Implementación | Mediana (segundos) | Aceleración frente a Pandas |
-|---|---:|---:|
-| Pandas | 0,2010 | 1,00× |
-| Polars eager | 0,0345 | 5,83× |
-| Polars lazy | 0,0218 | 9,21× |
+- **Para reducir la proporción de vuelos retrasados dentro de una compañía**, empezaría por F9. Su tasa superó la del conjunto en 13,59 puntos porcentuales.
+- **Para reducir el número total de retrasos**, investigaría primero EV. Al multiplicar el volumen de vuelos por las tasas redondeadas, se estiman unos 16.030 retrasos en EV frente a 254 en F9. Con el mismo volumen de vuelos, una reducción de un punto porcentual equivaldría a unos 511 retrasos menos en EV y a unos 7 en F9.
+- **Para estudiar la regularidad de las llegadas**, revisaría la distribución de los tiempos de HA. Su elevada desviación típica podría deberse a unos pocos retrasos extremos o a una dispersión más generalizada.
 
-![Medianas de los tiempos de ejecución del experimento original.](benchmark.png){width=620px}
+## Rendimiento de Pandas y Polars {#benchmark}
 
-## Conclusiones y limitaciones
+### ¿Cómo medí el tiempo de ejecución?
 
-Los indicadores operativos distinguen la frecuencia de los retrasos de su magnitud media. Para extraer conclusiones sobre el rendimiento de las compañías convendría estratificar por ruta y condiciones operativas, e investigar los resultados de llegada ausentes. En el equipo y tarea originales, Polars lazy obtuvo la menor mediana manteniendo resultados equivalentes. Es evidencia para esa carga de trabajo, no una garantía de velocidad universal. Una comparación en producción debería registrar versiones, hardware, estado de caché y consumo de memoria, y probar archivos mayores y formatos alternativos.
+Comparé el tiempo necesario para leer el CSV, seleccionar las dos columnas, excluir los valores ausentes, calcular los indicadores y ordenar los resultados por aerolínea. La exportación desde R quedó fuera de la medición.
 
-## Reproducibilidad
+En el modo *eager*, Polars ejecuta cada operación a medida que se solicita. En el modo *lazy*, construye un plan de consulta que puede optimizar antes de ejecutarlo con `collect()`. Incluí esa ejecución en el tiempo medido.
 
-Datos: [nycflights13](https://cran.r-project.org/package=nycflights13). En R, `write.csv(nycflights13::flights, "flights.csv", row.names=FALSE, na="")` genera el fichero de entrada del procedimiento Python. El [código de reproducción](analysis.py) contiene los mismos indicadores y estructura de comparación. No se ejecuta al generar la web; los tiempos aquí presentados proceden del informe original.
+Antes de cronometrar las consultas, comprobé con `assert_frame_equal` que los tres métodos producían resultados equivalentes dentro de la tolerancia numérica establecida. Ejecuté cada método cinco veces y tomé la **mediana**, el valor central de los cinco tiempos ordenados, para limitar la influencia de una ejecución excepcionalmente lenta o rápida.
 
-### Guía de ejecución
+### Resultados de la comparación
 
-Ejecuta `Rscript export-flights.R` y después `python analysis.py` en la misma carpeta. El script de R ampliado para esta web muestra los recuentos por aerolínea antes de exportar el CSV. Comprueba primero que los vuelos válidos y los retrasos coincidan entre ambos lenguajes y compara después los tiempos de Python.
+| Método | Mediana (ms) | Aceleración respecto a Pandas | Reducción del tiempo |
+|---|---:|---:|---:|
+| Pandas | 201,0 | 1,00× | — |
+| Polars *eager* | 34,5 | 5,83× | 82,8 % |
+| Polars *lazy* | 21,8 | 9,22× | 89,2 % |
 
-[Exportación de datos (R)](export-flights.R) · [Entorno e instrucciones](reproduction.txt). La comparación debe repetirse en el equipo del lector en lugar de dar por garantizados los tiempos históricos.
+![](times-es.svg){fig-alt="La mediana bajó de 201 milisegundos con Pandas a 34,5 con Polars eager y 21,8 con Polars lazy." width=760px}
 
+Calculé la aceleración dividiendo la mediana de Pandas entre la de cada método. Tanto la aceleración como el ahorro porcentual se basan en las medianas redondeadas de la tabla.
 
-*Las figuras y los archivos descargables se conservan en su idioma original.*
+### ¿Qué significan estas diferencias?
+
+El mayor ahorro se produjo al pasar de Pandas a Polars *eager*, con **166,5 ms menos por consulta**. El modo *lazy* redujo el tiempo otros **12,7 ms**, un 36,8 % respecto a *eager*. La prueba midió el tiempo total de cada consulta, por lo que no permite atribuir esa diferencia a una optimización concreta.
+
+Para una consulta aislada, los tres métodos tardaron alrededor de dos décimas de segundo o menos. En un proceso repetitivo, el ahorro puede acumularse. Por ejemplo, si los tiempos se mantuvieran en 1.000 ejecuciones consecutivas, Polars *lazy* ahorraría unos **3 minutos** frente a Pandas. Esta cifra es una proyección a partir de las medianas.
+
+## Conclusiones y límites del análisis
+
+F9 destacó por la frecuencia de los retrasos y EV por el número de vuelos afectados. Para explicar las diferencias entre compañías habría que comparar vuelos en condiciones similares de ruta, aeropuerto, horario y meteorología. También convendría comprobar si la falta de datos de llegada afectó más a unas compañías que a otras.
+
+Polars *lazy* obtuvo el menor tiempo mediano en esta consulta. Para elegir una biblioteca para otro proyecto, repetiría la prueba con los archivos y el equipo previstos y mediría también el consumo de memoria.
+
+## Cómo reproducir el análisis
+
+Utilicé los datos de [nycflights13](https://cran.r-project.org/package=nycflights13). Los tiempos publicados proceden del experimento original. La web no ejecuta la prueba al generarse.
+
+1. Ejecuta `Rscript export-flights.R` para comprobar los recuentos por aerolínea y generar `flights.csv`.
+2. En la misma carpeta, ejecuta `python analysis.py` para verificar los resultados y medir los tiempos en tu equipo.
+3. Comprueba que los totales de R y Python coinciden antes de interpretar los tiempos.
+
+[Exportación en R](export-flights.R) · [Análisis en Python](analysis.py) · [Entorno e instrucciones](reproduction.txt)
 
 ---
 
