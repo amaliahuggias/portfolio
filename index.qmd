@@ -28,6 +28,102 @@ Seville, Spain
 
 ::::
 
+## Technical skills
+
+```{=html}
+<style>
+.home-skills {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1rem 1.6rem;
+  margin:1.1rem 0 1.6rem;
+}
+.home-skills .skill-group {min-width:0;}
+.home-skills .skill-heading {
+  margin:0 0 .45rem;
+  font-size:.96rem;
+  font-weight:650;
+  line-height:1.3;
+  color:#164e58;
+}
+.home-skills ul {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem;
+  padding:0;
+  margin:0;
+  list-style:none;
+}
+.home-skills li {
+  margin:0;
+  padding:.17rem .55rem;
+  border-radius:.4rem;
+  background:#e9f4f2;
+  color:#154f59;
+  font-size:.84rem;
+  line-height:1.4;
+  font-weight:500;
+}
+@media (max-width: 700px) {
+  .home-skills {grid-template-columns:1fr;gap:.9rem;}
+}
+@media print {
+  .home-skills {grid-template-columns:1fr 1fr;}
+  .home-skills .skill-group {break-inside:avoid;}
+}
+</style>
+<div class="home-skills">
+  <div class="skill-group">
+    <h3 class="skill-heading" id="skills-0">Programming and statistics</h3>
+    <ul aria-labelledby="skills-0">
+      <li>R</li>
+      <li>Python</li>
+      <li>MATLAB</li>
+      <li>Java</li>
+      <li>FreeFem++</li>
+      <li>NumPy</li>
+      <li>R Markdown</li>
+    </ul>
+  </div>
+  <div class="skill-group">
+    <h3 class="skill-heading" id="skills-1">Data analysis and business intelligence</h3>
+    <ul aria-labelledby="skills-1">
+      <li>Power BI</li>
+      <li>Power Query</li>
+      <li>DAX</li>
+      <li>Advanced Excel</li>
+      <li>pandas</li>
+      <li>Polars</li>
+      <li>Matplotlib</li>
+      <li>ETL</li>
+    </ul>
+  </div>
+  <div class="skill-group">
+    <h3 class="skill-heading" id="skills-2">AI and data tools</h3>
+    <ul aria-labelledby="skills-2">
+      <li>scikit-learn</li>
+      <li>Elasticsearch</li>
+      <li>Big Data</li>
+      <li>RAG</li>
+      <li>MCP</li>
+    </ul>
+  </div>
+  <div class="skill-group">
+    <h3 class="skill-heading" id="skills-3">Development and automation</h3>
+    <ul aria-labelledby="skills-3">
+      <li>Git</li>
+      <li>GitHub</li>
+      <li>Quarto</li>
+      <li>Postman</li>
+      <li>Selenium</li>
+      <li>n8n</li>
+      <li>Spring Boot</li>
+      <li>REST APIs</li>
+    </ul>
+  </div>
+</div>
+```
+
 ## Featured projects
 
 :::: {.featured-grid}
@@ -56,7 +152,7 @@ My Mathematics bachelor's thesis on the theoretical foundations and empirical re
 
 [Explore all four projects](projects.qmd){.btn .btn-outline-primary .home-action}
 
-## Areas of expertise
+## Areas of study
 
 :::: {.expertise-grid}
 
@@ -92,21 +188,6 @@ Predictive modelling, model evaluation, deep learning, diffusion models, RAG, em
 
 
 ::::
-
-## Technical skills
-
-::: {.skills-section}
-**Programming & statistical computing:** R, Python, MATLAB, Java, FreeFem++.
-
-**Python libraries:** NumPy, Pandas, Polars, Matplotlib, Scikit-learn.
-
-**Business intelligence:** Power BI, Power Query, DAX, Advanced Excel.
-
-**Data & AI tools:** Elasticsearch, ETL, Big Data, RAG, MCP.
-
-
-**Development & reproducibility:** Git, GitHub, Quarto, R Markdown, Postman, Selenium, n8n, Spring Boot, REST APIs.
-:::
 
 ## About me
 
