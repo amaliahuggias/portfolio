@@ -61,37 +61,79 @@ life$censored <- sapply(life$start,function(t) sum(pooled$censored[pooled$month>
 life$at_risk <- pooled$at_risk[1]-c(0,head(cumsum(life$deaths+life$censored),-1))
 life$survival <- cumprod(1-life$deaths/(life$at_risk-life$censored/2))
 print(life)
-# 5. Ampliación del portfolio: tiempo medio restringido ---------------------
-# Sumamos rectángulos bajo la curva escalonada hasta tau. Este resultado
-# está en meses y no extrapola la supervivencia más allá del corte.
-rmst <- function(z, tau=12) {
-  stopifnot(tau > 0, tau <= max(z$month))
-  i <- z$month < tau
-  sum(diff(c(0,z$month[i],tau))*c(1,z$survival[i]))
+# Comparar la tabla actuarial con Kaplan-Meier en el mismo límite.
+# El intervalo [0,6) no contiene los dos fallecimientos del mes 6.
+S_at <- function(z, t, before=FALSE) {
+  keep <- if (before) z$month < t else z$month <= t
+  tail(c(1, z$survival[keep]), 1)
 }
-# El horizonte principal es 12 meses. Los otros dos muestran sensibilidad.
-# Imprimir los tamaños en riesgo ayuda a interpretar la menor precisión final.
-print(do.call(rbind, lapply(c(6,12,18), function(t) {
-  data.frame(month=t, AZT=rmst(a,t), placebo=rmst(b,t),
-             difference=rmst(a,t)-rmst(b,t),
-             risk_AZT=a$at_risk[a$month==t],
-             risk_placebo=b$at_risk[b$month==t])
-})))
+cuts <- c(6,12,18,24)
+print(data.frame(month=cuts, actuarial=life$survival[1:4],
+  KM_before=sapply(cuts, function(t) S_at(pooled,t,TRUE)),
+  KM_inclusive=sapply(cuts, function(t) S_at(pooled,t))))
+print(sapply(curves,function(z) z$month[which(z$survival<=0.5)[1]]))
+# NA indica que la curva no alcanza el 50 %.
+print(data.frame(month=cuts, difference_pp=100*sapply(cuts,function(t)
+  S_at(a,t)-S_at(b,t))))
 
-# 6. Dibujar ambas curvas --------------------------------------------------
-# Las cruces señalan meses con censura. Las líneas punteadas indican IC del 95 %.
-pdf("survival-comparison.pdf", width = 8, height = 5)
+# 5. Tiempo medio restringido (RMST) y varianza de Greenwood ---------------
+# Cada rectángulo tiene anchura igual al tiempo entre dos observaciones
+# y altura igual a la supervivencia vigente durante ese intervalo.
+restricted <- function(z, tau) {
+  stopifnot(tau > 0, tau <= max(z$month))
+  u <- z[z$month < tau, ]
+  widths <- diff(c(0, u$month, tau))
+  areas <- widths * c(1, u$survival)
+  # Para cada evento se acumula el área restante desde ese mes hasta tau.
+  remaining <- rev(cumsum(rev(areas)))[-1]
+  inc <- with(u, deaths/(at_risk*(at_risk-deaths)))
+  variance <- sum(remaining^2 * inc)
+  # Segunda comprobación mediante la covarianza entre alturas de la curva.
+  g <- c(0,cumsum(inc))
+  check <- sum(outer(areas,areas) * outer(g,g,pmin))
+  stopifnot(abs(variance-check) < 1e-9)
+  list(mean=sum(areas), variance=variance)
+}
+compare_rmst <- function(tau) {
+  x <- restricted(a,tau)
+  y <- restricted(b,tau)
+  delta <- x$mean - y$mean
+  # Grupos independientes. IC de Wald puntual, aproximado en muestra pequeña.
+  se <- sqrt(x$variance + y$variance)
+  margin <- qnorm(.975)*se
+  data.frame(month=tau, AZT=x$mean, placebo=y$mean, difference=delta,
+             se=se, lower=delta-margin, upper=delta+margin,
+             risk_AZT=a$at_risk[a$month==tau],
+             risk_placebo=b$at_risk[b$month==tau])
+}
+results <- do.call(rbind,lapply(c(6,12,18), compare_rmst))
+print(results)
+stopifnot(abs(results$difference[2]-3.243055556)<1e-7,
+          abs(results$lower[2]-0.82266226)<1e-6,
+          abs(results$upper[2]-5.66344885)<1e-6,
+          sum(pooled$deaths)==15, sum(pooled$censored)==17)
+write.csv(results, "rmst-results.csv", row.names=FALSE)
+
+# 6. PDF de control. La versión web se genera con figures.py --------------
+# Para obtener las etiquetas en inglés, usar Rscript reproduce-survival.R en
+en <- "en" %in% commandArgs(trailingOnly=TRUE)
+pdf("survival-comparison.pdf", width=8, height=5)
 plot_km <- function(z,col,add=FALSE) {
-  x <- c(0,z$month); y <- c(1,z$survival)
-  if (!add) plot(x,y,type="n",ylim=c(0,1),xlim=c(0,24),
-    xlab="Months since entry",ylab="Estimated survival probability")
+  x <- c(0,z$month)
+  if (!add) {
+    plot(x,c(1,z$survival),type="n",ylim=c(0,1),xlim=c(0,24),
+         xlab=if(en) "Months since enrolment" else "Meses desde la entrada",
+         ylab=if(en) "Estimated survival" else "Supervivencia estimada")
+    abline(h=.5,v=12,lty=2,col="grey70")
+  }
   lines(x,c(1,z$lower),type="s",lty=3,col=col)
   lines(x,c(1,z$upper),type="s",lty=3,col=col)
-  lines(x,y,type="s",lwd=2,col=col)
-  points(z$month[z$censored>0],z$survival[z$censored>0],pch=3,col=col)
+  lines(x,c(1,z$survival),type="s",lwd=2,col=col)
+  j <- z$censored>0
+  points(z$month[j],z$survival[j],pch=3,col=col)
 }
-plot_km(a,"#155B68")
-plot_km(b,"#B65E39",TRUE)
-legend("bottomleft",c("AZT","Placebo"),col=c("#155B68","#B65E39"),lty=1,bty="n")
-
+plot_km(pooled,"#105d69")
+plot_km(a,"#105d69")
+plot_km(b,"#b75320",TRUE)
+legend("bottomleft",c("AZT","Placebo"),col=c("#105d69","#b75320"),lty=1,bty="n")
 dev.off()

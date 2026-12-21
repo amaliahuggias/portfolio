@@ -25,7 +25,9 @@ toc-depth: 2
 
 [How can we compare two groups when follow-up times differ?]{.work-question}
 
-At 12 months, Kaplan–Meier survival estimates were **77.78% for AZT and 37.50% for placebo**. Interpreting this difference requires separating observed deaths from participants whose follow-up ended before an event was recorded. This historical exercise illustrates statistical methods.
+For this project in the MSc in Applied Statistics at the University of Granada, I used **R** to analyse a historical clinical exercise involving 32 participants randomly assigned to receive either zidovudine (AZT) or a placebo. I wanted to understand how survival evolved in each group and how large the difference was over the first year.
+
+Participants joined at different times. By the end of the study, some had been followed for two years and others for only a few months. I used the Kaplan–Meier estimator to make use of each participant’s observed time and the log-rank test to compare the curves.
 
 :::: {.work-facts}
 
@@ -38,7 +40,7 @@ participants
 ::: {.work-fact}
 **15**
 
-observed events
+observed deaths
 :::
 
 ::: {.work-fact}
@@ -53,157 +55,204 @@ censored observations
 
 [See results ↓](#results){.btn .btn-primary .home-action} [R script](reproduce-survival.R){.btn .btn-outline-primary .home-action}
 
-## Data preparation and administrative censoring
+## What can incomplete follow-up tell us?
 
-The supplied coursework describes 32 patients randomly allocated to AZT or placebo, recruited between February 1987 and September 1988. The analysis fixes February 1989 as the administrative end date. Nine recorded last observations extend beyond that date; all nine are censored at the cutoff, including three originally recorded as deaths after it. The patient censored earlier retains that status.
+If a participant is alive when the study ends eight months after enrolment, we know they survived for at least eight months. That time is informative even though we do not know when death occurred. This is known as **right censoring**.
 
-For each participant, the observed duration is the difference in whole months between entry and the earlier of the last recorded observation and the administrative cutoff. The event indicator is 1 for a death observed within follow-up and 0 for right censoring. Censoring means that the exact event time is unknown beyond the observed duration; it does not mean that the participant never experiences the event.
+![Four fictional participants illustrate different follow-up patterns. A dot marks enrolment, a plus sign (+) marks censoring and a cross (×) marks a death.](follow-up-en.svg){fig-alt="A dies during follow-up. B is alive at study end. Follow-up for C ends early. D dies after the study ends and is censored at month 12." width=820px}
 
-| Treatment | Participants | Deaths | Censored |
+In the example, B and D contribute information up to the study end. Although D’s later death is known, only the time up to the cut-off counts. For C, follow-up ends at the last known contact.
+
+### From calendar dates to follow-up times
+
+In the original exercise, enrolment ran from February 1987 to September 1988. I set the study end to February 1989 and counted complete months from enrolment to the last observation or the study end, whichever came first.
+
+Nine records extended beyond the cut-off. I censored these at the study end, including three deaths that occurred later. I also retained the earlier censoring already recorded in the data.
+
+| Group | Participants | Deaths | Censored |
 |---|---:|---:|---:|
 | AZT | 16 | 4 | 12 |
 | Placebo | 16 | 11 | 5 |
-| Total | 32 | 15 | 17 |
+| **Total** | **32** | **15** | **17** |
 
-The raw death proportions (25% and 68.75%) are informative descriptions but do not estimate survival at a common time, because follow-up lengths differ.
+Over the entire follow-up period, 25% of the AZT group and 68.75% of the placebo group died. These percentages combine different lengths of observation. Comparing one-year survival requires measuring time from each participant’s enrolment.
 
-## Statistical methodology
+## How did I estimate overall survival?
 
 ### Actuarial life table
 
-The first approach groups follow-up into six-month intervals. If $N_j$ is the number at risk at the start of interval $j$, $D_j$ the number of deaths and $W_j$ the number censored, the effective risk set is approximated by $N_j-W_j/2$. This assumes censoring is approximately uniform within each interval.
+I first grouped follow-up times into six-month intervals. The **number at risk** counts participants who were alive and still under observation immediately before each interval began. Assuming censoring was uniformly distributed within each interval, I counted each censored participant as contributing half an interval on average.
 
-$$\widehat{S}_j=\prod_{i=1}^{j}\left(1-\frac{D_i}{N_i-W_i/2}\right).$$
-
-| Interval (months) | At risk at start | Deaths | Censored | Cumulative survival |
+| Months | At risk at start | Deaths | Censored | Cumulative survival |
 |---|---:|---:|---:|---:|
-| 0–6 | 32 | 7 | 1 | 77.78% |
-| 6–12 | 24 | 6 | 6 | 55.56% |
-| 12–18 | 12 | 1 | 3 | 50.26% |
-| 18–24 | 8 | 1 | 5 | 41.13% |
-| 24–30 | 2 | 0 | 2 | 41.13% |
+| [0, 6) | 32 | 7 | 1 | 77.78% |
+| [6, 12) | 24 | 6 | 6 | 55.56% |
+| [12, 18) | 12 | 1 | 3 | 50.26% |
+| [18, 24) | 8 | 1 | 5 | 41.13% |
 
-Intervals are left-closed and right-open. The last row accommodates the censorings at exactly month 24 and does not imply follow-up through month 30. Thirteen of the fifteen observed deaths occurred before month 12, making the first year particularly important in this sample.
+Each interval includes its starting month and excludes its ending month. The two remaining participants were censored at month 24. **Thirteen of the fifteen deaths** occurred before month 12.
 
-### Kaplan–Meier estimator
+::: {.callout-note collapse="true"}
+## Calculating the actuarial estimates
 
-Kaplan–Meier uses the recorded event months without grouping them into intervals. At each event time $t_j$, $n_j$ denotes the number still at risk immediately before the event and $d_j$ the deaths at that time.
+With $N_i$ people at the start, $W_i$ censored observations and $D_i$ deaths, the effective number at risk is approximately $N_i-W_i/2$. Multiplying the conditional probabilities of surviving each interval gives cumulative survival.
 
-$$\widehat{S}(t)=\prod_{t_j\le t}\left(1-\frac{d_j}{n_j}\right).$$
+$$\widehat S_j=\prod_{i=1}^{j}\left(1-\frac{D_i}{N_i-W_i/2}\right).$$
 
-For example, the first observed death in the pooled sample occurs at month 1, so survival falls from 1 to $31/32=0.96875$. At month 2, two of the remaining 31 patients die, giving $\widehat{S}(2)=31/32\times29/31=0.90625$.
+For the first interval, $1-7/(32-1/2)=0.7778$.
+:::
 
-Censoring reduces subsequent risk sets but does not itself produce a drop in survival. When events and censorings share a recorded month, events are processed first.
+### Reading the Kaplan–Meier curve
 
-### Quantifying uncertainty
+I then used the recorded month of each death. One of the 32 participants died in the first month and two of the remaining 31 died in the second. Estimated survival at the end of month two was $(31/32)\times(29/31)=90.63\%$.
 
-Greenwood's variance estimator is
+Each downward step represents one or more deaths. A plus sign marks a month with censoring, which reduces the number at risk in subsequent months. The shaded band shows the 95% confidence interval at each time point.
 
-$$\widehat{\mathrm{Var}}[\widehat{S}(t)]=\widehat{S}(t)^2\sum_{t_j\le t}\frac{d_j}{n_j(n_j-d_j)}.$$
+![](overall-en.svg){fig-alt="Overall survival was 55.67% at one year. The curve crossed 50% at month 22. Two participants remained at risk just before month 24." width=820px}
 
-Pointwise 95% confidence intervals are calculated on the log-survival scale and capped at 1. They quantify uncertainty at each time, not simultaneous coverage over the whole curve. The analysis assumes independent observations and non-informative censoring within each group.
+**Estimated median survival was 22 months**, the first time survival fell to 50% or below. Only five people remained at risk and a single death brought estimated survival down from 50.10% to 40.08%.
 
-## Results {#results}
+::: {.callout-note collapse="true"}
+## Kaplan–Meier estimator and Greenwood’s formula
 
-### Overall survival
+At each event month $t_j$, $n_j$ is the number at risk immediately beforehand and $d_j$ the number of deaths. When deaths and censoring coincided, I counted deaths first.
 
-![Pooled Kaplan–Meier curve. Shading indicates pointwise 95% confidence intervals; crosses mark censoring.](kaplan-meier-overall.png){width=620px}
+$$\widehat S(t)=\prod_{t_j\le t}\left(1-\frac{d_j}{n_j}\right).$$
 
-| Month | Survival | 95% CI | At risk just before month |
-|---|---:|---:|---:|
+I used Greenwood’s formula to estimate the variance.
+
+$$\widehat{\mathrm{Var}}[\widehat S(t)]=\widehat S(t)^2\sum_{t_j\le t}\frac{d_j}{n_j(n_j-d_j)}.$$
+
+I calculated pointwise 95% intervals on the log survival scale and capped the upper limit at 100%. The band describes uncertainty at each time point separately.
+:::
+
+### Why do the two methods differ?
+
+| Month | Actuarial up to the month boundary | Kaplan–Meier just before | Kaplan–Meier including that month |
+|---:|---:|---:|---:|
+| 6 | 77.78% | 78.13% | 71.61% |
+| 12 | 55.56% | 55.67% | 55.67% |
+| 18 | 50.26% | 50.10% | 50.10% |
+| 24 | 41.13% | 40.08% | 40.08% |
+
+At month 6, two of the 24 participants at risk died. The actuarial table counts these deaths in the second interval. Including them lowers the Kaplan–Meier estimate from 78.13% to 71.61%. Comparing both methods **just before month 6** leaves a gap of only about 0.35 percentage points.
+
+I chose Kaplan–Meier to compare the groups because it preserves the monthly order of events and avoids approximating the timing of censoring within each six-month interval.
+
+### How precise are the estimates?
+
+| Month | Overall survival | 95% CI | At risk |
+|---:|---:|---:|---:|
 | 6 | 71.61% | 57.50–89.19% | 24 |
 | 12 | 55.67% | 39.91–77.64% | 12 |
 | 18 | 50.10% | 33.87–74.12% | 8 |
 | 24 | 40.08% | 22.27–72.14% | 2 |
 
-The estimated pooled median survival is 22 months. The decline at month 22 is relatively large because only five people remain at risk before that event. The standard error rises from approximately 0.0308 at the first event to 0.1202 at the final event, illustrating why late estimates are less precise.
+At month 24, the interval spans almost 50 percentage points. The curve stays flat after month 22, but few participants remain to inform estimates at the end of follow-up.
 
-### Comparison by treatment
+## Comparing the treatment groups {#results}
 
-![Exact treatment-specific Kaplan–Meier curves reconstructed from the coursework table, with pointwise 95% confidence intervals, censoring marks and numbers at risk.](kaplan-meier-treatment.png){width=760px}
+### When did the curves diverge?
 
-| Month | AZT survival (95% CI) | Placebo survival (95% CI) | Difference (pp) |
-|---|---:|---:|---:|
+The curves started to separate in the first month. The vertical line marks one year and the horizontal line helps identify the median in each group.
+
+![](groups-en.svg){fig-alt="Estimated one-year survival was 77.78% with AZT and 37.50% with placebo. Eight and four people respectively remained at risk just before month 12." width=820px}
+
+| Month | AZT (95% CI) | Placebo (95% CI) | Difference in percentage points |
+|---:|---:|---:|---:|
 | 6 | 87.50% (72.71–100%) | 56.25% (36.51–86.66%) | 31.25 |
-| 12 | 77.78% (57.85–100%) | 37.50% (19.92–70.59%) | 40.28 |
+| **12** | **77.78%** (57.85–100%) | **37.50%** (19.92–70.59%) | **40.28** |
 | 18 | 77.78% (57.85–100%) | 28.13% (12.04–65.72%) | 49.65 |
 | 24 | 51.85% (22.09–100%) | 28.13% (12.04–65.72%) | 23.73 |
 
-The AZT curve is above the placebo curve after the first event. The separation is evident early rather than being driven only by the last few observations. Placebo reaches median survival at month 8, whereas AZT does not reach median survival within the observed period. This does not imply that median survival is infinite.
+At one year, estimated survival was **40.28 percentage points** higher in the AZT group. Only one person per group remained at risk just before month 24. With so little information, the narrowing gap at the end of follow-up is difficult to interpret.
 
-At month 24, only one participant per group remains at risk immediately before that time. The large confidence intervals prevent a precise statement about the magnitude of the late difference. Overlap between pointwise confidence intervals is not itself a formal test of equality of entire curves.
+The placebo curve reached 50% at month 8. The AZT curve stayed above that threshold throughout follow-up, so the available data cannot establish its median.
 
-### Log-rank inference
+### What did the log-rank test show?
 
-The log-rank test compares observed and expected deaths at each event time under the null hypothesis of equal survival functions. Expected deaths in group A are $d_j n_{Aj}/n_j$ at time $t_j$. The variance accounts for the two group-specific risk sets and tied event times.
+I used the log-rank test to compare the curves over the full follow-up period. The null hypothesis states that the groups have identical survival functions. The alternative is that they differ at some point.
 
-| Group | Observed deaths | Expected under equal survival |
+For each month with deaths, I calculated how many deaths each group would expect under the null hypothesis, based on its share of participants at risk. I then summed these counts across months.
+
+| Group | Observed deaths | Expected under the null hypothesis |
 |---|---:|---:|
 | AZT | 4 | 8.38 |
 | Placebo | 11 | 6.62 |
 
-The test statistic is $\chi^2=5.4008$ with one degree of freedom, giving $p=0.0201$. At the conventional 5% significance level, the data provide evidence against equality of survival curves. The test is asymptotic and the sample is small; the p-value does not quantify the probability that the null hypothesis is true or the size of the effect.
+With one degree of freedom, the test gave $\chi^2=5.4008$ and **p = 0.0201**. I rejected the null hypothesis at the 5% level. The test relies on an asymptotic approximation, so the small sample warrants caution. I used a complementary measure to express the size of the difference in months.
 
-In the original R analysis, the `survival` package was used as follows (the individual-level `datos` object is not distributed):
+## How much did survival time differ over the first year?
 
-```r
-library(survival)
-fit <- survfit(Surv(tiempo, evento) ~ tratamiento,
-               data = datos, conf.type = "log")
-summary(fit, times = c(6, 12, 18, 24))
-survdiff(Surv(tiempo, evento) ~ tratamiento, data = datos, rho = 0)
-```
+As an extension to the original coursework, I calculated **restricted mean survival time (RMST)**. This allows a comparison even when one group has yet to reach its median. I chose 12 months because most deaths occurred during the first year and more participants remained under observation than at later time points.
 
-## Portfolio extension: restricted mean survival time
+The area under each curve up to month 12 estimates the mean time alive during that year. The green area between the curves represents the difference.
 
-The restricted mean survival time (RMST) is the area under the survival curve up to a specified time horizon $\tau$:
+![](rmst-en.svg){fig-alt="The area between the curves over the first year corresponds to an estimated difference of 3.24 months." width=820px}
 
-$$\mathrm{RMST}(\tau)=\int_0^\tau S(t)\,dt.$$
+Over the first 12 months, estimated mean time alive was **10.81 months with AZT and 7.56 with placebo**. The difference was **3.24 months** (approximate 95% CI from 0.82 to 5.66). This estimate applies only to the first year and cannot establish a difference in total life expectancy.
 
-Unlike unrestricted mean survival, it does not require extrapolation beyond the chosen horizon. As a descriptive extension to the original coursework, a 12-month horizon was selected to illustrate the first year, when the risk sets are larger than at the end of follow-up.
+### How does the time horizon affect the comparison?
 
-| Group | Estimated RMST up to 12 months |
-|---|---:|
-| AZT | 10.81 months |
-| Placebo | 7.56 months |
-| Difference | 3.24 months |
-
-Within the first year, the estimated average time alive is approximately 3.24 months longer for the AZT group. This is a restricted, descriptive comparison, not a difference in overall life expectancy. No confidence interval or hypothesis test for RMST has been calculated in this extension.
-
-### How sensitive is the comparison to the time horizon?
-
-I integrated each Kaplan–Meier curve up to three cutoffs. All durations are in months. Differences use unrounded estimates.
-
-| Horizon | AZT | Placebo | Difference | At risk at cutoff (AZT / placebo) |
+| Months | AZT RMST | Placebo RMST | Difference (95% CI) | At risk AZT / placebo |
 |---:|---:|---:|---:|---:|
-| 6 | 5.75 | 4.81 | 0.94 | 13 / 11 |
-| 12 | 10.81 | 7.56 | 3.24 | 8 / 4 |
-| 18 | 15.47 | 9.44 | 6.03 | 6 / 2 |
+| 6 | 5.75 | 4.81 | 0.94 (−0.02 to 1.90) | 13 / 11 |
+| **12** | **10.81** | **7.56** | **3.24 (0.82 to 5.66)** | **8 / 4** |
+| 18 | 15.47 | 9.44 | 6.03 (1.97 to 10.10) | 6 / 2 |
 
-Only two placebo participants remain at risk at month 18. I retain 12 months as the primary horizon. The cumulative difference grows because the area between the curves accumulates over a longer interval. This alone does not establish an increasing treatment effect.
+All durations are in months. I calculated differences before rounding. At six months, the interval includes zero. By month 18, the gap has accumulated over a longer period, but only two people remain at risk in the placebo group. A larger cumulative difference does not establish that the advantage grows over time.
 
-## Applications to insurance and risk analytics
+::: {.callout-note collapse="true"}
+## Calculating the area and its uncertainty
 
-The same statistical framework can be used to study time until a claim, claim settlement, policy cancellation or credit default. For example, when a policy is still active at the reporting date, its observed tenure is right-censored rather than recorded as a cancellation. A Kaplan–Meier curve can estimate the probability of retaining a policy over a defined period; comparing curves across segments can reveal differences in retention patterns.
+I summed the rectangles under the step curve up to the horizon $\tau$. To estimate the variance, I weighted each Greenwood term by the squared area remaining between that event and the cut-off.
 
-In practice, competing risks, repeated claims, delayed entry, covariate adjustment and informative censoring may require more advanced models. This project illustrates the foundational methods; it does not fit an insurance model or claim to estimate insurance risk from the clinical data.
+$$\widehat\mu(\tau)=\int_0^\tau \widehat S(t)\,dt,\qquad A_j=\int_{t_j}^\tau \widehat S(t)\,dt.$$
+
+$$\widehat V(\tau)=\sum_{t_j<\tau} A_j^2\frac{d_j}{n_j(n_j-d_j)}.$$
+
+For independent groups, the standard error of the difference is the square root of the sum of the two variances. The approximate Wald intervals apply separately to each horizon, without adjustment for multiple comparisons.
+
+[Further reading on RMST interpretation](https://pmc.ncbi.nlm.nih.gov/articles/PMC11638402/)
+:::
 
 ## Conclusions and limitations
 
-- Accounting for unequal follow-up changes the interpretation of observed event counts.
-- The treatment groups have different estimated survival patterns in this historical case; the log-rank test supports a difference over the observed period.
-- Uncertainty increases substantially as the number at risk declines. The curve remaining flat after the last death does not establish that the remaining participants will survive indefinitely.
-- Random allocation supports a treatment-effect interpretation conditional on the integrity of the trial and the censoring assumptions; small sample size, monthly time resolution and asymptotic inference limit precision.
+Estimated one-year survival was higher in the AZT group. The difference at month 12 measures the gap at that particular time. The difference in RMST captures the accumulated gap over the first year. The log-rank test compares the curves across the entire follow-up period.
 
-## Reproducibility
+The analysis assumes that within each group, censored participants have subsequent survival prospects comparable to those still under observation. Aggregate counts cannot verify this assumption. The sample of 32, monthly recording and sparse late observations limit precision. This historical exercise illustrates statistical methods and should not guide current clinical decisions.
 
-**Running the script.** Save the CSV and the R file together and run `Rscript reproduce-survival.R` there. Check the risk sets month by month, then compare the curves, life table and restricted means. The plot is saved as `survival-comparison.pdf`.
+## Other applications of survival analysis
 
-[Download aggregate analysis data](risk-set-counts.csv) · [Download R script](reproduce-survival.R)
+A subscription that is still active at the reporting date raises the same question. We know how long the customer has stayed so far, even though we do not know when they will leave. The same approach can help analyse time to loan default, policy cancellation or equipment failure.
 
-The aggregate file records the number at risk, deaths and censorings by treatment and observed follow-up month, reconstructed from the original coursework table after administrative censoring. It contains no patient identifiers or original entry and exit dates. The script calculates Kaplan–Meier estimates, Greenwood intervals, the actuarial life table, log-rank test and RMST at 6, 12 and 18 months using base R. Run it from the directory containing the CSV. The figures and numeric results on this page were independently recalculated in Python from the same counts; the R script has not been executed in the available environment.
+## Code, data and reproducibility
 
-*Source: Amalia Huggias Henche, MSc Applied Statistics coursework, University of Granada, 6 December 2026. Historical clinical exercise, with no external trial identifier supplied in the report. The RMST calculation, aggregate reproducibility materials and updated graphics are later portfolio extensions.*
+[Aggregate data (.csv)](risk-set-counts.csv) · [R analysis](reproduce-survival.R) · [Website figures in Python](figures.py)
+
+The original coursework used the `survival` package with individual records. For the portfolio, I reconstructed monthly counts by group after administrative censoring. The CSV supports reproduction from that point onwards. It contains no identifiers or individual dates.
+
+Save the CSV and the R script in the same folder. From that folder, run `Rscript reproduce-survival.R en`. The script uses base R, checks the counts, prints the estimates and produces `rmst-results.csv` and `survival-comparison.pdf`. This excerpt calculates the curves from the counts.
+
+```r
+km <- function(z) {
+  z <- z[order(z$month), ]
+  n <- z$at_risk; d <- z$deaths
+  z$survival <- cumprod(1 - d/n)
+  greenwood <- cumsum(d/(n*(n-d)))
+  z$se <- z$survival * sqrt(greenwood)
+  z$lower <- z$survival * exp(-qnorm(.975)*sqrt(greenwood))
+  z$upper <- pmin(1, z$survival * exp(qnorm(.975)*sqrt(greenwood)))
+  z
+}
+a <- km(subset(counts, group == "AZT"))
+b <- km(subset(counts, group == "Placebo"))
+stopifnot(identical(a$month,b$month))
+```
+
+To regenerate the eight website figures, run `python figures.py` in the same folder with NumPy, SciPy and Matplotlib installed. The four timelines in the first figure are fictional examples. The remaining figures use the CSV counts.
+
+*Exercise source. Amalia Huggias Henche, MSc in Applied Statistics, University of Granada, 6 December 2026. The original report supplies no external trial identifier. The RMST analysis, confidence intervals, graphics and reproducibility materials are subsequent portfolio additions.*
 
 ---
 
